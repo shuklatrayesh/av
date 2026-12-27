@@ -106,7 +106,6 @@ export function PortfolioMediaViewer({
   const [loadTimedOut, setLoadTimedOut] = useState(false);
   const [retrySeed, setRetrySeed] = useState(0);
   const [isMuted, setIsMuted] = useState(false);
-  const [volume, setVolume] = useState(1);
   const [progress, setProgress] = useState(0);
   const [duration, setDuration] = useState(0);
   const [videoEnded, setVideoEnded] = useState(false);
@@ -115,6 +114,7 @@ export function PortfolioMediaViewer({
   const [detectedOrientation, setDetectedOrientation] = useState<
     "portrait" | "landscape" | "square" | null
   >(null);
+  const [videoAspectRatio, setVideoAspectRatio] = useState<number | null>(null);
   const [closingItem, setClosingItem] = useState<PublicPortfolioItem | null>(null);
 
   const activeIndex = activeId ? navigationList.findIndex((x) => x.id === activeId) : -1;
@@ -254,6 +254,7 @@ export function PortfolioMediaViewer({
   // Reset player state cleanly whenever active item changes
   useEffect(() => {
     setDetectedOrientation(null);
+    setVideoAspectRatio(null);
     setVideoEnded(false);
     setProgress(0);
     setDuration(0);
@@ -365,8 +366,9 @@ export function PortfolioMediaViewer({
     displayItem.aspect === "9:16" ||
     displayItem.aspect === "portrait" ||
     displayItem.mediaType === "video_vertical";
-  const effectiveOrientation: "portrait" | "landscape" | "square" =
-    detectedOrientation || (storedPortrait ? "portrait" : "landscape");
+  const effectiveOrientation: "portrait" | "landscape" | "square" = storedPortrait
+    ? "portrait"
+    : detectedOrientation || "landscape";
   const isPortraitVideo = isDisplayVideo && effectiveOrientation === "portrait";
 
   const hasValidDuration = Number.isFinite(duration) && duration > 0;
@@ -385,9 +387,109 @@ export function PortfolioMediaViewer({
       ? displayItem.clientName
       : null;
 
+  // Retained exact playback controls bar tucked cleanly inside the bottom of the video
+  const playbackControlsNode =
+    isDisplayVideo && streamSrc && !streamFallback ? (
+      <div
+        className={`viewer-controls w-full rounded-xl bg-black/55 backdrop-blur-md border border-white/[0.14] px-2 sm:px-2.5 py-1 flex items-center gap-1 sm:gap-1.5 select-none transition-opacity duration-200 ${
+          isPlaying ? "opacity-85 hover:opacity-100 focus-within:opacity-100" : "opacity-100"
+        }`}
+      >
+        <button
+          type="button"
+          onClick={togglePlayPause}
+          aria-label={isPlaying ? "Pause" : "Play"}
+          className="h-8 w-8 rounded-lg hover:bg-white/15 inline-flex items-center justify-center text-[#F7F4EE] shrink-0"
+        >
+          {isPlaying ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4 fill-current" />}
+        </button>
+
+        {hasValidDuration && (
+          <span className="font-mono-tabular text-[11px] text-[#E5DFD5] shrink-0">
+            {formatSeconds(progress)}
+          </span>
+        )}
+
+        <div className="relative flex-1 min-w-[48px] flex items-center h-6">
+          <div className="w-full h-1.5 rounded-full bg-white/25 overflow-hidden">
+            <div
+              className="h-full bg-accent transition-[width] duration-75"
+              style={{ width: `${progressPct}%` }}
+            />
+          </div>
+          <input
+            type="range"
+            aria-label="Seek video"
+            min={0}
+            max={hasValidDuration ? duration : 1}
+            step={0.1}
+            disabled={!hasValidDuration}
+            value={hasValidDuration ? progress : 0}
+            onChange={(e) => {
+              const t = Number(e.target.value);
+              setProgress(t);
+              if (videoRef.current) videoRef.current.currentTime = t;
+            }}
+            className="absolute inset-0 w-full opacity-0 cursor-pointer disabled:cursor-default"
+          />
+        </div>
+
+        {hasValidDuration && (
+          <span className="font-mono-tabular text-[11px] text-[#E5DFD5] shrink-0">
+            {formatSeconds(duration)}
+          </span>
+        )}
+
+        <button
+          type="button"
+          onClick={() => {
+            const next = !isMuted;
+            setIsMuted(next);
+            if (videoRef.current) videoRef.current.muted = next;
+          }}
+          aria-label={isMuted ? "Unmute" : "Mute"}
+          className="h-8 w-8 rounded-lg hover:bg-white/15 inline-flex items-center justify-center text-[#F7F4EE] shrink-0"
+        >
+          {isMuted ? (
+            <VolumeX className="h-4 w-4 text-[#B8B2A8]" />
+          ) : (
+            <Volume2 className="h-4 w-4" />
+          )}
+        </button>
+
+        <button
+          type="button"
+          onClick={toggleFullscreen}
+          aria-label={isFullscreen ? "Exit fullscreen" : "Fullscreen"}
+          className="h-8 w-8 rounded-lg hover:bg-white/15 inline-flex items-center justify-center text-[#F7F4EE] shrink-0"
+        >
+          {isFullscreen ? <Minimize2 className="h-4 w-4" /> : <Maximize2 className="h-4 w-4" />}
+        </button>
+      </div>
+    ) : displayItem.mediaUrl ? (
+      <div className="flex items-center justify-between text-xs text-[#E5DFD5]">
+        <a
+          href={displayItem.mediaUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-1.5 rounded-lg bg-black/55 backdrop-blur-md border border-white/15 px-3 py-1.5 hover:bg-black/75"
+        >
+          Open Original Video <ExternalLink className="h-3.5 w-3.5" />
+        </a>
+      </div>
+    ) : null;
+
   const mediaElementNode =
     isDisplayVideo && streamSrc && !streamFallback ? (
-      <div className="relative h-full w-full flex items-center justify-center">
+      <div className="group/player relative h-full w-full flex items-center justify-center overflow-hidden bg-black">
+        {/* Ambient blurred fill layer so any aspect gap feels cinematically filled */}
+        <img
+          src={displayItem.coverImage}
+          alt=""
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 h-full w-full object-cover scale-110 blur-2xl opacity-45 brightness-50"
+        />
+
         <video
           ref={videoRef}
           key={`${displayItem.id}-${retrySeed}`}
@@ -415,6 +517,7 @@ export function PortfolioMediaViewer({
             if (Number.isFinite(v.duration) && v.duration > 0) setDuration(v.duration);
             if (v.videoWidth > 0 && v.videoHeight > 0) {
               const ratio = v.videoWidth / v.videoHeight;
+              setVideoAspectRatio(ratio);
               if (ratio < 0.88) setDetectedOrientation("portrait");
               else if (ratio <= 1.15) setDetectedOrientation("square");
               else setDetectedOrientation("landscape");
@@ -434,13 +537,13 @@ export function PortfolioMediaViewer({
             setStreamFallback(true);
           }}
           onClick={togglePlayPause}
-          className="h-full w-full object-contain bg-black cursor-pointer"
+          className="relative z-[1] h-full w-full object-cover cursor-pointer"
         />
 
         {/* Buffering indicator */}
         {isBuffering && !videoEnded && !loadTimedOut && (
-          <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
-            <span className="inline-flex items-center gap-2 rounded-full bg-[#1C1B19]/90 border border-white/10 px-3.5 py-1.5 text-xs text-[#F7F4EE]">
+          <div className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center">
+            <span className="inline-flex items-center gap-2 rounded-full bg-black/70 backdrop-blur-md border border-white/15 px-3.5 py-1.5 text-xs text-[#F7F4EE]">
               <Loader2 className="h-3.5 w-3.5 animate-spin text-accent" />
               Loading video...
             </span>
@@ -449,7 +552,7 @@ export function PortfolioMediaViewer({
 
         {/* Timeout Fallback */}
         {loadTimedOut && !isPlaying && (
-          <div className="absolute inset-0 flex flex-col items-center justify-center bg-black/75 p-5 text-center space-y-3">
+          <div className="absolute inset-0 z-30 flex flex-col items-center justify-center bg-black/75 p-5 text-center space-y-3">
             <p className="text-sm text-[#F7F4EE]">Taking longer than usual to load.</p>
             <div className="flex flex-wrap justify-center gap-2.5">
               <button
@@ -482,9 +585,9 @@ export function PortfolioMediaViewer({
             type="button"
             onClick={togglePlayPause}
             aria-label="Play video"
-            className="absolute inset-0 flex items-center justify-center"
+            className="absolute inset-0 z-10 flex items-center justify-center pb-10"
           >
-            <span className="inline-flex h-14 w-14 items-center justify-center rounded-full bg-[#141312]/80 border border-white/15 text-[#F7F4EE] shadow-xl backdrop-blur-sm transition-transform hover:scale-105">
+            <span className="inline-flex h-14 w-14 items-center justify-center rounded-full bg-black/65 border border-white/20 text-[#F7F4EE] shadow-xl backdrop-blur-md transition-transform hover:scale-105">
               <Play className="h-6 w-6 fill-current ml-0.5" />
             </span>
           </button>
@@ -492,7 +595,7 @@ export function PortfolioMediaViewer({
 
         {/* End-of-Video Overlay: retains final frame with subtle dark translucent overlay */}
         {videoEnded && (
-          <div className="animate-backdrop absolute inset-0 bg-black/45 backdrop-blur-[2px] flex flex-col items-center justify-center p-4 text-center space-y-3">
+          <div className="animate-backdrop absolute inset-0 z-10 bg-black/45 backdrop-blur-[2px] flex flex-col items-center justify-center p-4 pb-16 text-center space-y-3">
             <p className="text-xs sm:text-sm font-medium text-[#F7F4EE] drop-shadow">
               Want a video like this?
             </p>
@@ -515,6 +618,16 @@ export function PortfolioMediaViewer({
             </div>
           </div>
         )}
+
+        {/* Inside-Video Bottom Gradient + Playback Controls */}
+        {playbackControlsNode && (
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="absolute inset-x-0 bottom-0 z-20 p-2 sm:p-3 pt-8 bg-gradient-to-t from-black/85 via-black/35 to-transparent pointer-events-none"
+          >
+            <div className="pointer-events-auto">{playbackControlsNode}</div>
+          </div>
+        )}
       </div>
     ) : displayItem.embedUrl ? (
       <iframe
@@ -525,128 +638,20 @@ export function PortfolioMediaViewer({
         className="w-full h-full bg-black border-0"
       />
     ) : (
-      <img
-        src={displayItem.coverImage}
-        alt={displayItem.title}
-        className="h-full w-full object-contain select-none"
-      />
-    );
-
-  // Retained exact playback controls bar positioned directly beneath the video
-  const playbackControlsNode =
-    isDisplayVideo && streamSrc && !streamFallback ? (
-      <div className="viewer-controls w-full rounded-xl bg-[#201E1C] border border-white/[0.08] px-2.5 sm:px-3 py-1.5 flex items-center gap-1.5 sm:gap-2 select-none">
-        <button
-          type="button"
-          onClick={togglePlayPause}
-          aria-label={isPlaying ? "Pause" : "Play"}
-          className="h-8 w-8 rounded-lg hover:bg-white/10 inline-flex items-center justify-center text-[#F7F4EE] shrink-0"
-        >
-          {isPlaying ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4 fill-current" />}
-        </button>
-
-        {hasValidDuration && (
-          <span className="font-mono-tabular text-[11px] text-[#B8B2A8] shrink-0">
-            {formatSeconds(progress)}
-          </span>
-        )}
-
-        <div className="relative flex-1 min-w-[60px] flex items-center h-6">
-          <div className="w-full h-1.5 rounded-full bg-white/18 overflow-hidden">
-            <div
-              className="h-full bg-accent transition-[width] duration-75"
-              style={{ width: `${progressPct}%` }}
-            />
-          </div>
-          <input
-            type="range"
-            aria-label="Seek video"
-            min={0}
-            max={hasValidDuration ? duration : 1}
-            step={0.1}
-            disabled={!hasValidDuration}
-            value={hasValidDuration ? progress : 0}
-            onChange={(e) => {
-              const t = Number(e.target.value);
-              setProgress(t);
-              if (videoRef.current) videoRef.current.currentTime = t;
-            }}
-            className="absolute inset-0 w-full opacity-0 cursor-pointer disabled:cursor-default"
-          />
-        </div>
-
-        {hasValidDuration && (
-          <span className="font-mono-tabular text-[11px] text-[#B8B2A8] shrink-0">
-            {formatSeconds(duration)}
-          </span>
-        )}
-
-        <button
-          type="button"
-          onClick={() => {
-            const next = !isMuted;
-            setIsMuted(next);
-            if (videoRef.current) videoRef.current.muted = next;
-          }}
-          aria-label={isMuted ? "Unmute" : "Mute"}
-          className="h-8 w-8 rounded-lg hover:bg-white/10 inline-flex items-center justify-center text-[#F7F4EE] shrink-0"
-        >
-          {isMuted || volume === 0 ? (
-            <VolumeX className="h-4 w-4 text-[#A3A3A3]" />
-          ) : (
-            <Volume2 className="h-4 w-4" />
-          )}
-        </button>
-
-        <input
-          type="range"
-          aria-label="Volume"
-          min={0}
-          max={1}
-          step={0.05}
-          value={isMuted ? 0 : volume}
-          onChange={(e) => {
-            const val = Number(e.target.value);
-            setVolume(val);
-            setIsMuted(val === 0);
-            if (videoRef.current) {
-              videoRef.current.volume = val;
-              videoRef.current.muted = val === 0;
-            }
-          }}
-          className="hidden sm:block w-14 accent-accent cursor-pointer h-1"
+      <div className="relative h-full w-full flex items-center justify-center bg-black">
+        <img
+          src={displayItem.coverImage}
+          alt=""
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 h-full w-full object-cover scale-110 blur-2xl opacity-35 brightness-50"
         />
-
-        <button
-          type="button"
-          onClick={replayVideo}
-          aria-label="Replay"
-          className="h-8 w-8 rounded-lg hover:bg-white/10 inline-flex items-center justify-center text-[#F7F4EE] shrink-0"
-        >
-          <RotateCcw className="h-3.5 w-3.5" />
-        </button>
-
-        <button
-          type="button"
-          onClick={toggleFullscreen}
-          aria-label={isFullscreen ? "Exit fullscreen" : "Fullscreen"}
-          className="h-8 w-8 rounded-lg hover:bg-white/10 inline-flex items-center justify-center text-[#F7F4EE] shrink-0"
-        >
-          {isFullscreen ? <Minimize2 className="h-4 w-4" /> : <Maximize2 className="h-4 w-4" />}
-        </button>
+        <img
+          src={displayItem.coverImage}
+          alt={displayItem.title}
+          className="relative z-[1] h-full w-full object-contain select-none"
+        />
       </div>
-    ) : displayItem.mediaUrl ? (
-      <div className="flex items-center justify-between text-xs text-[#A3A3A3]">
-        <a
-          href={displayItem.mediaUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex items-center gap-1.5 hover:text-[#F7F4EE]"
-        >
-          Open Original Video <ExternalLink className="h-3.5 w-3.5" />
-        </a>
-      </div>
-    ) : null;
+    );
 
   const projectInfoNode = (
     <div className="space-y-3">
@@ -754,12 +759,12 @@ export function PortfolioMediaViewer({
       }}
       className={`${
         isClosing ? "viewer-exit" : "viewer-enter"
-      } fixed inset-0 z-[200] bg-black/84 backdrop-blur-md overflow-y-auto overflow-x-hidden flex justify-center p-0 sm:p-6 lg:p-8`}
+      } fixed inset-0 z-[200] bg-black/84 backdrop-blur-md overflow-y-auto overflow-x-hidden flex justify-center p-0 sm:p-4 lg:p-6`}
     >
       {/* Centered Max-1200px Cinema Panel */}
       <div className="my-auto w-full max-w-[1200px] bg-[#121110] text-[#F7F4EE] sm:rounded-2xl border-0 sm:border sm:border-white/[0.09] sm:shadow-[0_28px_80px_rgba(0,0,0,0.75)] overflow-hidden transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]">
         {/* Compact Header */}
-        <header className="flex items-center justify-between gap-3 px-4 sm:px-8 py-3.5 border-b border-white/[0.08] bg-[#141312]">
+        <header className="flex items-center justify-between gap-3 px-4 sm:px-6 lg:px-8 py-3 border-b border-white/[0.08] bg-[#141312]">
           <div className="flex items-center gap-3 min-w-0">
             <button
               type="button"
@@ -810,22 +815,24 @@ export function PortfolioMediaViewer({
           </div>
         </header>
 
-        {/* Adaptive Body with 32-48px padding on tablet/desktop & edge-to-edge feel on mobile */}
-        <div className="p-4 sm:p-8 lg:p-12 pb-[max(1.5rem,env(safe-area-inset-bottom))]">
+        {/* Adaptive Body: zero wasted outer borders around the video */}
+        <div className="p-4 sm:p-6 lg:p-9 pb-[max(1.25rem,env(safe-area-inset-bottom))]">
           {isPortraitVideo ? (
-            /* Vertical Reel: Compact 2-Column Cinematic Layout on Desktop, Single Column on Mobile */
-            <div className="grid grid-cols-1 lg:grid-cols-[minmax(280px,410px)_minmax(0,1fr)] gap-6 sm:gap-8 lg:gap-12 items-center">
-              {/* Left Column: Framed 9:16 Video + Controls directly beneath */}
-              <div className="w-full rounded-2xl bg-[#191816] border border-white/[0.07] p-2.5 sm:p-3.5">
-                <div
-                  ref={playerStageRef}
-                  onTouchStart={onStageTouchStart}
-                  onTouchEnd={onStageTouchEnd}
-                  className="relative w-full max-w-[min(350px,calc(62dvh*9/16))] mx-auto aspect-[9/16] rounded-xl overflow-hidden bg-black flex items-center justify-center"
-                >
-                  {mediaElementNode}
-                </div>
-                {playbackControlsNode && <div className="mt-3 w-full">{playbackControlsNode}</div>}
+            /* Vertical Reel: Full-bleed 9:16 Video on Left + Details, CTA & Explore More on Right */
+            <div className="grid grid-cols-1 lg:grid-cols-[minmax(280px,335px)_minmax(0,1fr)] xl:grid-cols-[360px_minmax(0,1fr)] gap-6 sm:gap-8 lg:gap-11 items-center">
+              {/* Left Column: Edge-to-edge 9:16 Video Frame with inside controls */}
+              <div
+                ref={playerStageRef}
+                onTouchStart={onStageTouchStart}
+                onTouchEnd={onStageTouchEnd}
+                style={
+                  videoAspectRatio && videoAspectRatio < 0.85
+                    ? { aspectRatio: String(Math.max(0.5625, videoAspectRatio)) }
+                    : undefined
+                }
+                className="relative w-full max-w-[360px] mx-auto lg:max-w-none aspect-[9/16] rounded-2xl overflow-hidden bg-black border border-white/[0.1] shadow-[0_24px_60px_rgba(0,0,0,0.65)] flex items-center justify-center"
+              >
+                {mediaElementNode}
               </div>
 
               {/* Right Column: Category, Title, Duration, Persistent Enquiry CTA & Explore More */}
@@ -836,26 +843,31 @@ export function PortfolioMediaViewer({
               </div>
             </div>
           ) : (
-            /* Landscape / Square / Photo: Wide 16:9 Theatre-Style Layout with Info Underneath */
+            /* Landscape / Square / Photo: Wide 16:9 Theatre-Style Layout with inside controls */
             <div className="space-y-6">
-              <div className="w-full rounded-2xl bg-[#191816] border border-white/[0.07] p-2.5 sm:p-4">
-                <div
-                  ref={playerStageRef}
-                  onTouchStart={onStageTouchStart}
-                  onTouchEnd={onStageTouchEnd}
-                  className={`relative mx-auto overflow-hidden rounded-xl bg-black flex items-center justify-center ${
-                    !isDisplayVideo
-                      ? "w-full max-h-[65dvh] aspect-[4/3] sm:aspect-[16/10] bg-[#0E0D0C]"
-                      : effectiveOrientation === "square"
-                      ? "w-full max-w-[520px] aspect-square max-h-[64dvh]"
-                      : "w-full aspect-video max-h-[64dvh]"
-                  }`}
-                >
-                  {mediaElementNode}
-                </div>
-                {isDisplayVideo && playbackControlsNode && (
-                  <div className="mt-3 w-full">{playbackControlsNode}</div>
-                )}
+              <div
+                ref={playerStageRef}
+                onTouchStart={onStageTouchStart}
+                onTouchEnd={onStageTouchEnd}
+                style={
+                  isDisplayVideo && videoAspectRatio
+                    ? {
+                        aspectRatio: String(videoAspectRatio),
+                        maxWidth: `calc(68dvh * ${videoAspectRatio})`,
+                      }
+                    : isDisplayVideo
+                    ? { maxWidth: "calc(68dvh * 16 / 9)" }
+                    : undefined
+                }
+                className={`relative mx-auto overflow-hidden rounded-2xl bg-black border border-white/[0.1] shadow-[0_24px_60px_rgba(0,0,0,0.65)] flex items-center justify-center ${
+                  !isDisplayVideo
+                    ? "w-full max-h-[65dvh] aspect-[4/3] sm:aspect-[16/10] bg-[#0E0D0C]"
+                    : effectiveOrientation === "square"
+                    ? "w-full max-w-[520px] aspect-square"
+                    : "w-full aspect-video"
+                }`}
+              >
+                {mediaElementNode}
               </div>
 
               <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_auto] gap-6 items-start pt-2 border-t border-white/[0.08]">
