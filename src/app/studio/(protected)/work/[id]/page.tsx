@@ -193,10 +193,34 @@ export default function ProjectDetailPage() {
               </a>
             </>
           )}
+          {booking && (
+            <button
+              type="button"
+              onClick={async () => {
+                const next = booking.status === "completed" ? "confirmed" : "completed";
+                const res = await fetch("/api/studio/bookings", {
+                  method: "PATCH",
+                  headers: { "Content-Type": "application/json" },
+                  body: JSON.stringify({ id: booking.id, status: next }),
+                });
+                if (res.ok) {
+                  await refresh();
+                  toast(next === "completed" ? "✓ Shoot marked complete (payments & editing unchanged)." : "Shoot reopened.");
+                }
+              }}
+              className={`studio-btn rounded-lg px-3.5 py-2 text-xs font-medium ${
+                booking.status === "completed"
+                  ? "border border-[#E3E5E7] bg-white text-[#202124] hover:border-accent"
+                  : "bg-success text-white hover:bg-success/90"
+              }`}
+            >
+              {booking.status === "completed" ? "Reopen Shoot" : "✓ Mark Shoot Complete"}
+            </button>
+          )}
           <button
             type="button"
             onClick={() => openQuickAction("payment")}
-            className="rounded-md bg-ink text-paper px-3.5 py-2 text-xs font-medium hover:bg-accent"
+            className="studio-btn rounded-lg bg-[#202124] text-white px-3.5 py-2 text-xs font-medium hover:bg-accent"
           >
             + Record Payment
           </button>
@@ -305,33 +329,48 @@ export default function ProjectDetailPage() {
                     <div className="h-full bg-accent transition-all" style={{ width: `${s.progressPercent}%` }} />
                   </div>
 
-                  <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 text-xs">
+                  <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5 text-xs">
                     {[
-                      { key: "includedQuantity", label: "Agreed pkg", val: line.includedQuantity },
-                      { key: "capturedQuantity", label: "RAW shot (no bill)", val: line.capturedQuantity },
+                      { key: "includedQuantity", label: "Agreed qty", val: line.includedQuantity },
+                      { key: "capturedQuantity", label: "RAW captured (no bill)", val: line.capturedQuantity },
                       { key: "editingCompletedQuantity", label: "Edited", val: line.editingCompletedQuantity },
-                      { key: "approvedQuantity", label: "Approved", val: line.approvedQuantity },
                       { key: "deliveredQuantity", label: "Delivered", val: line.deliveredQuantity },
-                      { key: "approvedChargeableExtraQuantity", label: "Paid extras", val: line.approvedChargeableExtraQuantity },
+                      { key: "approvedChargeableExtraQuantity", label: "Approved chargeable extras", val: line.approvedChargeableExtraQuantity },
                     ].map((field) => (
-                      <label key={field.key} className="bg-white rounded border border-border-warm p-2 block space-y-1">
-                        <span className="text-[10px] text-muted block">{field.label}</span>
-                        <input
-                          type="number"
-                          min="0"
-                          defaultValue={field.val}
-                          onBlur={(e) => {
-                            const next = Number(e.target.value);
-                            if (next !== field.val) {
-                              patchProject(
-                                { action: "update_deliverable_line", lineId: line.id, [field.key]: next },
-                                `${field.label} updated to ${next}.`
-                              );
+                      <div key={field.key} className="bg-white rounded-lg border border-[#E3E5E7] p-2.5 space-y-1.5">
+                        <span className="text-[11px] text-[#686C73] block leading-tight">{field.label}</span>
+                        <div className="flex items-center justify-between gap-1">
+                          <button
+                            type="button"
+                            onClick={() =>
+                              patchProject({
+                                action: "update_deliverable_line",
+                                lineId: line.id,
+                                [field.key]: Math.max(0, field.val - 1),
+                              })
                             }
-                          }}
-                          className="w-full font-mono-tabular font-semibold text-ink text-sm focus:outline-none"
-                        />
-                      </label>
+                            aria-label={`Decrease ${field.label}`}
+                            className="h-7 w-7 rounded border border-[#E3E5E7] text-sm font-medium hover:bg-[#F5F6F7]"
+                          >
+                            −
+                          </button>
+                          <span className="font-semibold text-[#202124] text-sm tabular-nums">{field.val}</span>
+                          <button
+                            type="button"
+                            onClick={() =>
+                              patchProject({
+                                action: "update_deliverable_line",
+                                lineId: line.id,
+                                [field.key]: field.val + 1,
+                              })
+                            }
+                            aria-label={`Increase ${field.label}`}
+                            className="h-7 w-7 rounded border border-[#E3E5E7] text-sm font-medium hover:bg-[#F5F6F7]"
+                          >
+                            +
+                          </button>
+                        </div>
+                      </div>
                     ))}
                   </div>
                 </div>

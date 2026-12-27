@@ -191,6 +191,7 @@ export interface PortfolioProject {
   featured: boolean;
   published: boolean;
   order: number;
+  likesCount?: number;
   tags: string[];
   createdAt: ISODateTime;
   updatedAt: ISODateTime;
@@ -256,6 +257,8 @@ export interface Enquiry {
   estimatedValuePaise?: number;
   requirements: string;
   preferredContact: "whatsapp" | "phone" | "email";
+  referenceId?: ID;
+  referenceTitle?: string;
   notes?: string;
   followUpDate?: ISODate;
   status: EnquiryStatus;

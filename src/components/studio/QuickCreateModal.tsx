@@ -34,6 +34,9 @@ export function QuickCreateModal() {
   const [recipient, setRecipient] = useState("owner");
   const [showMore, setShowMore] = useState(false);
   const [overrideConflict, setOverrideConflict] = useState(false);
+  const [evType, setEvType] = useState("shoot");
+  const [evReminder, setEvReminder] = useState(true);
+  const [tentativeDate, setTentativeDate] = useState(false);
 
   if (!quickAction || !data) return null;
 
@@ -66,7 +69,36 @@ export function QuickCreateModal() {
       const selectedService = serviceName || data.services[0]?.title || "Custom Creative Project";
       let res: Response;
 
-      if (quickAction === "enquiry") {
+      if (quickAction === "event") {
+        res = await fetch("/api/studio/calendar", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            title: name,
+            type: evType,
+            date,
+            allDay: !startTime,
+            startTime: startTime || undefined,
+            endTime: endTime || undefined,
+            location,
+            projectId: projectId || undefined,
+            notes,
+          }),
+        });
+        if (res.ok && evReminder) {
+          await fetch("/api/studio/reminders", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              title: name,
+              projectId: projectId || undefined,
+              dueAt: toISTTimestamp(date, startTime || "09:00"),
+              recipient: "owner",
+              repeat: "none",
+            }),
+          });
+        }
+      } else if (quickAction === "enquiry") {
         res = await fetch("/api/studio/enquiries", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
@@ -92,7 +124,7 @@ export function QuickCreateModal() {
             phone,
             projectName: projectName || `${name || "Client"} — ${selectedService}`,
             serviceName: selectedService,
-            date: date || undefined,
+            date: tentativeDate ? undefined : (date || undefined),
             startTime,
             endTime,
             location,
@@ -189,21 +221,22 @@ export function QuickCreateModal() {
   }
 
   const TITLES: Record<string, string> = {
+    event: "Add Event",
     enquiry: "New Enquiry",
-    booking: "Quick Booking",
+    booking: "New Booking",
     client: "Add Client",
     payment: "Record Payment",
     expense: "Add Expense",
-    reminder: "Create Reminder",
+    reminder: "Add Reminder",
   };
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-ink-deep/45 p-4"
+      className="animate-backdrop fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-ink-deep/45 sm:p-4"
       onClick={close}
     >
       <div
-        className="w-full max-w-lg rounded-xl bg-white border border-border-warm shadow-2xl overflow-hidden max-h-[92vh] flex flex-col"
+        className="studio-sheet sm:studio-modal w-full sm:max-w-lg rounded-t-2xl sm:rounded-xl bg-white border border-[#E3E5E7] shadow-2xl overflow-hidden max-h-[92vh] flex flex-col"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center justify-between px-5 py-3.5 border-b border-border-warm bg-[#FAF8F4]">
@@ -214,6 +247,85 @@ export function QuickCreateModal() {
         </div>
 
         <form onSubmit={(e) => submit(e)} className="p-5 space-y-3.5 overflow-y-auto text-sm">
+          {quickAction === "event" && (
+            <>
+              <input
+                required
+                autoFocus
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                placeholder="Event title * (e.g., Wakad Café Shoot)"
+                className="w-full rounded-lg border border-[#E3E5E7] px-3 py-2 text-sm focus:border-accent focus:outline-none"
+              />
+              <div className="flex flex-wrap gap-1.5">
+                {[
+                  { k: "shoot", l: "Shoot" },
+                  { k: "wedding", l: "Wedding" },
+                  { k: "editing", l: "Editing" },
+                  { k: "client_meeting", l: "Meeting" },
+                  { k: "payment_due", l: "Payment" },
+                  { k: "delivery", l: "Delivery" },
+                  { k: "personal_reminder", l: "Other" },
+                ].map((t) => (
+                  <button
+                    key={t.k}
+                    type="button"
+                    onClick={() => setEvType(t.k)}
+                    className={`px-2.5 py-1 rounded-md text-xs border transition-colors ${
+                      evType === t.k ? "bg-[#202124] text-white border-[#202124] font-medium" : "bg-white border-[#E3E5E7] text-[#686C73] hover:text-[#202124]"
+                    }`}
+                  >
+                    {t.l}
+                  </button>
+                ))}
+              </div>
+              <div className="flex flex-wrap items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => setDate(todayIST())}
+                  className={`px-2.5 py-1 rounded-md text-xs border ${date === todayIST() ? "border-accent text-accent bg-accent/5 font-medium" : "border-[#E3E5E7] text-[#686C73]"}`}
+                >
+                  Today
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    const d = new Date();
+                    d.setDate(d.getDate() + 1);
+                    setDate(d.toISOString().slice(0, 10));
+                  }}
+                  className="px-2.5 py-1 rounded-md text-xs border border-[#E3E5E7] text-[#686C73]"
+                >
+                  Tomorrow
+                </button>
+                <input type="date" required value={date} onChange={(e) => setDate(e.target.value)} className="rounded-md border border-[#E3E5E7] px-2.5 py-1 text-xs" />
+                <input type="time" value={startTime} onChange={(e) => setStartTime(e.target.value)} className="rounded-md border border-[#E3E5E7] px-2.5 py-1 text-xs" />
+              </div>
+              <label className="inline-flex items-center gap-2 text-xs text-[#686C73]">
+                <input type="checkbox" checked={evReminder} onChange={(e) => setEvReminder(e.target.checked)} className="accent-accent" />
+                Add in-app reminder for this event
+              </label>
+              <div>
+                <button type="button" onClick={() => setShowMore((v) => !v)} className="text-xs text-accent font-medium hover:underline">
+                  {showMore ? "Hide more details" : "+ More details (end time, location, project, notes)"}
+                </button>
+              </div>
+              {showMore && (
+                <div className="space-y-2.5 pt-1 border-t border-[#E3E5E7]">
+                  <div className="grid grid-cols-2 gap-2.5 pt-2">
+                    <input type="time" value={endTime} onChange={(e) => setEndTime(e.target.value)} className="rounded-md border border-[#E3E5E7] px-2.5 py-1.5 text-xs" />
+                    <select value={projectId} onChange={(e) => setProjectId(e.target.value)} className="rounded-md border border-[#E3E5E7] px-2.5 py-1.5 text-xs">
+                      <option value="">No linked project</option>
+                      {data.projects.map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}
+                    </select>
+                  </div>
+                  <input value={location} onChange={(e) => setLocation(e.target.value)} placeholder="Location / venue" className="w-full rounded-md border border-[#E3E5E7] px-3 py-1.5 text-xs" />
+                  <textarea rows={2} value={notes} onChange={(e) => setNotes(e.target.value)} placeholder="Notes" className="w-full rounded-md border border-[#E3E5E7] px-3 py-1.5 text-xs" />
+                </div>
+              )}
+            </>
+          )}
+
           {quickAction === "booking" && (
             <>
               <label className="block space-y-1">

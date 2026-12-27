@@ -154,6 +154,7 @@ export function getPublicSitePayload() {
       aspect: p.aspect,
       year: p.year,
       featured: p.featured,
+      likesCount: p.likesCount ?? 0,
       tags: p.tags,
     }));
 

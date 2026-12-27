@@ -1,3 +1,4 @@
+import { revalidatePath } from "next/cache";
 import { NextResponse } from "next/server";
 import { requireStudioAuth } from "@/lib/server/auth";
 import { logActivity, mutateDB } from "@/lib/server/db";
@@ -115,5 +116,6 @@ export async function PATCH(req: Request) {
     return db.settings;
   });
 
+  revalidatePath("/", "layout");
   return NextResponse.json({ settings: updated });
 }

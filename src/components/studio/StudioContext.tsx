@@ -72,6 +72,7 @@ export interface StudioData {
 
 export type QuickActionKind =
   | null
+  | "event"
   | "enquiry"
   | "booking"
   | "client"
@@ -131,8 +132,9 @@ export function StudioProvider({ children }: { children: ReactNode }) {
       navigator.serviceWorker.register("/sw.js").catch(() => {});
     }
 
-    // Trigger one due-reminder check on load (server-backed)
-    fetch("/api/studio/reminders/tick", { method: "POST" }).finally(() => refresh());
+    // Load Studio data immediately while checking due reminders in parallel
+    refresh();
+    fetch("/api/studio/reminders/tick", { method: "POST" }).catch(() => {});
 
     return () => {
       window.removeEventListener("online", onOnline);

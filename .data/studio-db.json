@@ -7,9 +7,9 @@
       "email": "avfilms.studio84@gmail.com",
       "name": "Ankush Mourya & Vedant Waghmare",
       "role": "owner",
-      "passwordHash": "ebaa8d7c5cbf255be80b6736b008c722:7f0f418264eddebf83819d51ff01c1fd7255065b02c2c513fd065c5aba43aaa417444be0abd7d322c29fd916d0c679a649ccc1fd6ce1eb7f0929cafa9fbf228e",
+      "passwordHash": "019f10634867784b1c8161da3c351103:e149a8c377331735aa7d73efbf084b2070b28f7b22df01d1cccb96ffffebd877defbaed039ccd425ecb76c93c4bcb49ab6fed5384a85aa1911a593b5de4adbbb",
       "active": true,
-      "createdAt": "2026-12-27T08:10:37.964Z"
+      "createdAt": "2026-12-27T13:33:06.588Z"
     }
   ],
   "settings": {
@@ -549,8 +549,8 @@
         "cinematic",
         "reels"
       ],
-      "createdAt": "2026-12-27T08:10:37.965Z",
-      "updatedAt": "2026-12-27T08:10:37.965Z"
+      "createdAt": "2026-12-27T13:33:06.590Z",
+      "updatedAt": "2026-12-27T13:33:06.590Z"
     },
     {
       "id": "pf_reel_hotel_1",
@@ -575,8 +575,8 @@
         "interior",
         "16:9"
       ],
-      "createdAt": "2026-12-27T08:10:37.965Z",
-      "updatedAt": "2026-12-27T08:10:37.965Z"
+      "createdAt": "2026-12-27T13:33:06.590Z",
+      "updatedAt": "2026-12-27T13:33:06.590Z"
     },
     {
       "id": "pf_reel_panchratna",
@@ -602,8 +602,8 @@
         "delivery",
         "reels"
       ],
-      "createdAt": "2026-12-27T08:10:37.965Z",
-      "updatedAt": "2026-12-27T08:10:37.965Z"
+      "createdAt": "2026-12-27T13:33:06.590Z",
+      "updatedAt": "2026-12-27T13:33:06.590Z"
     },
     {
       "id": "pf_reel_purple_dhoop",
@@ -628,8 +628,9 @@
         "product",
         "macro"
       ],
-      "createdAt": "2026-12-27T08:10:37.965Z",
-      "updatedAt": "2026-12-27T08:10:37.965Z"
+      "createdAt": "2026-12-27T13:33:06.590Z",
+      "updatedAt": "2026-12-27T13:33:06.590Z",
+      "likesCount": 1
     },
     {
       "id": "pf_reel_ssquare",
@@ -654,8 +655,8 @@
         "real estate",
         "architecture"
       ],
-      "createdAt": "2026-12-27T08:10:37.965Z",
-      "updatedAt": "2026-12-27T08:10:37.965Z"
+      "createdAt": "2026-12-27T13:33:06.590Z",
+      "updatedAt": "2026-12-27T13:33:06.590Z"
     },
     {
       "id": "pf_reel_baner",
@@ -679,8 +680,8 @@
         "architecture",
         "pune"
       ],
-      "createdAt": "2026-12-27T08:10:37.965Z",
-      "updatedAt": "2026-12-27T08:10:37.965Z"
+      "createdAt": "2026-12-27T13:33:06.590Z",
+      "updatedAt": "2026-12-27T13:33:06.590Z"
     },
     {
       "id": "pf_reel_gudipadwa",
@@ -704,8 +705,8 @@
         "festive",
         "event"
       ],
-      "createdAt": "2026-12-27T08:10:37.965Z",
-      "updatedAt": "2026-12-27T08:10:37.965Z"
+      "createdAt": "2026-12-27T13:33:06.590Z",
+      "updatedAt": "2026-12-27T13:33:06.590Z"
     },
     {
       "id": "pf_reel_tribute",
@@ -729,8 +730,8 @@
         "cinematic",
         "tribute"
       ],
-      "createdAt": "2026-12-27T08:10:37.965Z",
-      "updatedAt": "2026-12-27T08:10:37.965Z"
+      "createdAt": "2026-12-27T13:33:06.590Z",
+      "updatedAt": "2026-12-27T13:33:06.590Z"
     },
     {
       "id": "pf_reel_lakshmi",
@@ -755,8 +756,8 @@
         "editing",
         "commercial"
       ],
-      "createdAt": "2026-12-27T08:10:37.965Z",
-      "updatedAt": "2026-12-27T08:10:37.965Z"
+      "createdAt": "2026-12-27T13:33:06.590Z",
+      "updatedAt": "2026-12-27T13:33:06.590Z"
     },
     {
       "id": "pf_reel_locational",
@@ -780,8 +781,8 @@
         "location",
         "travel"
       ],
-      "createdAt": "2026-12-27T08:10:37.965Z",
-      "updatedAt": "2026-12-27T08:10:37.965Z"
+      "createdAt": "2026-12-27T13:33:06.590Z",
+      "updatedAt": "2026-12-27T13:33:06.590Z"
     },
     {
       "id": "pf_reel_voiceover",
@@ -798,15 +799,15 @@
       "embedUrl": "https://drive.google.com/file/d/1psZNWqrtT2FTu98MS0-q9IrL3v-XNJ0D/preview",
       "aspect": "9:16",
       "year": "2026",
-      "featured": true,
+      "featured": false,
       "published": true,
       "order": 11,
       "tags": [
         "ad",
         "voice-over"
       ],
-      "createdAt": "2026-12-27T08:10:37.965Z",
-      "updatedAt": "2026-12-27T09:52:43.642Z"
+      "createdAt": "2026-12-27T13:33:06.590Z",
+      "updatedAt": "2026-12-27T13:33:06.590Z"
     },
     {
       "id": "pf_reel_celebration",
@@ -830,8 +831,8 @@
         "events",
         "highlight"
       ],
-      "createdAt": "2026-12-27T08:10:37.965Z",
-      "updatedAt": "2026-12-27T08:10:37.965Z"
+      "createdAt": "2026-12-27T13:33:06.590Z",
+      "updatedAt": "2026-12-27T13:33:06.590Z"
     },
     {
       "id": "pf_reel_commercial",
@@ -855,8 +856,8 @@
         "commercial",
         "promo"
       ],
-      "createdAt": "2026-12-27T08:10:37.965Z",
-      "updatedAt": "2026-12-27T08:10:37.965Z"
+      "createdAt": "2026-12-27T13:33:06.590Z",
+      "updatedAt": "2026-12-27T13:33:06.590Z"
     },
     {
       "id": "pf_still_1",
@@ -879,8 +880,8 @@
         "landscape",
         "product"
       ],
-      "createdAt": "2026-12-27T08:10:37.965Z",
-      "updatedAt": "2026-12-27T08:10:37.965Z"
+      "createdAt": "2026-12-27T13:33:06.590Z",
+      "updatedAt": "2026-12-27T13:33:06.590Z"
     },
     {
       "id": "pf_still_2",
@@ -903,8 +904,8 @@
         "landscape",
         "product"
       ],
-      "createdAt": "2026-12-27T08:10:37.965Z",
-      "updatedAt": "2026-12-27T08:10:37.965Z"
+      "createdAt": "2026-12-27T13:33:06.590Z",
+      "updatedAt": "2026-12-27T13:33:06.590Z"
     },
     {
       "id": "pf_still_3",
@@ -927,8 +928,8 @@
         "landscape",
         "product"
       ],
-      "createdAt": "2026-12-27T08:10:37.965Z",
-      "updatedAt": "2026-12-27T08:10:37.965Z"
+      "createdAt": "2026-12-27T13:33:06.590Z",
+      "updatedAt": "2026-12-27T13:33:06.590Z"
     },
     {
       "id": "pf_still_4",
@@ -951,8 +952,8 @@
         "landscape",
         "product"
       ],
-      "createdAt": "2026-12-27T08:10:37.965Z",
-      "updatedAt": "2026-12-27T08:10:37.965Z"
+      "createdAt": "2026-12-27T13:33:06.590Z",
+      "updatedAt": "2026-12-27T13:33:06.590Z"
     },
     {
       "id": "pf_still_5",
@@ -975,8 +976,8 @@
         "landscape",
         "product"
       ],
-      "createdAt": "2026-12-27T08:10:37.965Z",
-      "updatedAt": "2026-12-27T08:10:37.965Z"
+      "createdAt": "2026-12-27T13:33:06.590Z",
+      "updatedAt": "2026-12-27T13:33:06.590Z"
     },
     {
       "id": "pf_still_6",
@@ -999,8 +1000,8 @@
         "landscape",
         "product"
       ],
-      "createdAt": "2026-12-27T08:10:37.965Z",
-      "updatedAt": "2026-12-27T08:10:37.965Z"
+      "createdAt": "2026-12-27T13:33:06.590Z",
+      "updatedAt": "2026-12-27T13:33:06.590Z"
     },
     {
       "id": "pf_still_7",
@@ -1023,8 +1024,8 @@
         "landscape",
         "product"
       ],
-      "createdAt": "2026-12-27T08:10:37.965Z",
-      "updatedAt": "2026-12-27T08:10:37.965Z"
+      "createdAt": "2026-12-27T13:33:06.590Z",
+      "updatedAt": "2026-12-27T13:33:06.590Z"
     },
     {
       "id": "pf_still_8",
@@ -1047,8 +1048,8 @@
         "landscape",
         "product"
       ],
-      "createdAt": "2026-12-27T08:10:37.965Z",
-      "updatedAt": "2026-12-27T08:10:37.965Z"
+      "createdAt": "2026-12-27T13:33:06.590Z",
+      "updatedAt": "2026-12-27T13:33:06.590Z"
     },
     {
       "id": "pf_still_9",
@@ -1071,8 +1072,8 @@
         "landscape",
         "product"
       ],
-      "createdAt": "2026-12-27T08:10:37.965Z",
-      "updatedAt": "2026-12-27T08:10:37.965Z"
+      "createdAt": "2026-12-27T13:33:06.590Z",
+      "updatedAt": "2026-12-27T13:33:06.590Z"
     },
     {
       "id": "pf_still_10",
@@ -1095,8 +1096,8 @@
         "landscape",
         "product"
       ],
-      "createdAt": "2026-12-27T08:10:37.965Z",
-      "updatedAt": "2026-12-27T08:10:37.965Z"
+      "createdAt": "2026-12-27T13:33:06.590Z",
+      "updatedAt": "2026-12-27T13:33:06.590Z"
     },
     {
       "id": "pf_still_11",
@@ -1119,8 +1120,8 @@
         "portrait",
         "product"
       ],
-      "createdAt": "2026-12-27T08:10:37.965Z",
-      "updatedAt": "2026-12-27T08:10:37.965Z"
+      "createdAt": "2026-12-27T13:33:06.590Z",
+      "updatedAt": "2026-12-27T13:33:06.590Z"
     },
     {
       "id": "pf_still_12",
@@ -1143,8 +1144,8 @@
         "portrait",
         "product"
       ],
-      "createdAt": "2026-12-27T08:10:37.965Z",
-      "updatedAt": "2026-12-27T08:10:37.965Z"
+      "createdAt": "2026-12-27T13:33:06.590Z",
+      "updatedAt": "2026-12-27T13:33:06.590Z"
     },
     {
       "id": "pf_still_13",
@@ -1167,8 +1168,8 @@
         "portrait",
         "product"
       ],
-      "createdAt": "2026-12-27T08:10:37.965Z",
-      "updatedAt": "2026-12-27T08:10:37.965Z"
+      "createdAt": "2026-12-27T13:33:06.590Z",
+      "updatedAt": "2026-12-27T13:33:06.590Z"
     },
     {
       "id": "pf_still_14",
@@ -1191,8 +1192,8 @@
         "portrait",
         "product"
       ],
-      "createdAt": "2026-12-27T08:10:37.965Z",
-      "updatedAt": "2026-12-27T08:10:37.965Z"
+      "createdAt": "2026-12-27T13:33:06.590Z",
+      "updatedAt": "2026-12-27T13:33:06.590Z"
     },
     {
       "id": "pf_still_15",
@@ -1215,8 +1216,8 @@
         "landscape",
         "product"
       ],
-      "createdAt": "2026-12-27T08:10:37.965Z",
-      "updatedAt": "2026-12-27T08:10:37.965Z"
+      "createdAt": "2026-12-27T13:33:06.590Z",
+      "updatedAt": "2026-12-27T13:33:06.590Z"
     },
     {
       "id": "pf_still_16",
@@ -1239,8 +1240,8 @@
         "landscape",
         "product"
       ],
-      "createdAt": "2026-12-27T08:10:37.965Z",
-      "updatedAt": "2026-12-27T08:10:37.965Z"
+      "createdAt": "2026-12-27T13:33:06.590Z",
+      "updatedAt": "2026-12-27T13:33:06.590Z"
     },
     {
       "id": "pf_still_17",
@@ -1263,8 +1264,8 @@
         "landscape",
         "product"
       ],
-      "createdAt": "2026-12-27T08:10:37.965Z",
-      "updatedAt": "2026-12-27T08:10:37.965Z"
+      "createdAt": "2026-12-27T13:33:06.590Z",
+      "updatedAt": "2026-12-27T13:33:06.590Z"
     },
     {
       "id": "pf_still_18",
@@ -1287,8 +1288,8 @@
         "landscape",
         "product"
       ],
-      "createdAt": "2026-12-27T08:10:37.965Z",
-      "updatedAt": "2026-12-27T08:10:37.965Z"
+      "createdAt": "2026-12-27T13:33:06.590Z",
+      "updatedAt": "2026-12-27T13:33:06.590Z"
     },
     {
       "id": "pf_still_19",
@@ -1311,8 +1312,8 @@
         "landscape",
         "product"
       ],
-      "createdAt": "2026-12-27T08:10:37.965Z",
-      "updatedAt": "2026-12-27T08:10:37.965Z"
+      "createdAt": "2026-12-27T13:33:06.590Z",
+      "updatedAt": "2026-12-27T13:33:06.590Z"
     },
     {
       "id": "pf_still_20",
@@ -1335,8 +1336,8 @@
         "landscape",
         "product"
       ],
-      "createdAt": "2026-12-27T08:10:37.965Z",
-      "updatedAt": "2026-12-27T08:10:37.965Z"
+      "createdAt": "2026-12-27T13:33:06.590Z",
+      "updatedAt": "2026-12-27T13:33:06.590Z"
     },
     {
       "id": "pf_still_21",
@@ -1359,8 +1360,8 @@
         "portrait",
         "product"
       ],
-      "createdAt": "2026-12-27T08:10:37.965Z",
-      "updatedAt": "2026-12-27T08:10:37.965Z"
+      "createdAt": "2026-12-27T13:33:06.590Z",
+      "updatedAt": "2026-12-27T13:33:06.590Z"
     },
     {
       "id": "pf_still_22",
@@ -1383,8 +1384,8 @@
         "portrait",
         "product"
       ],
-      "createdAt": "2026-12-27T08:10:37.965Z",
-      "updatedAt": "2026-12-27T08:10:37.965Z"
+      "createdAt": "2026-12-27T13:33:06.590Z",
+      "updatedAt": "2026-12-27T13:33:06.590Z"
     },
     {
       "id": "pf_still_23",
@@ -1407,8 +1408,8 @@
         "portrait",
         "product"
       ],
-      "createdAt": "2026-12-27T08:10:37.965Z",
-      "updatedAt": "2026-12-27T08:10:37.965Z"
+      "createdAt": "2026-12-27T13:33:06.590Z",
+      "updatedAt": "2026-12-27T13:33:06.590Z"
     },
     {
       "id": "pf_still_24",
@@ -1431,8 +1432,8 @@
         "portrait",
         "product"
       ],
-      "createdAt": "2026-12-27T08:10:37.965Z",
-      "updatedAt": "2026-12-27T08:10:37.965Z"
+      "createdAt": "2026-12-27T13:33:06.590Z",
+      "updatedAt": "2026-12-27T13:33:06.590Z"
     },
     {
       "id": "pf_still_25",
@@ -1455,8 +1456,8 @@
         "portrait",
         "product"
       ],
-      "createdAt": "2026-12-27T08:10:37.965Z",
-      "updatedAt": "2026-12-27T08:10:37.965Z"
+      "createdAt": "2026-12-27T13:33:06.590Z",
+      "updatedAt": "2026-12-27T13:33:06.590Z"
     },
     {
       "id": "pf_still_26",
@@ -1479,8 +1480,8 @@
         "portrait",
         "product"
       ],
-      "createdAt": "2026-12-27T08:10:37.965Z",
-      "updatedAt": "2026-12-27T08:10:37.965Z"
+      "createdAt": "2026-12-27T13:33:06.590Z",
+      "updatedAt": "2026-12-27T13:33:06.590Z"
     },
     {
       "id": "pf_still_27",
@@ -1503,8 +1504,8 @@
         "portrait",
         "product"
       ],
-      "createdAt": "2026-12-27T08:10:37.965Z",
-      "updatedAt": "2026-12-27T08:10:37.965Z"
+      "createdAt": "2026-12-27T13:33:06.590Z",
+      "updatedAt": "2026-12-27T13:33:06.590Z"
     },
     {
       "id": "pf_still_28",
@@ -1527,8 +1528,8 @@
         "portrait",
         "product"
       ],
-      "createdAt": "2026-12-27T08:10:37.965Z",
-      "updatedAt": "2026-12-27T08:10:37.965Z"
+      "createdAt": "2026-12-27T13:33:06.590Z",
+      "updatedAt": "2026-12-27T13:33:06.590Z"
     },
     {
       "id": "pf_still_31",
@@ -1551,8 +1552,8 @@
         "landscape",
         "product"
       ],
-      "createdAt": "2026-12-27T08:10:37.965Z",
-      "updatedAt": "2026-12-27T08:10:37.965Z"
+      "createdAt": "2026-12-27T13:33:06.590Z",
+      "updatedAt": "2026-12-27T13:33:06.590Z"
     },
     {
       "id": "pf_still_32",
@@ -1575,8 +1576,8 @@
         "landscape",
         "product"
       ],
-      "createdAt": "2026-12-27T08:10:37.965Z",
-      "updatedAt": "2026-12-27T08:10:37.965Z"
+      "createdAt": "2026-12-27T13:33:06.590Z",
+      "updatedAt": "2026-12-27T13:33:06.590Z"
     },
     {
       "id": "pf_still_33",
@@ -1599,8 +1600,8 @@
         "landscape",
         "product"
       ],
-      "createdAt": "2026-12-27T08:10:37.965Z",
-      "updatedAt": "2026-12-27T08:10:37.965Z"
+      "createdAt": "2026-12-27T13:33:06.590Z",
+      "updatedAt": "2026-12-27T13:33:06.590Z"
     },
     {
       "id": "pf_still_34",
@@ -1623,8 +1624,8 @@
         "landscape",
         "product"
       ],
-      "createdAt": "2026-12-27T08:10:37.965Z",
-      "updatedAt": "2026-12-27T08:10:37.965Z"
+      "createdAt": "2026-12-27T13:33:06.590Z",
+      "updatedAt": "2026-12-27T13:33:06.590Z"
     }
   ],
   "clientSpotlights": [
@@ -1926,17 +1927,6 @@
   ],
   "clients": [
     {
-      "id": "cli_8e9da9adf230",
-      "name": "Trayesh Prakash Shukla",
-      "phone": "+919335876855",
-      "normalizedPhone": "919335876855",
-      "whatsapp": "919335876855",
-      "address": "pimpri",
-      "preferredContact": "whatsapp",
-      "createdAt": "2026-12-27T09:50:52.008Z",
-      "updatedAt": "2026-12-27T09:50:52.008Z"
-    },
-    {
       "id": "demo_cli_1",
       "name": "Rohan Deshmukh (Demo)",
       "businessName": "Spice Courtyard Café",
@@ -1949,8 +1939,8 @@
       "specialRequirements": "Focus on signature cold brew and evening lighting.",
       "privateNotes": "Demo sample record — prefers monthly batches of 10 reels.",
       "isDemo": true,
-      "createdAt": "2026-12-27T08:10:37.888Z",
-      "updatedAt": "2026-12-27T08:10:37.888Z"
+      "createdAt": "2026-12-27T13:33:06.484Z",
+      "updatedAt": "2026-12-27T13:33:06.484Z"
     },
     {
       "id": "demo_cli_2",
@@ -1963,8 +1953,8 @@
       "preferredContact": "whatsapp",
       "privateNotes": "Demo sample record — studio product stills & unboxing.",
       "isDemo": true,
-      "createdAt": "2026-12-27T08:10:37.888Z",
-      "updatedAt": "2026-12-27T08:10:37.888Z"
+      "createdAt": "2026-12-27T13:33:06.484Z",
+      "updatedAt": "2026-12-27T13:33:06.484Z"
     },
     {
       "id": "demo_cli_3",
@@ -1976,31 +1966,11 @@
       "preferredContact": "phone",
       "privateNotes": "Demo sample record — multi-day engagement + wedding inquiry.",
       "isDemo": true,
-      "createdAt": "2026-12-27T08:10:37.888Z",
-      "updatedAt": "2026-12-27T08:10:37.888Z"
+      "createdAt": "2026-12-27T13:33:06.484Z",
+      "updatedAt": "2026-12-27T13:33:06.484Z"
     }
   ],
   "enquiries": [
-    {
-      "id": "enq_4b22e4f93b78",
-      "customerName": "Trayesh Prakash Shukla",
-      "phone": "+919335876855",
-      "normalizedPhone": "919335876855",
-      "source": "website",
-      "serviceId": "srv_commercial_ads",
-      "serviceName": "Commercial Advertisements",
-      "dateUndecided": true,
-      "location": "pimpri",
-      "requirements": "",
-      "preferredContact": "whatsapp",
-      "status": "converted",
-      "privacyConsent": true,
-      "createdAt": "2026-12-27T08:12:27.104Z",
-      "updatedAt": "2026-12-27T09:50:52.008Z",
-      "clientId": "cli_8e9da9adf230",
-      "convertedBookingId": "bk_7038caeeeb1c",
-      "convertedProjectId": "proj_3b4e87abe582"
-    },
     {
       "id": "demo_enq_1",
       "customerName": "Vikram Patil (Demo)",
@@ -2022,8 +1992,8 @@
       "status": "new",
       "privacyConsent": true,
       "isDemo": true,
-      "createdAt": "2026-12-27T08:10:37.888Z",
-      "updatedAt": "2026-12-27T08:10:37.888Z"
+      "createdAt": "2026-12-27T13:33:06.484Z",
+      "updatedAt": "2026-12-27T13:33:06.484Z"
     },
     {
       "id": "demo_enq_2",
@@ -2045,27 +2015,11 @@
       "status": "discussing",
       "privacyConsent": true,
       "isDemo": true,
-      "createdAt": "2026-12-27T08:10:37.888Z",
-      "updatedAt": "2026-12-27T08:10:37.888Z"
+      "createdAt": "2026-12-27T13:33:06.484Z",
+      "updatedAt": "2026-12-27T13:33:06.484Z"
     }
   ],
   "bookings": [
-    {
-      "id": "bk_7038caeeeb1c",
-      "clientId": "cli_8e9da9adf230",
-      "projectId": "proj_3b4e87abe582",
-      "enquiryId": "enq_4b22e4f93b78",
-      "projectName": "Trayesh Prakash Shukla — Commercial Advertisements",
-      "serviceName": "Commercial Advertisements",
-      "bookingType": "half_day",
-      "status": "confirmed",
-      "sessions": [],
-      "agreedAmountPaise": 0,
-      "conflictOverridden": false,
-      "notes": "",
-      "createdAt": "2026-12-27T09:50:52.008Z",
-      "updatedAt": "2026-12-27T09:51:20.382Z"
-    },
     {
       "id": "demo_bk_1",
       "clientId": "demo_cli_1",
@@ -2091,8 +2045,8 @@
       "advanceExpectedPaise": 300000,
       "notes": "Bring gimbal, 35mm lens, and portable warm tube light.",
       "isDemo": true,
-      "createdAt": "2026-12-27T08:10:37.888Z",
-      "updatedAt": "2026-12-27T08:10:37.888Z"
+      "createdAt": "2026-12-27T13:33:06.484Z",
+      "updatedAt": "2026-12-27T13:33:06.484Z"
     },
     {
       "id": "demo_bk_2",
@@ -2118,29 +2072,11 @@
       "agreedAmountPaise": 2200000,
       "advanceExpectedPaise": 700000,
       "isDemo": true,
-      "createdAt": "2026-12-27T08:10:37.888Z",
-      "updatedAt": "2026-12-27T08:10:37.888Z"
+      "createdAt": "2026-12-27T13:33:06.484Z",
+      "updatedAt": "2026-12-27T13:33:06.484Z"
     }
   ],
   "projects": [
-    {
-      "id": "proj_3b4e87abe582",
-      "clientId": "cli_8e9da9adf230",
-      "bookingId": "bk_7038caeeeb1c",
-      "enquiryId": "enq_4b22e4f93b78",
-      "name": "Trayesh Prakash Shukla — Commercial Advertisements",
-      "serviceId": "srv_commercial_ads",
-      "serviceName": "Commercial Advertisements",
-      "status": "planning",
-      "pricingModel": "fixed",
-      "baseAgreedAmountPaise": 0,
-      "discountPaise": 0,
-      "paymentMilestones": [],
-      "requirements": "",
-      "deliveryLinks": [],
-      "createdAt": "2026-12-27T09:50:52.008Z",
-      "updatedAt": "2026-12-27T09:50:52.008Z"
-    },
     {
       "id": "demo_proj_1",
       "clientId": "demo_cli_1",
@@ -2174,8 +2110,8 @@
       "deliveryLinks": [],
       "notes": "Matches pricing example: 10 reels @ ₹800 + 2 paid extras = ₹9,600; ₹3,000 paid -> ₹6,600 due.",
       "isDemo": true,
-      "createdAt": "2026-12-27T08:10:37.888Z",
-      "updatedAt": "2026-12-27T08:10:37.888Z"
+      "createdAt": "2026-12-27T13:33:06.484Z",
+      "updatedAt": "2026-12-27T13:33:06.484Z"
     },
     {
       "id": "demo_proj_2",
@@ -2211,8 +2147,8 @@
       ],
       "notes": "Balance overdue since 2 days ago (demo reminder example).",
       "isDemo": true,
-      "createdAt": "2026-12-27T08:10:37.888Z",
-      "updatedAt": "2026-12-27T08:10:37.888Z"
+      "createdAt": "2026-12-27T13:33:06.484Z",
+      "updatedAt": "2026-12-27T13:33:06.484Z"
     },
     {
       "id": "demo_proj_3",
@@ -2242,8 +2178,8 @@
       "requirements": "Full-day photo + highlight film + 1 vertical teaser reel.",
       "deliveryLinks": [],
       "isDemo": true,
-      "createdAt": "2026-12-27T08:10:37.888Z",
-      "updatedAt": "2026-12-27T08:10:37.888Z"
+      "createdAt": "2026-12-27T13:33:06.484Z",
+      "updatedAt": "2026-12-27T13:33:06.484Z"
     }
   ],
   "deliverableLines": [
@@ -2263,7 +2199,7 @@
       "additionalRequestedQuantity": 2,
       "approvedChargeableExtraQuantity": 2,
       "notes": "2 additional reels approved on WhatsApp by Rohan.",
-      "updatedAt": "2026-12-27T08:10:37.888Z"
+      "updatedAt": "2026-12-27T13:33:06.484Z"
     },
     {
       "id": "demo_dl_2",
@@ -2280,7 +2216,7 @@
       "deliveredQuantity": 20,
       "additionalRequestedQuantity": 0,
       "approvedChargeableExtraQuantity": 0,
-      "updatedAt": "2026-12-27T08:10:37.888Z"
+      "updatedAt": "2026-12-27T13:33:06.484Z"
     }
   ],
   "deliverableItems": [
@@ -2293,7 +2229,7 @@
       "status": "delivered",
       "isExtra": false,
       "chargeable": true,
-      "updatedAt": "2026-12-27T08:10:37.888Z"
+      "updatedAt": "2026-12-27T13:33:06.484Z"
     },
     {
       "id": "demo_di_2",
@@ -2304,7 +2240,7 @@
       "status": "delivered",
       "isExtra": false,
       "chargeable": true,
-      "updatedAt": "2026-12-27T08:10:37.888Z"
+      "updatedAt": "2026-12-27T13:33:06.484Z"
     },
     {
       "id": "demo_di_3",
@@ -2315,7 +2251,7 @@
       "status": "delivered",
       "isExtra": false,
       "chargeable": true,
-      "updatedAt": "2026-12-27T08:10:37.888Z"
+      "updatedAt": "2026-12-27T13:33:06.484Z"
     },
     {
       "id": "demo_di_4",
@@ -2326,7 +2262,7 @@
       "status": "delivered",
       "isExtra": false,
       "chargeable": true,
-      "updatedAt": "2026-12-27T08:10:37.888Z"
+      "updatedAt": "2026-12-27T13:33:06.484Z"
     },
     {
       "id": "demo_di_5",
@@ -2337,7 +2273,7 @@
       "status": "delivered",
       "isExtra": false,
       "chargeable": true,
-      "updatedAt": "2026-12-27T08:10:37.888Z"
+      "updatedAt": "2026-12-27T13:33:06.484Z"
     },
     {
       "id": "demo_di_6",
@@ -2348,7 +2284,7 @@
       "status": "delivered",
       "isExtra": false,
       "chargeable": true,
-      "updatedAt": "2026-12-27T08:10:37.888Z"
+      "updatedAt": "2026-12-27T13:33:06.484Z"
     },
     {
       "id": "demo_di_7",
@@ -2359,7 +2295,7 @@
       "status": "delivered",
       "isExtra": false,
       "chargeable": true,
-      "updatedAt": "2026-12-27T08:10:37.888Z"
+      "updatedAt": "2026-12-27T13:33:06.484Z"
     },
     {
       "id": "demo_di_8",
@@ -2370,7 +2306,7 @@
       "status": "approved",
       "isExtra": false,
       "chargeable": true,
-      "updatedAt": "2026-12-27T08:10:37.888Z"
+      "updatedAt": "2026-12-27T13:33:06.484Z"
     },
     {
       "id": "demo_di_9",
@@ -2381,7 +2317,7 @@
       "status": "editing",
       "isExtra": false,
       "chargeable": true,
-      "updatedAt": "2026-12-27T08:10:37.888Z"
+      "updatedAt": "2026-12-27T13:33:06.484Z"
     },
     {
       "id": "demo_di_10",
@@ -2392,7 +2328,7 @@
       "status": "shot",
       "isExtra": false,
       "chargeable": true,
-      "updatedAt": "2026-12-27T08:10:37.888Z"
+      "updatedAt": "2026-12-27T13:33:06.484Z"
     },
     {
       "id": "demo_di_11",
@@ -2403,7 +2339,7 @@
       "status": "sent_for_review",
       "isExtra": true,
       "chargeable": true,
-      "updatedAt": "2026-12-27T08:10:37.888Z"
+      "updatedAt": "2026-12-27T13:33:06.484Z"
     },
     {
       "id": "demo_di_12",
@@ -2414,7 +2350,7 @@
       "status": "planned",
       "isExtra": true,
       "chargeable": true,
-      "updatedAt": "2026-12-27T08:10:37.888Z"
+      "updatedAt": "2026-12-27T13:33:06.484Z"
     }
   ],
   "deliverableAdjustments": [],
@@ -2464,8 +2400,8 @@
       "active": true,
       "lastGeneratedPeriod": "2026-12",
       "isDemo": true,
-      "createdAt": "2026-12-27T08:10:37.888Z",
-      "updatedAt": "2026-12-27T08:10:37.888Z"
+      "createdAt": "2026-12-27T13:33:06.484Z",
+      "updatedAt": "2026-12-27T13:33:06.484Z"
     }
   ],
   "scheduleEvents": [
@@ -2487,8 +2423,8 @@
       "sessionId": "demo_sess_1",
       "status": "scheduled",
       "isDemo": true,
-      "createdAt": "2026-12-27T08:10:37.888Z",
-      "updatedAt": "2026-12-27T08:10:37.888Z"
+      "createdAt": "2026-12-27T13:33:06.484Z",
+      "updatedAt": "2026-12-27T13:33:06.484Z"
     },
     {
       "id": "demo_ev_2",
@@ -2500,8 +2436,8 @@
       "projectId": "demo_proj_1",
       "status": "scheduled",
       "isDemo": true,
-      "createdAt": "2026-12-27T08:10:37.888Z",
-      "updatedAt": "2026-12-27T08:10:37.888Z"
+      "createdAt": "2026-12-27T13:33:06.484Z",
+      "updatedAt": "2026-12-27T13:33:06.484Z"
     },
     {
       "id": "demo_ev_3",
@@ -2521,8 +2457,8 @@
       "sessionId": "demo_sess_2",
       "status": "scheduled",
       "isDemo": true,
-      "createdAt": "2026-12-27T08:10:37.888Z",
-      "updatedAt": "2026-12-27T08:10:37.888Z"
+      "createdAt": "2026-12-27T13:33:06.484Z",
+      "updatedAt": "2026-12-27T13:33:06.484Z"
     },
     {
       "id": "demo_ev_4",
@@ -2534,8 +2470,8 @@
       "projectId": "demo_proj_2",
       "status": "overdue",
       "isDemo": true,
-      "createdAt": "2026-12-27T08:10:37.888Z",
-      "updatedAt": "2026-12-27T08:10:37.888Z"
+      "createdAt": "2026-12-27T13:33:06.484Z",
+      "updatedAt": "2026-12-27T13:33:06.484Z"
     }
   ],
   "payments": [
@@ -2552,7 +2488,7 @@
       "receiptNumber": "AVF-REC-2026-001",
       "privateNote": "Advance received via GPay.",
       "isDemo": true,
-      "createdAt": "2026-12-27T08:10:37.888Z"
+      "createdAt": "2026-12-27T13:33:06.484Z"
     },
     {
       "id": "demo_pay_2",
@@ -2566,7 +2502,7 @@
       "verificationStatus": "verified",
       "receiptNumber": "AVF-REC-2026-002",
       "isDemo": true,
-      "createdAt": "2026-12-27T08:10:37.888Z"
+      "createdAt": "2026-12-27T13:33:06.484Z"
     }
   ],
   "expenses": [
@@ -2578,7 +2514,7 @@
       "amountPaise": 35000,
       "date": "2026-12-26",
       "isDemo": true,
-      "createdAt": "2026-12-27T08:10:37.888Z"
+      "createdAt": "2026-12-27T13:33:06.484Z"
     },
     {
       "id": "demo_exp_2",
@@ -2588,7 +2524,7 @@
       "amountPaise": 90000,
       "date": "2026-12-22",
       "isDemo": true,
-      "createdAt": "2026-12-27T08:10:37.888Z"
+      "createdAt": "2026-12-27T13:33:06.484Z"
     },
     {
       "id": "demo_exp_3",
@@ -2597,7 +2533,7 @@
       "amountPaise": 140000,
       "date": "2026-12-22",
       "isDemo": true,
-      "createdAt": "2026-12-27T08:10:37.888Z"
+      "createdAt": "2026-12-27T13:33:06.484Z"
     }
   ],
   "documents": [
@@ -2629,7 +2565,7 @@
       "paymentTerms": "Balance payable via UPI or cash.",
       "status": "sent",
       "isDemo": true,
-      "createdAt": "2026-12-27T08:10:37.888Z"
+      "createdAt": "2026-12-27T13:33:06.484Z"
     }
   ],
   "reminders": [
@@ -2648,11 +2584,11 @@
         "in_app"
       ],
       "repeat": "none",
-      "status": "scheduled",
+      "status": "due",
       "dedupeKey": "booking:demo_bk_1:2h",
       "isDemo": true,
-      "createdAt": "2026-12-27T08:10:37.888Z",
-      "updatedAt": "2026-12-27T08:10:37.888Z"
+      "createdAt": "2026-12-27T13:33:06.484Z",
+      "updatedAt": "2026-12-27T13:52:08.349Z"
     },
     {
       "id": "demo_rem_2",
@@ -2673,8 +2609,8 @@
       "templateLanguage": "en",
       "dedupeKey": "payment:demo_proj_2:overdue",
       "isDemo": true,
-      "createdAt": "2026-12-27T08:10:37.888Z",
-      "updatedAt": "2026-12-27T08:10:37.888Z"
+      "createdAt": "2026-12-27T13:33:06.484Z",
+      "updatedAt": "2026-12-27T13:33:06.484Z"
     },
     {
       "id": "demo_rem_3",
@@ -2689,22 +2625,22 @@
       "repeat": "none",
       "status": "due",
       "isDemo": true,
-      "createdAt": "2026-12-27T08:10:37.888Z",
-      "updatedAt": "2026-12-27T08:10:37.888Z"
+      "createdAt": "2026-12-27T13:33:06.484Z",
+      "updatedAt": "2026-12-27T13:33:06.484Z"
     }
   ],
   "notifications": [
     {
-      "id": "not_dd383d81e7af",
-      "title": "New website enquiry — Trayesh Prakash Shukla",
-      "body": "Commercial Advertisements · pimpri · Date undecided",
+      "id": "not_0548b553c6c4",
+      "reminderId": "demo_rem_1",
+      "title": "Leave for Spice Courtyard shoot (Wakad)",
+      "body": "Reminder due (personal)",
       "channel": "in_app",
       "status": "unread",
       "deliveryVerified": true,
-      "actionUrl": "/studio/work?tab=enquiries",
-      "whatsappPhone": "919335876855",
-      "whatsappMessage": "Hello Trayesh Prakash Shukla, thank you for contacting AV Films about Commercial Advertisements. Let's discuss your requirements!",
-      "createdAt": "2026-12-27T08:12:27.104Z"
+      "actionUrl": "/studio/work/demo_proj_1",
+      "whatsappPhone": "919823011223",
+      "createdAt": "2026-12-27T13:52:08.349Z"
     },
     {
       "id": "demo_not_1",
@@ -2717,7 +2653,7 @@
       "actionUrl": "/studio/work?tab=enquiries",
       "whatsappPhone": "919011022334",
       "whatsappMessage": "Hello Vikram Patil, thank you for contacting AV Films about Shop Opening & Inauguration Coverage.",
-      "createdAt": "2026-12-27T08:10:37.888Z"
+      "createdAt": "2026-12-27T13:33:06.484Z"
     },
     {
       "id": "demo_not_2",
@@ -2730,65 +2666,17 @@
       "actionUrl": "/studio/work/demo_proj_2",
       "whatsappPhone": "919765044556",
       "whatsappMessage": "Hello Priya Kulkarni, friendly reminder regarding Aarohi Ceramics — Festive Stills. Remaining balance: ₹4,000.",
-      "createdAt": "2026-12-27T08:10:37.888Z"
+      "createdAt": "2026-12-27T13:33:06.484Z"
     }
   ],
   "activityLog": [
-    {
-      "entityType": "website",
-      "entityId": "pf_reel_voiceover",
-      "action": "portfolio_updated",
-      "summary": "Updated portfolio item \"Narrated Commercial Spot\" (published)",
-      "id": "act_58c1455733b0",
-      "createdAt": "2026-12-27T09:52:43.646Z"
-    },
-    {
-      "entityType": "website",
-      "entityId": "pf_reel_voiceover",
-      "action": "portfolio_updated",
-      "summary": "Updated portfolio item \"Narrated Commercial Spot\" (draft)",
-      "id": "act_dd1c8b9c28e8",
-      "createdAt": "2026-12-27T09:52:42.269Z"
-    },
-    {
-      "entityType": "website",
-      "entityId": "pf_reel_voiceover",
-      "action": "portfolio_updated",
-      "summary": "Updated portfolio item \"Narrated Commercial Spot\" (draft)",
-      "id": "act_2c19d5757450",
-      "createdAt": "2026-12-27T09:52:40.962Z"
-    },
-    {
-      "entityType": "booking",
-      "entityId": "bk_7038caeeeb1c",
-      "action": "updated",
-      "summary": "Booking status updated to confirmed for Trayesh Prakash Shukla — Commercial Advertisements",
-      "id": "act_462af3f3ef00",
-      "createdAt": "2026-12-27T09:51:20.382Z"
-    },
-    {
-      "entityType": "booking",
-      "entityId": "bk_7038caeeeb1c",
-      "action": "converted_from_enquiry",
-      "summary": "Converted enquiry from Trayesh Prakash Shukla into tentative booking \"Trayesh Prakash Shukla — Commercial Advertisements\"",
-      "id": "act_6bad59b39524",
-      "createdAt": "2026-12-27T09:50:52.009Z"
-    },
-    {
-      "entityType": "enquiry",
-      "entityId": "enq_4b22e4f93b78",
-      "action": "created",
-      "summary": "Website enquiry received from Trayesh Prakash Shukla for Commercial Advertisements",
-      "id": "act_9eac178b6f5b",
-      "createdAt": "2026-12-27T08:12:27.108Z"
-    },
     {
       "id": "demo_act_1",
       "entityType": "enquiry",
       "entityId": "demo_enq_1",
       "action": "created",
       "summary": "Demo website enquiry submitted by Vikram Patil (Patil Footwear Showroom)",
-      "createdAt": "2026-12-27T08:10:37.888Z"
+      "createdAt": "2026-12-27T13:33:06.484Z"
     },
     {
       "id": "demo_act_2",
@@ -2796,7 +2684,7 @@
       "entityId": "demo_pay_1",
       "action": "recorded",
       "summary": "₹3,000 advance recorded for Spice Courtyard — Dec Reels Batch (UPI)",
-      "createdAt": "2026-12-27T08:10:37.888Z"
+      "createdAt": "2026-12-27T13:33:06.484Z"
     }
   ]
 }

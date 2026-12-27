@@ -4,7 +4,8 @@
   --color-paper: #F7F4EE;
   --color-surface: #FDFBF7;
   --color-linen: #EFE9DF;
-  --color-studio-nav: #F2EEE7;
+  --color-studio-bg: #F5F6F7;
+  --color-studio-nav: #FFFFFF;
   --color-ink: #1F1B16;
   --color-ink-deep: #161513;
   --color-graphite: #5E554A;
@@ -16,19 +17,30 @@
   --color-warn: #A16207;
   --color-danger: #B42318;
   --color-info: #25578A;
-  --color-border-warm: #E3DCD0;
+  --color-border-warm: #E6E0D8;
+  --color-border-studio: #E3E5E7;
   --font-display: "Cormorant Garamond", Georgia, serif;
   --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 }
 
 :root {
+  --dur-instant: 90ms;
+  --dur-fast: 150ms;
+  --dur-std: 220ms;
+  --dur-modal: 280ms;
+  --ease-ui: cubic-bezier(0.2, 0, 0, 1);
+  --ease-entrance: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-exit: cubic-bezier(0.4, 0, 1, 1);
   --ease-out-quart: cubic-bezier(0.22, 1, 0.36, 1);
   color-scheme: light;
 }
 
 html {
   scroll-behavior: smooth;
+  overscroll-behavior-y: auto;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 body {
@@ -36,6 +48,7 @@ body {
   color: #1F1B16;
   font-family: var(--font-sans);
   overflow-x: clip;
+  overscroll-behavior-y: auto;
 }
 
 .font-display {
@@ -48,29 +61,155 @@ body {
 }
 
 .photo-frame {
-  box-shadow: 0 1px 2px rgba(31, 27, 22, 0.08), inset 0 0 0 1px rgba(31, 27, 22, 0.06);
+  outline: 1px solid rgba(31, 27, 22, 0.08);
+  outline-offset: -1px;
+  box-shadow: 0 4px 14px -2px rgba(31, 27, 22, 0.09), 0 14px 28px -10px rgba(31, 27, 22, 0.08);
+  transition: transform 280ms var(--ease-entrance), box-shadow 280ms var(--ease-entrance);
+}
+
+.photo-frame:hover {
+  box-shadow: 0 8px 20px -4px rgba(31, 27, 22, 0.12), 0 20px 40px -12px rgba(31, 27, 22, 0.14);
+}
+
+.mount-card {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(253, 251, 247, 0.94) 100%);
+  border: 1px solid rgba(31, 27, 22, 0.08);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95), 0 4px 12px rgba(31, 27, 22, 0.04), 0 22px 48px -12px rgba(31, 27, 22, 0.11);
+  transition: box-shadow 260ms var(--ease-ui), border-color 240ms var(--ease-ui);
 }
 
 .surface-card {
-  background-color: #FDFBF7;
-  border: 1px solid #E3DCD0;
-  box-shadow: 0 1px 2px rgba(31, 27, 22, 0.04);
+  background: linear-gradient(180deg, #FFFFFF 0%, #FDFBF7 100%);
+  border: 1px solid rgba(31, 27, 22, 0.08);
+  box-shadow: 0 1px 2px rgba(31, 27, 22, 0.04), 0 8px 24px -4px rgba(31, 27, 22, 0.07);
+  transition: transform 260ms var(--ease-entrance), box-shadow 260ms var(--ease-entrance), border-color 200ms var(--ease-ui);
+}
+
+.card-lift {
+  transition: transform 260ms var(--ease-entrance), box-shadow 260ms var(--ease-entrance), border-color 200ms var(--ease-ui);
+}
+
+.card-lift:hover {
+  transform: translateY(-3px);
+  border-color: rgba(184, 74, 39, 0.24);
+  box-shadow: 0 6px 16px -4px rgba(31, 27, 22, 0.07), 0 20px 38px -10px rgba(31, 27, 22, 0.13);
 }
 
 .studio-card {
   background-color: #FFFFFF;
-  border: 1px solid #E5DFD5;
-  box-shadow: 0 1px 2px rgba(31, 27, 22, 0.03);
+  border: 1px solid #E3E5E7;
+  transition: border-color 180ms var(--ease-ui), box-shadow 180ms var(--ease-ui);
 }
 
-/* Smooth reduced-motion-safe subtle reveal */
+button,
+a,
+input,
+select,
+textarea {
+  transition: background-color 160ms var(--ease-ui),
+    border-color 160ms var(--ease-ui),
+    color 160ms var(--ease-ui),
+    box-shadow 160ms var(--ease-ui),
+    transform 120ms var(--ease-ui),
+    opacity 160ms var(--ease-ui);
+}
+
+.studio-btn:active:not(:disabled),
+button:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .animate-fade-up {
-    animation: fadeUp 0.55s var(--ease-out-quart) both;
+    animation: fadeUp 0.55s var(--ease-entrance) both;
   }
+  .animate-backdrop {
+    animation: backdropIn 220ms var(--ease-ui) both;
+  }
+  .studio-drift {
+    animation: studioDrift 18s ease-in-out infinite alternate;
+  }
+  .marquee-track {
+    animation: marqueeSlide 34s linear infinite;
+  }
+  .marquee-track:hover {
+    animation-play-state: paused;
+  }
+  .studio-page {
+    animation: studioPageIn 260ms var(--ease-entrance) both;
+  }
+  .studio-modal {
+    animation: studioModalIn var(--dur-modal) var(--ease-entrance) both;
+  }
+  .studio-sheet {
+    animation: studioSheetIn var(--dur-modal) var(--ease-entrance) both;
+  }
+  .studio-popover {
+    animation: studioPopoverIn var(--dur-std) var(--ease-entrance) both;
+  }
+  .smooth-panel {
+    animation: smoothPanelIn 220ms var(--ease-entrance) both;
+  }
+  .viewer-enter {
+    animation: viewerEnter 260ms var(--ease-entrance) both;
+  }
+  .viewer-controls {
+    transition: opacity 160ms var(--ease-ui), background-color 160ms var(--ease-ui);
+  }
+  @keyframes viewerEnter {
+    from { opacity: 0; transform: scale(0.985); }
+    to { opacity: 1; transform: scale(1); }
+  }
+
   @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes backdropIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes studioDrift {
+    0% { transform: translate(0, 0) scale(1); }
+    100% { transform: translate(-18px, 14px) scale(1.04); }
+  }
+  @keyframes marqueeSlide {
+    0% { transform: translate3d(0, 0, 0); }
+    100% { transform: translate3d(-50%, 0, 0); }
+  }
+  @keyframes studioPageIn {
     from { opacity: 0; transform: translateY(10px); }
     to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes navProgress {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(220%); }
+  }
+  @keyframes studioModalIn {
+    from { opacity: 0; transform: scale(0.97) translateY(6px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+  }
+  @keyframes studioSheetIn {
+    from { opacity: 0; transform: translateY(18px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes studioPopoverIn {
+    from { opacity: 0; transform: translateY(-5px) scale(0.98); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  @keyframes smoothPanelIn {
+    from { opacity: 0; transform: translateY(-4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
   }
 }
 

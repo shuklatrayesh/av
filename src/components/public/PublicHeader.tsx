@@ -3,14 +3,12 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
-import { Menu, MessageCircle, X } from "lucide-react";
-import { buildWhatsAppUrl } from "@/lib/domain/calculations";
+import { Menu, X } from "lucide-react";
 
 interface Props {
   businessName: string;
   logoUrl: string;
   location: string;
-  primaryWhatsapp: string;
 }
 
 const NAV_LINKS = [
@@ -21,38 +19,43 @@ const NAV_LINKS = [
   { href: "/enquire", label: "Contact" },
 ];
 
-export function PublicHeader({ businessName, logoUrl, location, primaryWhatsapp }: Props) {
+export function PublicHeader({ businessName, logoUrl, location }: Props) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-border-warm/90 bg-paper/95 backdrop-blur-sm">
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
-        <Link href="/" className="flex items-center gap-3 shrink-0" onClick={() => setOpen(false)}>
-          <img
-            src={logoUrl}
-            alt={businessName}
-            className="h-9 w-9 rounded object-contain bg-surface border border-border-warm p-0.5"
-          />
-          <div className="leading-tight">
-            <span className="block font-display text-xl font-semibold tracking-tight text-ink">
-              {businessName}
-            </span>
-            <span className="block font-mono-tabular text-[10px] uppercase tracking-[0.14em] text-muted">
-              {location}
-            </span>
-          </div>
+    <header className="sticky top-0 z-40 w-full bg-surface/85 backdrop-blur-md border-b border-ink/[0.08] shadow-[0_2px_18px_rgba(31,27,22,0.05)]">
+      <div className="h-14 md:h-16 max-w-[1320px] w-full mx-auto px-4 sm:px-8 lg:px-14 flex items-center justify-between gap-3">
+        <Link
+          href="/"
+          prefetch={true}
+          className="inline-flex items-center gap-2.5 min-h-[42px] rounded-lg shrink-0"
+          onClick={() => setOpen(false)}
+        >
+          <span className="h-10 w-10 bg-white rounded-lg border border-ink/[0.08] overflow-hidden flex items-center justify-center shrink-0 shadow-[0_2px_8px_rgba(31,27,22,0.08)]">
+            <img src={logoUrl} alt={`${businessName} mark`} className="h-full w-full object-contain scale-105" />
+          </span>
+          <span className="font-medium text-base text-ink tracking-tight">{businessName}</span>
+          <span aria-hidden="true" className="hidden sm:inline-block w-px h-3.5 bg-ink/15" />
+          <span className="hidden sm:inline text-xs text-muted">{location}</span>
         </Link>
 
-        <nav aria-label="Primary navigation" className="hidden md:flex items-center gap-7">
+        <nav
+          aria-label="Primary navigation"
+          className="hidden md:flex items-center gap-1 p-1 rounded-xl bg-linen/80 border border-ink/[0.06] shadow-[inset_0_1px_2px_rgba(31,27,22,0.03)]"
+        >
           {NAV_LINKS.map((item) => {
-            const active = pathname === item.href || (item.href !== "/" && pathname.startsWith(item.href));
+            const active =
+              pathname === item.href || (item.href !== "/" && pathname.startsWith(item.href));
             return (
               <Link
                 key={item.href}
                 href={item.href}
-                className={`text-sm transition-colors ${
-                  active ? "text-accent font-medium" : "text-graphite hover:text-ink"
+                prefetch={true}
+                className={`min-h-[34px] px-3.5 rounded-lg text-sm font-medium inline-flex items-center transition-all duration-150 ${
+                  active
+                    ? "bg-surface text-ink shadow-[0_1px_3px_rgba(31,27,22,0.08)]"
+                    : "text-graphite hover:text-ink"
                 }`}
               >
                 {item.label}
@@ -61,28 +64,20 @@ export function PublicHeader({ businessName, logoUrl, location, primaryWhatsapp 
           })}
         </nav>
 
-        <div className="hidden md:flex items-center gap-3">
-          <a
-            href={buildWhatsAppUrl(primaryWhatsapp, "Hello AV Films, I'd like to discuss a project.")}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-graphite hover:text-ink border border-border-warm rounded-md bg-surface transition-colors"
-          >
-            <MessageCircle className="h-3.5 w-3.5 text-success" />
-            WhatsApp
-          </a>
+        <div className="hidden md:flex items-center">
           <Link
             href="/enquire"
-            className="inline-flex items-center px-4 py-2 text-xs font-medium bg-ink text-paper rounded-md hover:bg-accent transition-colors"
+            prefetch={true}
+            className="min-h-[38px] px-4 rounded-[10px] bg-ink text-surface text-xs font-medium inline-flex items-center shadow-[0_2px_10px_rgba(31,27,22,0.15)] hover:bg-accent hover:shadow-[0_6px_18px_rgba(184,74,39,0.28)] transition-all duration-150 active:scale-[0.97]"
           >
-            Start a Project
+            Book a Shoot
           </Link>
         </div>
 
         <button
           type="button"
           onClick={() => setOpen((v) => !v)}
-          className="md:hidden inline-flex h-10 w-10 items-center justify-center rounded-md border border-border-warm bg-surface text-ink"
+          className="md:hidden inline-flex h-10 w-10 items-center justify-center rounded-[10px] border border-ink/[0.08] bg-surface text-ink shadow-xs"
           aria-label={open ? "Close menu" : "Open menu"}
           aria-expanded={open}
         >
@@ -91,15 +86,16 @@ export function PublicHeader({ businessName, logoUrl, location, primaryWhatsapp 
       </div>
 
       {open && (
-        <div className="md:hidden border-t border-border-warm bg-surface px-4 py-4 space-y-1">
+        <div className="md:hidden border-t border-ink/[0.08] bg-surface px-4 py-4 space-y-1 studio-popover shadow-lg">
           {NAV_LINKS.map((item) => {
             const active = pathname === item.href;
             return (
               <Link
                 key={item.href}
                 href={item.href}
+                prefetch={true}
                 onClick={() => setOpen(false)}
-                className={`block rounded-md px-3 py-2.5 text-sm ${
+                className={`block rounded-[10px] px-3 py-2.5 text-sm ${
                   active ? "bg-linen text-accent font-medium" : "text-ink hover:bg-paper"
                 }`}
               >
@@ -107,23 +103,15 @@ export function PublicHeader({ businessName, logoUrl, location, primaryWhatsapp 
               </Link>
             );
           })}
-          <div className="pt-3 mt-2 border-t border-border-warm flex flex-col gap-2">
+          <div className="pt-3 mt-2 border-t border-ink/[0.08]">
             <Link
               href="/enquire"
+              prefetch={true}
               onClick={() => setOpen(false)}
-              className="w-full text-center px-4 py-2.5 text-sm font-medium bg-ink text-paper rounded-md"
+              className="w-full block text-center px-4 py-2.5 text-sm font-medium bg-ink text-surface rounded-[10px] shadow-[0_2px_10px_rgba(31,27,22,0.14)]"
             >
-              Start a Project / Enquire
+              Book a Shoot
             </Link>
-            <a
-              href={buildWhatsAppUrl(primaryWhatsapp, "Hello AV Films, I'd like to discuss a project.")}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-medium border border-border-warm rounded-md bg-paper text-ink"
-            >
-              <MessageCircle className="h-4 w-4 text-success" />
-              Chat on WhatsApp
-            </a>
           </div>
         </div>
       )}

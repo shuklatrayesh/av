@@ -170,50 +170,48 @@ export default function SettingsPage() {
         </div>
       </form>
 
-      {/* Integrations Status */}
-      <section className="studio-card rounded-lg p-5 space-y-3 text-xs">
-        <h2 className="text-sm font-semibold text-ink">Integrations Readiness</h2>
-        <div className="divide-y divide-border-warm">
-          {[
-            { name: "Database & Auth Mode", ok: true, detail: data.integrationStatus.dataMode === "firebase" ? "Firebase Cloud Firestore" : "Local atomic server JSON (.data/studio-db.json)" },
-            { name: "Firebase Cloud (optional upgrade)", ok: data.integrationStatus.firebaseConfigured, detail: data.integrationStatus.firebaseConfigured ? "Configured" : "Add Firebase keys in .env.local to migrate to Cloud Firestore + Auth" },
-            { name: "Background Web Push (VAPID)", ok: data.integrationStatus.webPushConfigured, detail: data.integrationStatus.webPushConfigured ? "Configured" : "Requires VAPID keys in .env.local + Cron hitting /api/studio/reminders/tick" },
-            { name: "Google Calendar Sync", ok: data.integrationStatus.googleCalendarConfigured, detail: data.integrationStatus.googleCalendarConfigured ? "Connected" : "Requires GOOGLE_CLIENT_ID / SECRET OAuth credentials" },
-            { name: "WhatsApp Business Cloud API", ok: data.integrationStatus.whatsappApiConfigured, detail: data.integrationStatus.whatsappApiConfigured ? "Connected" : "Using honest manual prefilled WhatsApp shortcuts" },
-            { name: "Email Alerts (Resend)", ok: data.integrationStatus.emailConfigured, detail: data.integrationStatus.emailConfigured ? "Connected" : "Optional — add RESEND_API_KEY in .env.local" },
-          ].map((item) => (
-            <div key={item.name} className="py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-1">
-              <span className="font-medium text-ink">{item.name}</span>
-              <span className={item.ok ? "text-success font-medium" : "text-muted"}>{item.detail}</span>
-            </div>
-          ))}
-        </div>
-      </section>
+      {/* Integrations Status & Backups (collapsed so daily settings stay simple) */}
+      <details className="studio-card rounded-lg p-5 text-xs">
+        <summary className="text-sm font-semibold text-ink cursor-pointer">
+          Advanced: Backups, Exports &amp; Connected Services
+        </summary>
+        <div className="mt-4 space-y-4">
+          <div className="flex flex-wrap gap-2">
+            <a href="/api/studio/export?type=backup" className="inline-flex items-center gap-1.5 rounded border border-border-warm px-3 py-2 font-medium hover:bg-linen">
+              <Download className="h-3.5 w-3.5" /> Download Full Backup
+            </a>
+            <a href="/api/studio/export?type=payments_csv" className="inline-flex items-center gap-1.5 rounded border border-border-warm px-3 py-2 font-medium hover:bg-linen">
+              <Download className="h-3.5 w-3.5" /> Payments CSV
+            </a>
+            <a href="/api/studio/export?type=expenses_csv" className="inline-flex items-center gap-1.5 rounded border border-border-warm px-3 py-2 font-medium hover:bg-linen">
+              <Download className="h-3.5 w-3.5" /> Expenses CSV
+            </a>
+            {data.demoSeeded ? (
+              <button type="button" onClick={clearDemo} className="inline-flex items-center gap-1.5 rounded border border-danger/30 text-danger px-3 py-2 font-medium hover:bg-danger/5">
+                <Trash2 className="h-3.5 w-3.5" /> Clear Demo Sample Data
+              </button>
+            ) : (
+              <button type="button" onClick={restoreDemo} className="inline-flex items-center gap-1.5 rounded border border-border-warm px-3 py-2 font-medium hover:bg-linen">
+                Restore Demo Samples
+              </button>
+            )}
+          </div>
 
-      {/* Backups & Demo Data */}
-      <section className="studio-card rounded-lg p-5 space-y-4 text-xs">
-        <h2 className="text-sm font-semibold text-ink">Data Export & Demo Controls</h2>
-        <div className="flex flex-wrap gap-2">
-          <a href="/api/studio/export?type=backup" className="inline-flex items-center gap-1.5 rounded border border-border-warm px-3 py-2 font-medium hover:bg-linen">
-            <Download className="h-3.5 w-3.5" /> Download Full JSON Backup
-          </a>
-          <a href="/api/studio/export?type=payments_csv" className="inline-flex items-center gap-1.5 rounded border border-border-warm px-3 py-2 font-medium hover:bg-linen">
-            <Download className="h-3.5 w-3.5" /> Payments CSV
-          </a>
-          <a href="/api/studio/export?type=expenses_csv" className="inline-flex items-center gap-1.5 rounded border border-border-warm px-3 py-2 font-medium hover:bg-linen">
-            <Download className="h-3.5 w-3.5" /> Expenses CSV
-          </a>
-          {data.demoSeeded ? (
-            <button type="button" onClick={clearDemo} className="inline-flex items-center gap-1.5 rounded border border-danger/30 text-danger px-3 py-2 font-medium hover:bg-danger/5">
-              <Trash2 className="h-3.5 w-3.5" /> Clear Demo Sample Data
-            </button>
-          ) : (
-            <button type="button" onClick={restoreDemo} className="inline-flex items-center gap-1.5 rounded border border-border-warm px-3 py-2 font-medium hover:bg-linen">
-              Restore Demo Samples
-            </button>
-          )}
+          <div className="divide-y divide-border-warm border-t border-border-warm pt-2">
+            {[
+              { name: "Storage Mode", ok: true, detail: data.integrationStatus.dataMode === "firebase" ? "Cloud (Firebase)" : "Local Studio Storage" },
+              { name: "Phone Push Alerts", ok: data.integrationStatus.webPushConfigured, detail: data.integrationStatus.webPushConfigured ? "Ready" : "Optional (in-app alerts active)" },
+              { name: "Google Calendar Sync", ok: data.integrationStatus.googleCalendarConfigured, detail: data.integrationStatus.googleCalendarConfigured ? "Connected" : "Optional (needs Google account setup)" },
+              { name: "WhatsApp Shortcut", ok: true, detail: data.integrationStatus.whatsappApiConfigured ? "Auto-send connected" : "Opens WhatsApp with message ready to send" },
+            ].map((item) => (
+              <div key={item.name} className="py-2 flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+                <span className="font-medium text-ink">{item.name}</span>
+                <span className={item.ok ? "text-success font-medium" : "text-muted"}>{item.detail}</span>
+              </div>
+            ))}
+          </div>
         </div>
-      </section>
+      </details>
     </div>
   );
 }

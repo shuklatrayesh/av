@@ -119,29 +119,30 @@ function WorkContent() {
           <p className="text-xs text-muted">Projects, enquiries, confirmed bookings, and monthly client plans in one place.</p>
         </div>
         <div className="flex gap-2">
-          <button type="button" onClick={() => openQuickAction("enquiry")} className="inline-flex items-center gap-1 rounded-md border border-border-warm bg-white px-3 py-1.5 text-xs font-medium text-ink hover:border-accent">
-            <Plus className="h-3.5 w-3.5" /> Enquiry
+          <button type="button" onClick={() => openQuickAction("event")} className="studio-btn inline-flex items-center gap-1 rounded-md border border-[#E3E5E7] bg-white px-3 py-1.5 text-xs font-medium text-[#202124] hover:border-accent">
+            <Plus className="h-3.5 w-3.5" /> Shoot / Event
           </button>
-          <button type="button" onClick={() => openQuickAction("booking")} className="inline-flex items-center gap-1 rounded-md bg-ink px-3.5 py-1.5 text-xs font-medium text-paper hover:bg-accent">
+          <button type="button" onClick={() => openQuickAction("booking")} className="studio-btn inline-flex items-center gap-1 rounded-md bg-[#202124] px-3.5 py-1.5 text-xs font-medium text-white hover:bg-accent">
             <Plus className="h-3.5 w-3.5" /> Booking
           </button>
         </div>
       </div>
 
-      {/* Tabs */}
-      <div className="flex flex-wrap gap-1 border-b border-border-warm">
+      {/* Tabs: All, Upcoming, In progress, Completed, Enquiries */}
+      <div className="flex flex-wrap gap-1 border-b border-[#E3E5E7]">
         {[
-          { k: "projects", l: `Projects (${data.projects.length})` },
+          { k: "projects", l: `All (${data.projects.length})` },
+          { k: "upcoming", l: `Upcoming (${data.bookings.filter((b) => !["completed", "cancelled"].includes(b.status)).length})` },
+          { k: "in_progress", l: `In progress (${data.projects.filter((p) => ["shooting", "shoot_completed", "editing", "client_review", "revisions", "ready_for_delivery"].includes(p.status)).length})` },
+          { k: "completed", l: `Completed (${data.projects.filter((p) => ["delivered", "completed"].includes(p.status)).length})` },
           { k: "enquiries", l: `Enquiries (${data.enquiries.length})` },
-          { k: "bookings", l: `Bookings (${data.bookings.length})` },
-          { k: "monthly", l: `Monthly Clients (${data.recurringPackages.length})` },
         ].map((t) => (
           <button
             key={t.k}
             type="button"
             onClick={() => setTab(t.k)}
             className={`px-4 py-2 text-xs font-medium border-b-2 transition-colors ${
-              tab === t.k ? "border-accent text-accent" : "border-transparent text-muted hover:text-ink"
+              tab === t.k ? "border-accent text-accent" : "border-transparent text-[#6B7077] hover:text-[#202124]"
             }`}
           >
             {t.l}
@@ -149,13 +150,16 @@ function WorkContent() {
         ))}
       </div>
 
-      {/* Projects */}
-      {tab === "projects" && (
-        <div className="grid gap-3.5">
-          {data.projects.length === 0 ? (
-            <div className="studio-card rounded-lg p-10 text-center text-sm text-muted">No projects yet. Create a booking or convert an enquiry.</div>
-          ) : (
-            data.projects.map((p) => {
+      {/* Projects (All / In progress / Completed) */}
+      {(tab === "projects" || tab === "in_progress" || tab === "completed") && (
+        <div className="grid gap-3">
+          {data.projects
+            .filter((p) => {
+              if (tab === "in_progress") return ["shooting", "shoot_completed", "editing", "client_review", "revisions", "ready_for_delivery"].includes(p.status);
+              if (tab === "completed") return ["delivered", "completed"].includes(p.status);
+              return true;
+            })
+            .map((p) => {
               const cli = data.clients.find((c) => c.id === p.clientId);
               const fin = calculateProjectFinancials({
                 project: p,
@@ -203,8 +207,7 @@ function WorkContent() {
                   </div>
                 </Link>
               );
-            })
-          )}
+            })}
         </div>
       )}
 
@@ -226,6 +229,11 @@ function WorkContent() {
                     {e.serviceName} · {e.dateUndecided ? "Date undecided" : `Pref: ${formatDateIN(e.preferredDate)}`}
                     {e.location ? ` · ${e.location}` : ""}
                   </p>
+                  {e.referenceTitle && (
+                    <p className="text-xs text-accent font-medium">
+                      Reference: {e.referenceTitle}
+                    </p>
+                  )}
                   {e.requirements && <p className="text-xs text-muted line-clamp-2">{e.requirements}</p>}
                 </div>
                 <div className="flex flex-wrap items-center gap-2 shrink-0">
@@ -251,13 +259,13 @@ function WorkContent() {
         </div>
       )}
 
-      {/* Bookings */}
-      {tab === "bookings" && (
-        <div className="studio-card rounded-lg divide-y divide-border-warm">
-          {data.bookings.length === 0 ? (
-            <p className="p-10 text-center text-sm text-muted">No bookings yet.</p>
-          ) : (
-            data.bookings.map((b) => {
+      {/* Upcoming Shoots (chronological) */}
+      {tab === "upcoming" && (
+        <div className="studio-card rounded-xl divide-y divide-[#E3E5E7]">
+          {data.bookings
+            .filter((b) => !["completed", "cancelled"].includes(b.status))
+            .sort((a, b) => (a.sessions[0]?.date || "9999").localeCompare(b.sessions[0]?.date || "9999"))
+            .map((b) => {
               const cli = data.clients.find((c) => c.id === b.clientId);
               const s = b.sessions[0];
               return (
@@ -304,8 +312,7 @@ function WorkContent() {
                   </div>
                 </div>
               );
-            })
-          )}
+            })}
         </div>
       )}
 

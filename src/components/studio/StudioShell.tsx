@@ -26,7 +26,6 @@ import { formatDateIN, formatINR } from "@/lib/domain/calculations";
 
 const MAIN_NAV = [
   { href: "/studio", label: "Home", icon: Home, exact: true },
-  { href: "/studio/calendar", label: "Calendar", icon: Calendar },
   { href: "/studio/work", label: "Work", icon: Briefcase },
   { href: "/studio/clients", label: "Clients", icon: Users },
   { href: "/studio/money", label: "Money", icon: IndianRupee },
@@ -96,18 +95,18 @@ export function StudioShell({ children }: { children: React.ReactNode }) {
   }
 
   return (
-    <div className="min-h-screen bg-[#F7F5F1] text-ink flex">
+    <div className="min-h-screen bg-[#F5F6F7] text-[#202124] flex">
       {/* Desktop Sidebar */}
-      <aside className="hidden lg:flex lg:flex-col lg:w-60 lg:shrink-0 border-r border-border-warm bg-studio-nav sticky top-0 h-screen no-print">
-        <div className="px-4 py-4 border-b border-border-warm flex items-center gap-2.5">
+      <aside className="hidden lg:flex lg:flex-col lg:w-60 lg:shrink-0 border-r border-[#E3E5E7] bg-white sticky top-0 h-screen no-print">
+        <div className="px-4 py-3.5 border-b border-[#E3E5E7] flex items-center gap-2.5">
           <img
             src={data?.settings.logoUrl || "/images/logo.png"}
             alt="AV Films Studio"
-            className="h-8 w-8 rounded object-contain bg-surface border border-border-warm p-0.5"
+            className="h-9 w-9 rounded-lg object-contain bg-white border border-[#E3E5E7]"
           />
           <div className="leading-tight min-w-0">
-            <p className="text-sm font-semibold text-ink truncate">AV Films Studio</p>
-            <p className="text-[11px] text-muted truncate">Pimpri, Pune</p>
+            <p className="text-sm font-semibold text-[#202124] truncate">AV Films Studio</p>
+            <p className="text-[11px] text-[#686C73] truncate">Pimpri, Pune</p>
           </div>
         </div>
 
@@ -119,10 +118,11 @@ export function StudioShell({ children }: { children: React.ReactNode }) {
               <Link
                 key={item.href}
                 href={item.href}
-                className={`flex items-center justify-between gap-2.5 rounded-md px-3 py-2 text-sm transition-colors ${
+                prefetch={true}
+                className={`flex items-center justify-between gap-2.5 rounded-lg px-3 py-2 text-sm transition-colors duration-150 ${
                   active
-                    ? "bg-white text-ink font-medium shadow-xs border border-border-warm"
-                    : "text-graphite hover:bg-white/60 hover:text-ink"
+                    ? "bg-[#F5F6F7] text-[#202124] font-medium border border-[#E3E5E7]"
+                    : "text-[#686C73] hover:bg-[#F5F6F7]/70 hover:text-[#202124]"
                 }`}
               >
                 <span className="flex items-center gap-2.5">
@@ -243,14 +243,15 @@ export function StudioShell({ children }: { children: React.ReactNode }) {
               {newMenu && (
                 <>
                   <div className="fixed inset-0 z-10" onClick={() => setNewMenu(false)} />
-                  <div className="absolute right-0 mt-1.5 z-20 w-48 rounded-lg border border-border-warm bg-white shadow-lg py-1 text-sm">
+                  <div className="studio-popover absolute right-0 mt-1.5 z-20 w-48 rounded-lg border border-[#E3E5E7] bg-white shadow-lg py-1 text-sm">
                     {[
-                      { k: "booking", l: "New booking" },
-                      { k: "enquiry", l: "New enquiry" },
-                      { k: "payment", l: "Record payment" },
-                      { k: "expense", l: "Add expense" },
-                      { k: "reminder", l: "Create reminder" },
-                      { k: "client", l: "Add client" },
+                      { k: "event", l: "Add Event" },
+                      { k: "booking", l: "New Booking" },
+                      { k: "enquiry", l: "New Enquiry" },
+                      { k: "payment", l: "Record Payment" },
+                      { k: "reminder", l: "Add Reminder" },
+                      { k: "client", l: "Add Client" },
+                      { k: "expense", l: "Add Expense" },
                     ].map((opt) => (
                       <button
                         key={opt.k}
@@ -295,47 +296,68 @@ export function StudioShell({ children }: { children: React.ReactNode }) {
           )}
         </main>
 
-        {/* Mobile bottom nav */}
+        {/* Mobile bottom nav: Home, Work, Quick Add, Money, More */}
         <nav
           aria-label="Mobile studio navigation"
-          className="lg:hidden fixed bottom-0 inset-x-0 z-30 border-t border-border-warm bg-white flex items-center justify-around px-1 py-1.5 no-print"
+          className="lg:hidden fixed bottom-0 inset-x-0 z-30 border-t border-[#E3E5E7] bg-white flex items-center justify-around px-1 py-1.5 no-print"
         >
-          {MAIN_NAV.slice(0, 5).map((item) => {
-            const Icon = item.icon;
-            const active = item.exact ? pathname === item.href : pathname.startsWith(item.href);
-            return (
-              <Link
-                key={item.href}
-                href={item.href}
-                className={`flex flex-col items-center gap-0.5 px-2 py-1 text-[10px] rounded ${
-                  active ? "text-accent font-medium" : "text-muted"
-                }`}
-              >
-                <Icon className="h-4 w-4" />
-                {item.label}
-              </Link>
-            );
-          })}
           <Link
-            href="/studio/reminders"
-            className={`relative flex flex-col items-center gap-0.5 px-2 py-1 text-[10px] rounded ${
-              pathname.startsWith("/studio/reminders") ? "text-accent font-medium" : "text-muted"
+            href="/studio"
+            className={`flex flex-col items-center gap-0.5 px-2.5 py-1 text-[11px] rounded ${
+              pathname === "/studio" ? "text-accent font-medium" : "text-[#686C73]"
             }`}
           >
-            <Bell className="h-4 w-4" />
-            Alerts
-            {unreadCount > 0 && (
-              <span className="absolute top-0 right-1 h-2 w-2 rounded-full bg-accent" />
-            )}
+            <Home className="h-4 w-4" />
+            Home
           </Link>
+          <Link
+            href="/studio/work"
+            className={`flex flex-col items-center gap-0.5 px-2.5 py-1 text-[11px] rounded ${
+              pathname.startsWith("/studio/work") ? "text-accent font-medium" : "text-[#686C73]"
+            }`}
+          >
+            <Briefcase className="h-4 w-4" />
+            Work
+          </Link>
+          <button
+            type="button"
+            onClick={() => openQuickAction("event")}
+            aria-label="Quick Add"
+            className="flex flex-col items-center gap-0.5 px-3 py-1 text-[11px] font-medium text-accent"
+          >
+            <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-accent text-white">
+              <Plus className="h-3.5 w-3.5" />
+            </span>
+            Quick Add
+          </button>
+          <Link
+            href="/studio/money"
+            className={`flex flex-col items-center gap-0.5 px-2.5 py-1 text-[11px] rounded ${
+              pathname.startsWith("/studio/money") ? "text-accent font-medium" : "text-[#686C73]"
+            }`}
+          >
+            <IndianRupee className="h-4 w-4" />
+            Money
+          </Link>
+          <button
+            type="button"
+            onClick={() => setMobileMenu(true)}
+            className="relative flex flex-col items-center gap-0.5 px-2.5 py-1 text-[11px] text-[#686C73]"
+          >
+            <Menu className="h-4 w-4" />
+            More
+            {unreadCount > 0 && (
+              <span className="absolute top-0.5 right-1.5 h-2 w-2 rounded-full bg-accent" />
+            )}
+          </button>
         </nav>
       </div>
 
       {/* Mobile Drawer */}
       {mobileMenu && (
         <div className="fixed inset-0 z-50 lg:hidden flex">
-          <div className="fixed inset-0 bg-ink-deep/40" onClick={() => setMobileMenu(false)} />
-          <div className="relative w-64 bg-studio-nav h-full flex flex-col p-4 space-y-2 shadow-xl">
+          <div className="animate-backdrop fixed inset-0 bg-ink-deep/40" onClick={() => setMobileMenu(false)} />
+          <div className="studio-sheet relative w-64 bg-studio-nav h-full flex flex-col p-4 space-y-2 shadow-xl">
             <div className="flex items-center justify-between pb-3 border-b border-border-warm">
               <span className="font-semibold text-sm text-ink">AV Films Studio</span>
               <button type="button" onClick={() => setMobileMenu(false)} aria-label="Close menu">
@@ -379,11 +401,11 @@ export function StudioShell({ children }: { children: React.ReactNode }) {
       {/* Global Search Modal */}
       {searchOpen && (
         <div
-          className="fixed inset-0 z-50 bg-ink-deep/40 flex items-start justify-center pt-20 p-4"
+          className="animate-backdrop fixed inset-0 z-50 bg-ink-deep/40 flex items-start justify-center pt-20 p-4"
           onClick={() => setSearchOpen(false)}
         >
           <div
-            className="w-full max-w-lg rounded-xl bg-white border border-border-warm shadow-2xl overflow-hidden"
+            className="studio-modal w-full max-w-lg rounded-xl bg-white border border-border-warm shadow-2xl overflow-hidden"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center gap-2 px-4 py-3 border-b border-border-warm">

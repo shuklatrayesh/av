@@ -128,8 +128,8 @@ function MoneyContent() {
     <div className="space-y-5">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 no-print">
         <div>
-          <h1 className="text-2xl font-semibold text-ink">Money</h1>
-          <p className="text-xs text-muted">UPI, QR, cash & installments tracked accurately in integer paise — expected value vs actual cash received kept separate.</p>
+          <h1 className="text-2xl font-semibold text-[#202124]">Money</h1>
+          <p className="text-xs text-[#686C73]">Track pending balances, UPI/cash payments, expenses, and branded invoices.</p>
         </div>
         <div className="flex flex-wrap gap-2">
           <button type="button" onClick={() => openQuickAction("expense")} className="inline-flex items-center gap-1 rounded-md border border-border-warm bg-white px-3 py-1.5 text-xs font-medium hover:border-accent">
@@ -224,7 +224,10 @@ function MoneyContent() {
                     <Link href={`/studio/work/${project.id}`} className="text-sm font-semibold text-ink hover:text-accent">
                       {project.name}
                     </Link>
-                    <StatusBadge status={fin.paymentState} />
+                    <StatusBadge
+                      status={fin.updatedTotalPaise === 0 && fin.balanceDuePaise === 0 ? "completed" : fin.paymentState}
+                      customLabel={fin.updatedTotalPaise === 0 && fin.balanceDuePaise === 0 ? "No balance" : undefined}
+                    />
                   </div>
                   <p className="text-xs text-muted">
                     {client?.name} · Agreed {formatINR(fin.updatedTotalPaise)} · Received {formatINR(fin.amountReceivedPaise)}

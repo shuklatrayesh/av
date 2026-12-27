@@ -81,6 +81,8 @@ export async function POST(req: Request) {
         approxBudget: data.approxBudget || undefined,
         requirements: data.requirements || "",
         preferredContact: data.preferredContact,
+        referenceId: data.referenceId || undefined,
+        referenceTitle: data.referenceTitle || undefined,
         status: "new",
         privacyConsent: true,
         createdAt: nowIso,
@@ -108,7 +110,7 @@ export async function POST(req: Request) {
         entityType: "enquiry",
         entityId: id,
         action: "created",
-        summary: `Website enquiry received from ${data.customerName} for ${data.serviceName}`,
+        summary: `Website enquiry received from ${data.customerName} for ${data.serviceName}${data.referenceTitle ? ` (ref: ${data.referenceTitle})` : ""}`,
       });
 
       return { duplicate: false, id };

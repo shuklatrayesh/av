@@ -1,3 +1,4 @@
+import { revalidatePath } from "next/cache";
 import { NextResponse } from "next/server";
 import { requireStudioAuth } from "@/lib/server/auth";
 import { createId, logActivity, mutateDB } from "@/lib/server/db";
@@ -155,6 +156,7 @@ export async function POST(req: Request) {
   });
 
   if (!res) return NextResponse.json({ error: "Invalid website content operation." }, { status: 400 });
+  revalidatePath("/", "layout");
   return NextResponse.json({ item: res });
 }
 

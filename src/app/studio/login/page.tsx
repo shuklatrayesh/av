@@ -43,7 +43,7 @@ export default function StudioLoginPage() {
           <img
             src="/images/logo.png"
             alt="AV Films"
-            className="h-14 w-14 mx-auto rounded-lg bg-white border border-border-warm p-1.5 object-contain"
+            className="h-16 w-16 mx-auto rounded-xl bg-white border border-border-warm object-contain shadow-sm"
           />
           <h1 className="font-display text-3xl font-medium text-ink">AV Films Studio</h1>
           <p className="text-xs text-muted">Private workspace for authorized studio owners only.</p>

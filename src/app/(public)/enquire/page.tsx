@@ -1,87 +1,83 @@
-import { Instagram, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
+import { Suspense } from "react";
+import { Instagram, Mail, MapPin, Phone } from "lucide-react";
 import { EnquiryForm } from "@/components/public/EnquiryForm";
-import { buildWhatsAppUrl } from "@/lib/domain/calculations";
+import { Reveal } from "@/components/public/Reveal";
 import { getPublicSitePayload } from "@/lib/server/db";
 
-export const dynamic = "force-dynamic";
-
-export default async function EnquirePage({
-  searchParams,
-}: {
-  searchParams: Promise<{ service?: string }>;
-}) {
-  const { service } = await searchParams;
-  const { site, services } = getPublicSitePayload();
+export default function EnquirePage() {
+  const { site, services, portfolio } = getPublicSitePayload();
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
+    <div className="mx-auto max-w-[1320px] px-4 sm:px-8 lg:px-14 py-10 sm:py-16 lg:py-20">
       <div className="grid gap-10 lg:grid-cols-12 items-start">
-        <div className="lg:col-span-5 space-y-6">
+        <Reveal className="lg:col-span-5 space-y-6">
           <div className="space-y-2">
-            <p className="font-mono-tabular text-[11px] uppercase tracking-[0.15em] text-accent">
-              Contact / Enquire
-            </p>
-            <h1 className="font-display text-4xl sm:text-5xl font-normal text-ink leading-tight">
-              Let&apos;s plan your shoot
+            <h1 className="font-display text-4xl sm:text-5xl font-medium text-ink leading-tight">
+              Book a Shoot
             </h1>
             <p className="text-sm sm:text-base text-graphite leading-relaxed">
-              No account, login, or upfront online payment required. Share a short enquiry here or message us directly on WhatsApp to discuss scope, dates, and pricing.
+              No account, login, or upfront payment required. Share your shoot brief here and our team will call or email back to confirm dates and pricing.
             </p>
           </div>
 
-          <div className="surface-card rounded-lg p-6 space-y-4">
-            <h2 className="font-display text-xl font-medium text-ink">Direct Desk</h2>
-            <a
-              href={buildWhatsAppUrl(
-                site.primaryWhatsapp,
-                "Hello AV Films, I'd like to discuss a photography/video project."
-              )}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="w-full inline-flex items-center justify-center gap-2 rounded-md bg-ink px-4 py-3 text-sm font-medium text-paper hover:bg-accent transition-colors"
-            >
-              <MessageCircle className="h-4 w-4 text-[#66E099]" />
-              Chat Directly on WhatsApp
-            </a>
-            <div className="space-y-2.5 text-sm text-graphite pt-2 border-t border-border-warm">
-              <p className="flex items-center gap-2">
-                <Phone className="h-4 w-4 text-accent" />
-                <span>{site.primaryPhone} (Vedant) · {site.secondaryPhone} (Ankush)</span>
+          <div className="surface-card rounded-xl p-6 space-y-4">
+            <h2 className="font-display text-xl font-medium text-ink">Direct Studio Desk</h2>
+            <div className="space-y-3 text-sm text-graphite pt-1 border-t border-border-warm">
+              <p className="flex items-center gap-2.5 pt-2">
+                <Phone className="h-4 w-4 text-accent shrink-0" />
+                <span>
+                  <a href={`tel:${site.primaryPhone.replace(/\s/g, "")}`} className="hover:text-ink font-medium">
+                    {site.primaryPhone}
+                  </a>{" "}
+                  (Vedant) ·{" "}
+                  <a href={`tel:${site.secondaryPhone.replace(/\s/g, "")}`} className="hover:text-ink font-medium">
+                    {site.secondaryPhone}
+                  </a>{" "}
+                  (Ankush)
+                </span>
               </p>
-              <p className="flex items-center gap-2">
-                <Mail className="h-4 w-4 text-accent" />
-                <a href={`mailto:${site.email}`} className="hover:text-ink break-all">{site.email}</a>
+              <p className="flex items-center gap-2.5">
+                <Mail className="h-4 w-4 text-accent shrink-0" />
+                <a href={`mailto:${site.email}`} className="hover:text-ink break-all">
+                  {site.email}
+                </a>
               </p>
-              <p className="flex items-center gap-2">
-                <Instagram className="h-4 w-4 text-accent" />
+              <p className="flex items-center gap-2.5">
+                <Instagram className="h-4 w-4 text-accent shrink-0" />
                 <a href={site.instagramUrl} target="_blank" rel="noopener noreferrer" className="hover:text-ink">
                   {site.instagramHandle}
                 </a>
               </p>
-              <p className="flex items-center gap-2">
-                <MapPin className="h-4 w-4 text-accent" />
+              <p className="flex items-center gap-2.5">
+                <MapPin className="h-4 w-4 text-accent shrink-0" />
                 <span>{site.location}</span>
               </p>
             </div>
           </div>
 
-          <div className="rounded-lg border border-border-warm bg-linen/50 p-4 text-xs text-graphite space-y-1.5">
-            <p className="font-medium text-ink">Simple & flexible booking</p>
-            <p>• You can pay via UPI, QR code, bank transfer, or cash once terms are agreed.</p>
-            <p>• Not sure about your exact date or budget yet? That&apos;s completely fine — just tell us what you&apos;re planning.</p>
-            <p>• Submitting this form sends an enquiry only; bookings are confirmed after discussion.</p>
+          <div className="surface-card rounded-xl p-5 text-xs text-graphite space-y-1.5">
+            <p className="font-medium text-ink">Simple &amp; flexible booking</p>
+            <p>• Pay via UPI, QR code, bank transfer, or cash once scope is agreed.</p>
+            <p>• Date or budget still undecided? Just share your idea and we&apos;ll help plan it.</p>
+            <p>• Submitting sends a booking request; dates are confirmed after a quick discussion.</p>
           </div>
-        </div>
+        </Reveal>
 
-        <div className="lg:col-span-7">
-          <EnquiryForm
-            services={services}
-            primaryWhatsapp={site.primaryWhatsapp}
-            defaultService={service}
-            bookedDates={site.bookedDates}
-            showAvailability={site.showAvailabilityPublicly}
-          />
-        </div>
+        <Reveal delayMs={60} className="lg:col-span-7">
+          <Suspense fallback={null}>
+            <EnquiryForm
+              services={services}
+              portfolioOptions={portfolio.map((p) => ({
+                id: p.id,
+                title: p.title,
+                category: p.category,
+                coverImage: p.coverImage,
+              }))}
+              bookedDates={site.bookedDates}
+              showAvailability={site.showAvailabilityPublicly}
+            />
+          </Suspense>
+        </Reveal>
       </div>
     </div>
   );

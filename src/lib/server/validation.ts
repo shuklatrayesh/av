@@ -23,6 +23,8 @@ export const publicEnquirySchema = z.object({
   approxBudget: z.string().trim().max(100).optional().default(""),
   requirements: z.string().trim().max(2000).optional().default(""),
   preferredContact: z.enum(["whatsapp", "phone", "email"]).optional().default("whatsapp"),
+  referenceId: z.string().trim().max(120).optional().default(""),
+  referenceTitle: z.string().trim().max(200).optional().default(""),
   privacyConsent: z.literal(true, {
     errorMap: () => ({ message: "Please agree so AV Films can contact you about this enquiry." }),
   }),
