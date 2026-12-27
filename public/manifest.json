@@ -1,0 +1,16 @@
+{
+  "name": "AV Films Studio",
+  "short_name": "AV Studio",
+  "description": "AV Films commercial photography, filmmaking & private studio management system.",
+  "start_url": "/studio",
+  "display": "standalone",
+  "background_color": "#F7F4EE",
+  "theme_color": "#1F1B16",
+  "icons": [
+    {
+      "src": "/images/logo.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

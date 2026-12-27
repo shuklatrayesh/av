@@ -1,0 +1,91 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-paper: #F7F4EE;
+  --color-surface: #FDFBF7;
+  --color-linen: #EFE9DF;
+  --color-studio-nav: #F2EEE7;
+  --color-ink: #1F1B16;
+  --color-ink-deep: #161513;
+  --color-graphite: #5E554A;
+  --color-muted: #7B7266;
+  --color-accent: #B84A27;
+  --color-accent-hover: #9C3C1E;
+  --color-gold: #A98643;
+  --color-success: #2A6F4E;
+  --color-warn: #A16207;
+  --color-danger: #B42318;
+  --color-info: #25578A;
+  --color-border-warm: #E3DCD0;
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  --ease-out-quart: cubic-bezier(0.22, 1, 0.36, 1);
+  color-scheme: light;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #F7F4EE;
+  color: #1F1B16;
+  font-family: var(--font-sans);
+  overflow-x: clip;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.photo-frame {
+  box-shadow: 0 1px 2px rgba(31, 27, 22, 0.08), inset 0 0 0 1px rgba(31, 27, 22, 0.06);
+}
+
+.surface-card {
+  background-color: #FDFBF7;
+  border: 1px solid #E3DCD0;
+  box-shadow: 0 1px 2px rgba(31, 27, 22, 0.04);
+}
+
+.studio-card {
+  background-color: #FFFFFF;
+  border: 1px solid #E5DFD5;
+  box-shadow: 0 1px 2px rgba(31, 27, 22, 0.03);
+}
+
+/* Smooth reduced-motion-safe subtle reveal */
+@media (prefers-reduced-motion: no-preference) {
+  .animate-fade-up {
+    animation: fadeUp 0.55s var(--ease-out-quart) both;
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #FFFFFF !important;
+  }
+  .print-sheet {
+    box-shadow: none !important;
+    border: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    max-width: 100% !important;
+  }
+}

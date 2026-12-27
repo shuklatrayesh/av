@@ -1,0 +1,2802 @@
+{
+  "version": 1,
+  "demoSeeded": true,
+  "adminUsers": [
+    {
+      "id": "admin_owner",
+      "email": "avfilms.studio84@gmail.com",
+      "name": "Ankush Mourya & Vedant Waghmare",
+      "role": "owner",
+      "passwordHash": "ebaa8d7c5cbf255be80b6736b008c722:7f0f418264eddebf83819d51ff01c1fd7255065b02c2c513fd065c5aba43aaa417444be0abd7d322c29fd916d0c679a649ccc1fd6ce1eb7f0929cafa9fbf228e",
+      "active": true,
+      "createdAt": "2026-12-27T08:10:37.964Z"
+    }
+  ],
+  "settings": {
+    "businessName": "AV Films",
+    "tagline": "Commercial Photography, Filmmaking & Creative Production",
+    "location": "Pimpri, Pune, Maharashtra",
+    "fullAddress": "Pimpri, Pune, Maharashtra 411018, India",
+    "coordinates": "18.62°N, 73.80°E",
+    "primaryPhone": "+91 75172 18149",
+    "primaryWhatsapp": "917517218149",
+    "secondaryPhone": "+91 87673 36032",
+    "email": "mouryaankush21@gmail.com",
+    "instagramHandle": "@a.v.films_",
+    "instagramUrl": "https://www.instagram.com/a.v.films_/",
+    "logoUrl": "/images/logo.png",
+    "brandAccentHex": "#B84A27",
+    "brandInkHex": "#1F1B16",
+    "brandPaperHex": "#F7F4EE",
+    "currency": "INR",
+    "timezone": "Asia/Kolkata",
+    "dateFormat": "dd/MM/yyyy",
+    "paymentReceivingName": "AV Films Studio",
+    "upiId": "",
+    "upiQrUrl": "",
+    "bankDetails": "",
+    "taxEnabled": false,
+    "gstNumber": "",
+    "gstRatePercent": 18,
+    "quotationPrefix": "AVF-Q",
+    "invoicePrefix": "AVF-INV",
+    "receiptPrefix": "AVF-REC",
+    "nextQuotationSeq": 2,
+    "nextInvoiceSeq": 2,
+    "nextReceiptSeq": 3,
+    "defaultPaymentTerms": "Advance as agreed upon booking confirmation. Remaining balance payable before final high-resolution delivery or on agreed milestone due date.",
+    "defaultAdvancePercent": 30,
+    "heroHeadline": "We create content that brings your ideas to life.",
+    "heroSubheadline": "From business advertisements and product shoots to social media content, weddings and events, AV Films creates professional visuals tailored to your story.",
+    "heroShowreelUrl": "",
+    "heroPosterImage": "/gallery/frame-4.webp",
+    "aboutStory": "AV Films is a hands-on photography, videography, filmmaking and creative content unit based in Pimpri, Pune. We work with individual clients, local shops, restaurants, growing businesses, and larger brands — bringing intentional lighting, clean camera direction, and sharp editing under one roof.",
+    "aboutApproach": "Every project starts with understanding what the visuals actually need to accomplish — whether that is stopping thumbs on Instagram Reels, presenting a product clearly for e-commerce, documenting a shop opening, or preserving a family wedding.",
+    "processSteps": [
+      {
+        "title": "01. Understand the brief",
+        "description": "Quick chat on WhatsApp or phone to confirm goals, venue, dates, and deliverables."
+      },
+      {
+        "title": "02. Plan & shoot",
+        "description": "Focused lighting, composition, gimbal/camera direction, and authentic storytelling on location or studio."
+      },
+      {
+        "title": "03. Edit & refine",
+        "description": "Pacing, colour, sound, and clean revisions tailored to where your content will be published."
+      },
+      {
+        "title": "04. Deliver ready-to-use files",
+        "description": "Organized high-resolution photographs, 9:16 reels, and 16:9 films delivered on schedule."
+      }
+    ],
+    "btsItems": [
+      {
+        "id": "bts_1",
+        "title": "Studio lighting & ceramic setup",
+        "caption": "Controlled warm key light and table staging for product stills.",
+        "image": "/gallery/frame-4.webp",
+        "tag": "Product Setup"
+      },
+      {
+        "id": "bts_2",
+        "title": "Vertical composition framing",
+        "caption": "Clean neutral backdrops designed for 9:16 reels and e-commerce catalogues.",
+        "image": "/gallery/frame-13.webp",
+        "tag": "Camera Frame"
+      },
+      {
+        "id": "bts_3",
+        "title": "Object detail & colour study",
+        "caption": "Natural contrast and crisp texture retention before final grading.",
+        "image": "/gallery/frame-22.webp",
+        "tag": "Lighting Study"
+      }
+    ],
+    "team": [
+      {
+        "id": "tm_ankush",
+        "name": "Ankush Mourya",
+        "role": "Photography & Direction",
+        "unitLabel": "Photography Unit 01",
+        "phone": "+91 87673 36032",
+        "whatsapp": "918767336032",
+        "email": "mouryaankush21@gmail.com",
+        "quote": "Every frame is a decision. Every decision tells a story."
+      },
+      {
+        "id": "tm_vedant",
+        "name": "Vedant Waghmare",
+        "role": "Editor & Production Assistant",
+        "unitLabel": "Film & Editing Unit 02",
+        "phone": "+91 75172 18149",
+        "whatsapp": "917517218149",
+        "email": "vedanytwaghmare31@gmail.com",
+        "quote": "The edit is where the story truly begins."
+      }
+    ],
+    "showAvailabilityPublicly": true,
+    "unavailablePublicDates": [],
+    "reminderWindowStart": "08:00",
+    "reminderWindowEnd": "21:30",
+    "showDemoBanner": true
+  },
+  "services": [
+    {
+      "id": "srv_commercial_ads",
+      "slug": "commercial-advertisements",
+      "title": "Commercial Advertisements",
+      "group": "commercial",
+      "summary": "Planned ad films and brand spots built for local businesses and campaigns.",
+      "description": "Concept-to-delivery ad films with crisp lighting, direction, voice-over readiness, and social-ready aspect ratios.",
+      "isOngoingManagement": false,
+      "coverImage": "/gallery/frame-4.webp",
+      "sampleDeliverables": [
+        "Main ad film",
+        "Vertical cutdowns",
+        "Thumbnails"
+      ],
+      "published": true,
+      "order": 1
+    },
+    {
+      "id": "srv_business_promo",
+      "slug": "business-promotional-videos",
+      "title": "Business Promotional Videos",
+      "group": "commercial",
+      "summary": "Clear promotional videos introducing your business, team, and offerings.",
+      "description": "Show customers what makes your business trustworthy across WhatsApp, Instagram, YouTube, and your website.",
+      "isOngoingManagement": false,
+      "coverImage": "/gallery/frame-1.webp",
+      "sampleDeliverables": [
+        "Promotional video",
+        "Instagram cut"
+      ],
+      "published": true,
+      "order": 2
+    },
+    {
+      "id": "srv_shop_promo",
+      "slug": "shop-showroom-promotions",
+      "title": "Shop & Showroom Promotions",
+      "group": "commercial",
+      "summary": "Walkthrough reels and visuals highlighting collections, offers, and store ambience.",
+      "description": "Ideal for retail stores, boutiques, electronics, jewellers, and showrooms in Pimpri-Chinchwad and Pune.",
+      "isOngoingManagement": false,
+      "coverImage": "/gallery/frame-15.webp",
+      "sampleDeliverables": [
+        "Store walkthrough reel",
+        "Collection photos"
+      ],
+      "published": true,
+      "order": 3
+    },
+    {
+      "id": "srv_shop_opening",
+      "slug": "shop-opening-inauguration",
+      "title": "Shop Opening & Inauguration Coverage",
+      "group": "events_weddings",
+      "summary": "Ribbon-cutting, guest reactions, ambience stills, and quick same-week highlight reels.",
+      "description": "Capture launch day energy so your opening keeps driving walk-ins online long after the event.",
+      "isOngoingManagement": false,
+      "coverImage": "/gallery/frame-28.webp",
+      "sampleDeliverables": [
+        "Inauguration highlight reel",
+        "Event photo gallery"
+      ],
+      "published": true,
+      "order": 4
+    },
+    {
+      "id": "srv_product_photo",
+      "slug": "product-photography",
+      "title": "Product Photography",
+      "group": "photography",
+      "summary": "Studio-lit stills that highlight texture, packaging, and true colour.",
+      "description": "Clean catalogue, lifestyle, and creative hero shots crafted with real light for brands and sellers.",
+      "isOngoingManagement": false,
+      "coverImage": "/gallery/frame-13.webp",
+      "sampleDeliverables": [
+        "Edited hero shots",
+        "Clean backdrop stills"
+      ],
+      "published": true,
+      "order": 5
+    },
+    {
+      "id": "srv_product_video",
+      "slug": "product-videography",
+      "title": "Product Videography",
+      "group": "production",
+      "summary": "Dynamic macro movements, lighting reveals, and crisp product showcase videos.",
+      "description": "Short commercial films focused on demonstrating product quality, finish, and real-world use.",
+      "isOngoingManagement": false,
+      "coverImage": "/gallery/frame-22.webp",
+      "sampleDeliverables": [
+        "Product showcase film",
+        "9:16 reel cut"
+      ],
+      "published": true,
+      "order": 6
+    },
+    {
+      "id": "srv_product_unboxing",
+      "slug": "product-unboxing-videos",
+      "title": "Product Unboxing Videos",
+      "group": "production",
+      "summary": "Engaging unboxing sequences for e-commerce listings, Instagram, and YouTube.",
+      "description": "Tactile, well-paced unboxing clips that build buyer confidence before purchase.",
+      "isOngoingManagement": false,
+      "coverImage": "/gallery/frame-6.webp",
+      "sampleDeliverables": [
+        "Unboxing video",
+        "Close-up detail clips"
+      ],
+      "published": true,
+      "order": 7
+    },
+    {
+      "id": "srv_ecommerce_visuals",
+      "slug": "ecommerce-product-visuals",
+      "title": "E-Commerce Product Visuals",
+      "group": "photography",
+      "summary": "Marketplace-ready photographs and short clips formatted for Amazon, Flipkart, and D2C sites.",
+      "description": "Consistent framing, balanced exposure, and clean retouching across full SKU batches.",
+      "isOngoingManagement": false,
+      "coverImage": "/gallery/frame-2.webp",
+      "sampleDeliverables": [
+        "Multi-angle SKU stills",
+        "Size/detail frames"
+      ],
+      "published": true,
+      "order": 8
+    },
+    {
+      "id": "srv_instagram_reels",
+      "slug": "instagram-reels",
+      "title": "Instagram Reels",
+      "group": "production",
+      "summary": "Vertical 9:16 reels shot and edited for natural pacing and watch retention.",
+      "description": "Single campaigns or monthly batches designed for local reach, engagement, and storytelling.",
+      "isOngoingManagement": false,
+      "coverImage": "/gallery/frame-11.webp",
+      "sampleDeliverables": [
+        "9:16 edited reels",
+        "Cover frames"
+      ],
+      "published": true,
+      "order": 9
+    },
+    {
+      "id": "srv_youtube_shorts",
+      "slug": "youtube-shorts",
+      "title": "YouTube Shorts",
+      "group": "production",
+      "summary": "Sharp, mobile-first vertical stories tailored for YouTube Shorts discovery.",
+      "description": "Clean hooks, readable captions, and punchy edits adapted directly from shoots or existing footage.",
+      "isOngoingManagement": false,
+      "coverImage": "/gallery/frame-12.webp",
+      "sampleDeliverables": [
+        "Vertical Shorts",
+        "Captioning"
+      ],
+      "published": true,
+      "order": 10
+    },
+    {
+      "id": "srv_cinematic_reels",
+      "slug": "cinematic-reels",
+      "title": "Cinematic Reels",
+      "group": "production",
+      "summary": "Moody lighting, smooth gimbal movement, sound design, and film-inspired colour grading.",
+      "description": "Elevate brand perception, cultural events, launches, and creative stories with cinematic craft.",
+      "isOngoingManagement": false,
+      "coverImage": "/gallery/frame-14.webp",
+      "sampleDeliverables": [
+        "Graded cinematic reel",
+        "Sound-designed edit"
+      ],
+      "published": true,
+      "order": 11
+    },
+    {
+      "id": "srv_long_form",
+      "slug": "long-form-video-content",
+      "title": "Long-Form Video Content",
+      "group": "production",
+      "summary": "Interviews, brand stories, YouTube episodes, and detailed showcase videos.",
+      "description": "Widescreen 16:9 storytelling structured for clarity, sound quality, and sustained attention.",
+      "isOngoingManagement": false,
+      "coverImage": "/gallery/frame-20.webp",
+      "sampleDeliverables": [
+        "16:9 full-length video",
+        "Short social teasers"
+      ],
+      "published": true,
+      "order": 12
+    },
+    {
+      "id": "srv_wedding_photo",
+      "slug": "wedding-photography",
+      "title": "Wedding Photography",
+      "group": "events_weddings",
+      "summary": "Authentic rituals, candid portraits, and family moments documented with care.",
+      "description": "Balanced traditional and candid coverage without artificial stiffness.",
+      "isOngoingManagement": false,
+      "coverImage": "/gallery/frame-24.webp",
+      "sampleDeliverables": [
+        "Edited gallery",
+        "Ritual & portrait selection"
+      ],
+      "published": true,
+      "order": 13
+    },
+    {
+      "id": "srv_wedding_video",
+      "slug": "wedding-videography",
+      "title": "Wedding Videography",
+      "group": "events_weddings",
+      "summary": "Multi-day wedding films, highlight teasers, and full ceremony edits.",
+      "description": "Clean audio, sincere storytelling, and timeless colour across every function.",
+      "isOngoingManagement": false,
+      "coverImage": "/gallery/frame-26.webp",
+      "sampleDeliverables": [
+        "Highlight film",
+        "Full wedding film",
+        "Teaser reel"
+      ],
+      "published": true,
+      "order": 14
+    },
+    {
+      "id": "srv_prewedding",
+      "slug": "pre-wedding-shoots",
+      "title": "Pre-Wedding Shoots",
+      "group": "events_weddings",
+      "summary": "Natural, location-based couple films and photographs tailored to your comfort.",
+      "description": "Relaxed direction around Pune and outstation locations so photos feel genuinely yours.",
+      "isOngoingManagement": false,
+      "coverImage": "/gallery/frame-25.webp",
+      "sampleDeliverables": [
+        "Couple portrait gallery",
+        "Pre-wedding reel"
+      ],
+      "published": true,
+      "order": 15
+    },
+    {
+      "id": "srv_event_coverage",
+      "slug": "event-photography-videography",
+      "title": "Event Photography & Videography",
+      "group": "events_weddings",
+      "summary": "Corporate gatherings, festivals, celebrations, workshops, and cultural coverage.",
+      "description": "Reliable multi-hour event documentation with fast highlight turnaround.",
+      "isOngoingManagement": false,
+      "coverImage": "/gallery/frame-31.webp",
+      "sampleDeliverables": [
+        "Event stills",
+        "Recap reel / film"
+      ],
+      "published": true,
+      "order": 16
+    },
+    {
+      "id": "srv_hospitality",
+      "slug": "hospitality-hotel-walkthroughs",
+      "title": "Hospitality & Hotel Walkthroughs",
+      "group": "commercial",
+      "summary": "Warm, inviting interior films showcasing rooms, dining spaces, and guest experience.",
+      "description": "Designed for hotels, resorts, stays, and event venues to convert direct bookings.",
+      "isOngoingManagement": false,
+      "coverImage": "/gallery/frame-16.webp",
+      "sampleDeliverables": [
+        "16:9 property film",
+        "9:16 social tour"
+      ],
+      "published": true,
+      "order": 17
+    },
+    {
+      "id": "srv_architecture",
+      "slug": "architectural-location-walkthroughs",
+      "title": "Architectural & Location Walkthroughs",
+      "group": "commercial",
+      "summary": "Smooth interior, real estate, and destination walkthrough films highlighting space and light.",
+      "description": "Showcase residential projects, offices, and commercial properties with steady visual flow.",
+      "isOngoingManagement": false,
+      "coverImage": "/gallery/frame-17.webp",
+      "sampleDeliverables": [
+        "Walkthrough video",
+        "Interior stills"
+      ],
+      "published": true,
+      "order": 18
+    },
+    {
+      "id": "srv_food",
+      "slug": "food-photography-videography",
+      "title": "Food Photography & Videography",
+      "group": "photography",
+      "summary": "Appetizing menu photos, chef-action clips, and delivery visuals for restaurants and cafés.",
+      "description": "Real textures, warm table lighting, and crisp framing ideal for Swiggy, Zomato, menus, and reels.",
+      "isOngoingManagement": false,
+      "coverImage": "/gallery/frame-21.webp",
+      "sampleDeliverables": [
+        "Menu photography",
+        "Food & delivery reels"
+      ],
+      "published": true,
+      "order": 19
+    },
+    {
+      "id": "srv_social_creation",
+      "slug": "social-media-content-creation",
+      "title": "Social Media Content Creation",
+      "group": "social_media",
+      "summary": "One-time or monthly shoots focused strictly on creating fresh reels, photos, and clips.",
+      "description": "Distinct from account management: we shoot, edit, and deliver ready-to-post assets to your team.",
+      "isOngoingManagement": false,
+      "coverImage": "/gallery/frame-23.webp",
+      "sampleDeliverables": [
+        "Batch of edited reels",
+        "Branded stills"
+      ],
+      "published": true,
+      "order": 20
+    },
+    {
+      "id": "srv_social_management",
+      "slug": "social-media-management",
+      "title": "Social Media Management",
+      "group": "social_media",
+      "summary": "Ongoing monthly planning, posting calendar, captions, creatives, and account upkeep.",
+      "description": "Continuous monthly management clearly separated from one-off shoots — ideal for busy owners who want consistent presence.",
+      "isOngoingManagement": true,
+      "coverImage": "/gallery/frame-27.webp",
+      "sampleDeliverables": [
+        "Monthly content calendar",
+        "Posting & captions",
+        "Performance review"
+      ],
+      "published": true,
+      "order": 21
+    },
+    {
+      "id": "srv_video_editing",
+      "slug": "video-editing",
+      "title": "Video Editing & Post-Production",
+      "group": "editing_design",
+      "summary": "Clean editing, colour grading, sound design, captions, and pacing for your existing footage.",
+      "description": "Have footage already shot? We handle post-production honestly credited as editing & post only.",
+      "isOngoingManagement": false,
+      "coverImage": "/gallery/frame-32.webp",
+      "sampleDeliverables": [
+        "Edited master cut",
+        "Colour & audio mix"
+      ],
+      "published": true,
+      "order": 22
+    },
+    {
+      "id": "srv_digital_creatives",
+      "slug": "digital-creatives-graphics",
+      "title": "Digital Creatives & Graphic Content",
+      "group": "editing_design",
+      "summary": "Promotional posters, launch banners, menu graphics, and social post designs.",
+      "description": "On-brand visual assets designed to pair smoothly with your photography and video campaigns.",
+      "isOngoingManagement": false,
+      "coverImage": "/gallery/frame-33.webp",
+      "sampleDeliverables": [
+        "Social posts",
+        "Story creatives",
+        "Thumbnails"
+      ],
+      "published": true,
+      "order": 23
+    },
+    {
+      "id": "srv_institutional",
+      "slug": "brand-institutional-projects",
+      "title": "Brand & Institutional Projects",
+      "group": "commercial",
+      "summary": "Structured photography, film, and editing support for established brands and institutions.",
+      "description": "Clear contribution scope, organized delivery milestones, and consistent communication.",
+      "isOngoingManagement": false,
+      "coverImage": "/gallery/frame-18.webp",
+      "sampleDeliverables": [
+        "Scoped deliverables",
+        "Project milestones"
+      ],
+      "published": true,
+      "order": 24
+    },
+    {
+      "id": "srv_custom",
+      "slug": "custom-creative-projects",
+      "title": "Custom Creative Projects",
+      "group": "production",
+      "summary": "Have an unusual shoot idea, multi-part series, or specific budget requirement? Let's discuss.",
+      "description": "Flexible production tailored to the exact story, location, and deliverables you need.",
+      "isOngoingManagement": false,
+      "coverImage": "/gallery/frame-34.webp",
+      "sampleDeliverables": [
+        "Custom scope & quote"
+      ],
+      "published": true,
+      "order": 25
+    }
+  ],
+  "portfolio": [
+    {
+      "id": "pf_reel_cinematic_1",
+      "title": "Cinematic Story Reel",
+      "slug": "cinematic-story-reel",
+      "clientApprovedToShow": false,
+      "category": "Cinematic Reels",
+      "serviceId": "srv_cinematic_reels",
+      "mediaType": "video_vertical",
+      "description": "Cinematic storytelling and atmospheric framing by AV Films.",
+      "contribution": "Direction, Cinematography & Editing",
+      "coverImage": "https://lh3.googleusercontent.com/d/12YD-HqotPmT_Eb4EtbuYobfrsivPVxJt=w800",
+      "mediaUrl": "https://drive.google.com/file/d/12YD-HqotPmT_Eb4EtbuYobfrsivPVxJt/view?usp=sharing",
+      "embedUrl": "https://drive.google.com/file/d/12YD-HqotPmT_Eb4EtbuYobfrsivPVxJt/preview",
+      "aspect": "9:16",
+      "year": "2026",
+      "featured": true,
+      "published": true,
+      "order": 1,
+      "tags": [
+        "cinematic",
+        "reels"
+      ],
+      "createdAt": "2026-12-27T08:10:37.965Z",
+      "updatedAt": "2026-12-27T08:10:37.965Z"
+    },
+    {
+      "id": "pf_reel_hotel_1",
+      "title": "Hospitality & Interior Film",
+      "slug": "hospitality-interior-film",
+      "clientApprovedToShow": false,
+      "category": "Hospitality & Architecture",
+      "serviceId": "srv_hospitality",
+      "mediaType": "video_landscape",
+      "description": "Widescreen hospitality and architectural interior showcase by AV Films.",
+      "contribution": "Videography & Post-Production",
+      "coverImage": "https://lh3.googleusercontent.com/d/1FDxLkPQQYTe39ZOxs0CRSlIQz5hvfJVc=w800",
+      "mediaUrl": "https://drive.google.com/file/d/1FDxLkPQQYTe39ZOxs0CRSlIQz5hvfJVc/view?usp=sharing",
+      "embedUrl": "https://drive.google.com/file/d/1FDxLkPQQYTe39ZOxs0CRSlIQz5hvfJVc/preview",
+      "aspect": "16:9",
+      "year": "2026",
+      "featured": true,
+      "published": true,
+      "order": 2,
+      "tags": [
+        "hospitality",
+        "interior",
+        "16:9"
+      ],
+      "createdAt": "2026-12-27T08:10:37.965Z",
+      "updatedAt": "2026-12-27T08:10:37.965Z"
+    },
+    {
+      "id": "pf_reel_panchratna",
+      "title": "Panchratna Culinary & Delivery Reel",
+      "slug": "panchratna-culinary-delivery-reel",
+      "clientName": "Panchratna",
+      "clientApprovedToShow": true,
+      "category": "Food & Restaurant",
+      "serviceId": "srv_food",
+      "mediaType": "video_vertical",
+      "description": "Cinematic restaurant and delivery service coverage by AV Films.",
+      "contribution": "Production & Editing",
+      "coverImage": "https://lh3.googleusercontent.com/d/16534JXEgQ2q1R98rPEnxF4M2YlBJAoko=w800",
+      "mediaUrl": "https://drive.google.com/file/d/16534JXEgQ2q1R98rPEnxF4M2YlBJAoko/view?usp=sharing",
+      "embedUrl": "https://drive.google.com/file/d/16534JXEgQ2q1R98rPEnxF4M2YlBJAoko/preview",
+      "aspect": "9:16",
+      "year": "2026",
+      "featured": true,
+      "published": true,
+      "order": 3,
+      "tags": [
+        "food",
+        "delivery",
+        "reels"
+      ],
+      "createdAt": "2026-12-27T08:10:37.965Z",
+      "updatedAt": "2026-12-27T08:10:37.965Z"
+    },
+    {
+      "id": "pf_reel_purple_dhoop",
+      "title": "Purple Dhoop Product Showcase",
+      "slug": "purple-dhoop-product-showcase",
+      "clientName": "Purple Dhoop",
+      "clientApprovedToShow": true,
+      "category": "Product",
+      "serviceId": "srv_product_video",
+      "mediaType": "video_vertical",
+      "description": "Studio object lighting and macro detail showcase.",
+      "contribution": "Product Cinematography & Grading",
+      "coverImage": "https://lh3.googleusercontent.com/d/1A_S94mvWLQos4f5qzn0TxLNJT5Rw7KZs=w800",
+      "mediaUrl": "https://drive.google.com/file/d/1A_S94mvWLQos4f5qzn0TxLNJT5Rw7KZs/view?usp=sharing",
+      "embedUrl": "https://drive.google.com/file/d/1A_S94mvWLQos4f5qzn0TxLNJT5Rw7KZs/preview",
+      "aspect": "9:16",
+      "year": "2026",
+      "featured": true,
+      "published": true,
+      "order": 4,
+      "tags": [
+        "product",
+        "macro"
+      ],
+      "createdAt": "2026-12-27T08:10:37.965Z",
+      "updatedAt": "2026-12-27T08:10:37.965Z"
+    },
+    {
+      "id": "pf_reel_ssquare",
+      "title": "S Square Architectural Walkthrough",
+      "slug": "s-square-architectural-walkthrough",
+      "clientName": "S Square",
+      "clientApprovedToShow": true,
+      "category": "Hospitality & Architecture",
+      "serviceId": "srv_architecture",
+      "mediaType": "video_vertical",
+      "description": "Property walkthrough and interior lighting coverage.",
+      "contribution": "Cinematography & Editing",
+      "coverImage": "https://lh3.googleusercontent.com/d/1pjAivtPyOWLcQDQb2sfICR0ss9jv3e_S=w800",
+      "mediaUrl": "https://drive.google.com/file/d/1pjAivtPyOWLcQDQb2sfICR0ss9jv3e_S/view?usp=sharing",
+      "embedUrl": "https://drive.google.com/file/d/1pjAivtPyOWLcQDQb2sfICR0ss9jv3e_S/preview",
+      "aspect": "9:16",
+      "year": "2026",
+      "featured": false,
+      "published": true,
+      "order": 5,
+      "tags": [
+        "real estate",
+        "architecture"
+      ],
+      "createdAt": "2026-12-27T08:10:37.965Z",
+      "updatedAt": "2026-12-27T08:10:37.965Z"
+    },
+    {
+      "id": "pf_reel_baner",
+      "title": "Baner Residence Tour",
+      "slug": "baner-residence-tour",
+      "clientApprovedToShow": false,
+      "category": "Hospitality & Architecture",
+      "serviceId": "srv_architecture",
+      "mediaType": "video_vertical",
+      "description": "Residential interior tour filmed in Baner, Pune.",
+      "contribution": "Cinematography & Editing",
+      "coverImage": "https://lh3.googleusercontent.com/d/1liVfOHJmdiX4WU6dbBSHc4GP4fA6MYs7=w800",
+      "mediaUrl": "https://drive.google.com/file/d/1liVfOHJmdiX4WU6dbBSHc4GP4fA6MYs7/view?usp=sharing",
+      "embedUrl": "https://drive.google.com/file/d/1liVfOHJmdiX4WU6dbBSHc4GP4fA6MYs7/preview",
+      "aspect": "9:16",
+      "year": "2026",
+      "featured": false,
+      "published": true,
+      "order": 6,
+      "tags": [
+        "architecture",
+        "pune"
+      ],
+      "createdAt": "2026-12-27T08:10:37.965Z",
+      "updatedAt": "2026-12-27T08:10:37.965Z"
+    },
+    {
+      "id": "pf_reel_gudipadwa",
+      "title": "Gudi Padwa Festive Film",
+      "slug": "gudi-padwa-festive-film",
+      "clientApprovedToShow": false,
+      "category": "Weddings & Events",
+      "serviceId": "srv_event_coverage",
+      "mediaType": "video_vertical",
+      "description": "Cultural celebration coverage captured in Pune.",
+      "contribution": "Filming & Editing",
+      "coverImage": "https://lh3.googleusercontent.com/d/1YMsf1qfiisGeTtUGawwaxlWSySli37rK=w800",
+      "mediaUrl": "https://drive.google.com/file/d/1YMsf1qfiisGeTtUGawwaxlWSySli37rK/view?usp=sharing",
+      "embedUrl": "https://drive.google.com/file/d/1YMsf1qfiisGeTtUGawwaxlWSySli37rK/preview",
+      "aspect": "9:16",
+      "year": "2026",
+      "featured": false,
+      "published": true,
+      "order": 7,
+      "tags": [
+        "festive",
+        "event"
+      ],
+      "createdAt": "2026-12-27T08:10:37.965Z",
+      "updatedAt": "2026-12-27T08:10:37.965Z"
+    },
+    {
+      "id": "pf_reel_tribute",
+      "title": "Maharana Pratap Tribute Reel",
+      "slug": "maharana-pratap-tribute-reel",
+      "clientApprovedToShow": false,
+      "category": "Cinematic Reels",
+      "serviceId": "srv_cinematic_reels",
+      "mediaType": "video_vertical",
+      "description": "Dramatic visual tribute and dynamic editorial pacing.",
+      "contribution": "Direction & Editing",
+      "coverImage": "https://lh3.googleusercontent.com/d/1iJjzHYNF2YX3au9rjqxD2YV04owVQNZg=w800",
+      "mediaUrl": "https://drive.google.com/file/d/1iJjzHYNF2YX3au9rjqxD2YV04owVQNZg/view?usp=sharing",
+      "embedUrl": "https://drive.google.com/file/d/1iJjzHYNF2YX3au9rjqxD2YV04owVQNZg/preview",
+      "aspect": "9:16",
+      "year": "2026",
+      "featured": false,
+      "published": true,
+      "order": 8,
+      "tags": [
+        "cinematic",
+        "tribute"
+      ],
+      "createdAt": "2026-12-27T08:10:37.965Z",
+      "updatedAt": "2026-12-27T08:10:37.965Z"
+    },
+    {
+      "id": "pf_reel_lakshmi",
+      "title": "Lakshminarayan Dynamic Reel",
+      "slug": "lakshminarayan-dynamic-reel",
+      "clientName": "Lakshmi Narayan Chivda (verify scope)",
+      "clientApprovedToShow": false,
+      "category": "Editing & Post-Production",
+      "serviceId": "srv_video_editing",
+      "mediaType": "video_vertical",
+      "description": "Fast-paced commercial clip reel edited for social impact. (Scope/client permission editable in Studio.)",
+      "contribution": "Clip Editing & Pacing (confirm exact contribution before public client badge)",
+      "coverImage": "https://lh3.googleusercontent.com/d/14VkJGgmIE0AY08CFopRRqcqZV57bY9Qu=w800",
+      "mediaUrl": "https://drive.google.com/file/d/14VkJGgmIE0AY08CFopRRqcqZV57bY9Qu/view?usp=sharing",
+      "embedUrl": "https://drive.google.com/file/d/14VkJGgmIE0AY08CFopRRqcqZV57bY9Qu/preview",
+      "aspect": "9:16",
+      "year": "2026",
+      "featured": false,
+      "published": true,
+      "order": 9,
+      "tags": [
+        "editing",
+        "commercial"
+      ],
+      "createdAt": "2026-12-27T08:10:37.965Z",
+      "updatedAt": "2026-12-27T08:10:37.965Z"
+    },
+    {
+      "id": "pf_reel_locational",
+      "title": "Destination Atmosphere Reel",
+      "slug": "destination-atmosphere-reel",
+      "clientApprovedToShow": false,
+      "category": "Hospitality & Architecture",
+      "serviceId": "srv_architecture",
+      "mediaType": "video_vertical",
+      "description": "Location showcase and natural atmosphere capture by AV Films.",
+      "contribution": "Filming & Editing",
+      "coverImage": "https://lh3.googleusercontent.com/d/1FHflbwRQD0bwApmEKzvv2kigMqb1qxcf=w800",
+      "mediaUrl": "https://drive.google.com/file/d/1FHflbwRQD0bwApmEKzvv2kigMqb1qxcf/view?usp=sharing",
+      "embedUrl": "https://drive.google.com/file/d/1FHflbwRQD0bwApmEKzvv2kigMqb1qxcf/preview",
+      "aspect": "9:16",
+      "year": "2026",
+      "featured": false,
+      "published": true,
+      "order": 10,
+      "tags": [
+        "location",
+        "travel"
+      ],
+      "createdAt": "2026-12-27T08:10:37.965Z",
+      "updatedAt": "2026-12-27T08:10:37.965Z"
+    },
+    {
+      "id": "pf_reel_voiceover",
+      "title": "Narrated Commercial Spot",
+      "slug": "narrated-commercial-spot",
+      "clientApprovedToShow": false,
+      "category": "Advertisements",
+      "serviceId": "srv_commercial_ads",
+      "mediaType": "video_vertical",
+      "description": "Voice-driven commercial story produced by AV Films.",
+      "contribution": "Commercial Production & Audio Edit",
+      "coverImage": "https://lh3.googleusercontent.com/d/1psZNWqrtT2FTu98MS0-q9IrL3v-XNJ0D=w800",
+      "mediaUrl": "https://drive.google.com/file/d/1psZNWqrtT2FTu98MS0-q9IrL3v-XNJ0D/view?usp=sharing",
+      "embedUrl": "https://drive.google.com/file/d/1psZNWqrtT2FTu98MS0-q9IrL3v-XNJ0D/preview",
+      "aspect": "9:16",
+      "year": "2026",
+      "featured": true,
+      "published": true,
+      "order": 11,
+      "tags": [
+        "ad",
+        "voice-over"
+      ],
+      "createdAt": "2026-12-27T08:10:37.965Z",
+      "updatedAt": "2026-12-27T09:52:43.642Z"
+    },
+    {
+      "id": "pf_reel_celebration",
+      "title": "Celebration Highlight Film",
+      "slug": "celebration-highlight-film",
+      "clientApprovedToShow": false,
+      "category": "Weddings & Events",
+      "serviceId": "srv_event_coverage",
+      "mediaType": "video_vertical",
+      "description": "Flagship event storytelling and candid lighting by AV Films.",
+      "contribution": "Event Filmmaking & Editing",
+      "coverImage": "https://lh3.googleusercontent.com/d/1rtf0KbZZz4WSAEvabY9M8Y99HVExN21Y=w800",
+      "mediaUrl": "https://drive.google.com/file/d/1rtf0KbZZz4WSAEvabY9M8Y99HVExN21Y/view?usp=sharing",
+      "embedUrl": "https://drive.google.com/file/d/1rtf0KbZZz4WSAEvabY9M8Y99HVExN21Y/preview",
+      "aspect": "9:16",
+      "year": "2026",
+      "featured": true,
+      "published": true,
+      "order": 12,
+      "tags": [
+        "events",
+        "highlight"
+      ],
+      "createdAt": "2026-12-27T08:10:37.965Z",
+      "updatedAt": "2026-12-27T08:10:37.965Z"
+    },
+    {
+      "id": "pf_reel_commercial",
+      "title": "Commercial Production Showcase",
+      "slug": "commercial-production-showcase",
+      "clientApprovedToShow": false,
+      "category": "Business Promotions",
+      "serviceId": "srv_business_promo",
+      "mediaType": "video_vertical",
+      "description": "Creative commercial reel produced by AV Films.",
+      "contribution": "Production & Post-Production",
+      "coverImage": "https://lh3.googleusercontent.com/d/1yhZJ6I8OC8i6ET6DQMLE2LeD-GLicf1k=w800",
+      "mediaUrl": "https://drive.google.com/file/d/1yhZJ6I8OC8i6ET6DQMLE2LeD-GLicf1k/view?usp=sharing",
+      "embedUrl": "https://drive.google.com/file/d/1yhZJ6I8OC8i6ET6DQMLE2LeD-GLicf1k/preview",
+      "aspect": "9:16",
+      "year": "2026",
+      "featured": false,
+      "published": true,
+      "order": 13,
+      "tags": [
+        "commercial",
+        "promo"
+      ],
+      "createdAt": "2026-12-27T08:10:37.965Z",
+      "updatedAt": "2026-12-27T08:10:37.965Z"
+    },
+    {
+      "id": "pf_still_1",
+      "title": "Studio Study — Frame 01",
+      "slug": "studio-study-frame-01",
+      "clientApprovedToShow": false,
+      "category": "Product",
+      "serviceId": "srv_product_photo",
+      "mediaType": "photo",
+      "description": "Original landscape studio photograph from the AV Films archive.",
+      "contribution": "Photography & Lighting",
+      "coverImage": "/gallery/frame-1.webp",
+      "aspect": "landscape",
+      "year": "2026",
+      "featured": false,
+      "published": true,
+      "order": 20,
+      "tags": [
+        "stills",
+        "landscape",
+        "product"
+      ],
+      "createdAt": "2026-12-27T08:10:37.965Z",
+      "updatedAt": "2026-12-27T08:10:37.965Z"
+    },
+    {
+      "id": "pf_still_2",
+      "title": "Studio Study — Frame 02",
+      "slug": "studio-study-frame-02",
+      "clientApprovedToShow": false,
+      "category": "Product",
+      "serviceId": "srv_product_photo",
+      "mediaType": "photo",
+      "description": "Original landscape studio photograph from the AV Films archive.",
+      "contribution": "Photography & Lighting",
+      "coverImage": "/gallery/frame-2.webp",
+      "aspect": "landscape",
+      "year": "2026",
+      "featured": false,
+      "published": true,
+      "order": 21,
+      "tags": [
+        "stills",
+        "landscape",
+        "product"
+      ],
+      "createdAt": "2026-12-27T08:10:37.965Z",
+      "updatedAt": "2026-12-27T08:10:37.965Z"
+    },
+    {
+      "id": "pf_still_3",
+      "title": "Studio Study — Frame 03",
+      "slug": "studio-study-frame-03",
+      "clientApprovedToShow": false,
+      "category": "Product",
+      "serviceId": "srv_product_photo",
+      "mediaType": "photo",
+      "description": "Original landscape studio photograph from the AV Films archive.",
+      "contribution": "Photography & Lighting",
+      "coverImage": "/gallery/frame-3.webp",
+      "aspect": "landscape",
+      "year": "2026",
+      "featured": false,
+      "published": true,
+      "order": 22,
+      "tags": [
+        "stills",
+        "landscape",
+        "product"
+      ],
+      "createdAt": "2026-12-27T08:10:37.965Z",
+      "updatedAt": "2026-12-27T08:10:37.965Z"
+    },
+    {
+      "id": "pf_still_4",
+      "title": "Studio Study — Frame 04",
+      "slug": "studio-study-frame-04",
+      "clientApprovedToShow": false,
+      "category": "Product",
+      "serviceId": "srv_product_photo",
+      "mediaType": "photo",
+      "description": "Original landscape studio photograph from the AV Films archive.",
+      "contribution": "Photography & Lighting",
+      "coverImage": "/gallery/frame-4.webp",
+      "aspect": "landscape",
+      "year": "2026",
+      "featured": true,
+      "published": true,
+      "order": 23,
+      "tags": [
+        "stills",
+        "landscape",
+        "product"
+      ],
+      "createdAt": "2026-12-27T08:10:37.965Z",
+      "updatedAt": "2026-12-27T08:10:37.965Z"
+    },
+    {
+      "id": "pf_still_5",
+      "title": "Studio Study — Frame 05",
+      "slug": "studio-study-frame-05",
+      "clientApprovedToShow": false,
+      "category": "Product",
+      "serviceId": "srv_product_photo",
+      "mediaType": "photo",
+      "description": "Original landscape studio photograph from the AV Films archive.",
+      "contribution": "Photography & Lighting",
+      "coverImage": "/gallery/frame-5.webp",
+      "aspect": "landscape",
+      "year": "2026",
+      "featured": false,
+      "published": true,
+      "order": 24,
+      "tags": [
+        "stills",
+        "landscape",
+        "product"
+      ],
+      "createdAt": "2026-12-27T08:10:37.965Z",
+      "updatedAt": "2026-12-27T08:10:37.965Z"
+    },
+    {
+      "id": "pf_still_6",
+      "title": "Studio Study — Frame 06",
+      "slug": "studio-study-frame-06",
+      "clientApprovedToShow": false,
+      "category": "Product",
+      "serviceId": "srv_product_photo",
+      "mediaType": "photo",
+      "description": "Original landscape studio photograph from the AV Films archive.",
+      "contribution": "Photography & Lighting",
+      "coverImage": "/gallery/frame-6.webp",
+      "aspect": "landscape",
+      "year": "2026",
+      "featured": false,
+      "published": true,
+      "order": 25,
+      "tags": [
+        "stills",
+        "landscape",
+        "product"
+      ],
+      "createdAt": "2026-12-27T08:10:37.965Z",
+      "updatedAt": "2026-12-27T08:10:37.965Z"
+    },
+    {
+      "id": "pf_still_7",
+      "title": "Studio Study — Frame 07",
+      "slug": "studio-study-frame-07",
+      "clientApprovedToShow": false,
+      "category": "Product",
+      "serviceId": "srv_product_photo",
+      "mediaType": "photo",
+      "description": "Original landscape studio photograph from the AV Films archive.",
+      "contribution": "Photography & Lighting",
+      "coverImage": "/gallery/frame-7.webp",
+      "aspect": "landscape",
+      "year": "2026",
+      "featured": false,
+      "published": true,
+      "order": 26,
+      "tags": [
+        "stills",
+        "landscape",
+        "product"
+      ],
+      "createdAt": "2026-12-27T08:10:37.965Z",
+      "updatedAt": "2026-12-27T08:10:37.965Z"
+    },
+    {
+      "id": "pf_still_8",
+      "title": "Studio Study — Frame 08",
+      "slug": "studio-study-frame-08",
+      "clientApprovedToShow": false,
+      "category": "Product",
+      "serviceId": "srv_product_photo",
+      "mediaType": "photo",
+      "description": "Original landscape studio photograph from the AV Films archive.",
+      "contribution": "Photography & Lighting",
+      "coverImage": "/gallery/frame-8.webp",
+      "aspect": "landscape",
+      "year": "2026",
+      "featured": false,
+      "published": true,
+      "order": 27,
+      "tags": [
+        "stills",
+        "landscape",
+        "product"
+      ],
+      "createdAt": "2026-12-27T08:10:37.965Z",
+      "updatedAt": "2026-12-27T08:10:37.965Z"
+    },
+    {
+      "id": "pf_still_9",
+      "title": "Studio Study — Frame 09",
+      "slug": "studio-study-frame-09",
+      "clientApprovedToShow": false,
+      "category": "Product",
+      "serviceId": "srv_product_photo",
+      "mediaType": "photo",
+      "description": "Original landscape studio photograph from the AV Films archive.",
+      "contribution": "Photography & Lighting",
+      "coverImage": "/gallery/frame-9.webp",
+      "aspect": "landscape",
+      "year": "2026",
+      "featured": false,
+      "published": true,
+      "order": 28,
+      "tags": [
+        "stills",
+        "landscape",
+        "product"
+      ],
+      "createdAt": "2026-12-27T08:10:37.965Z",
+      "updatedAt": "2026-12-27T08:10:37.965Z"
+    },
+    {
+      "id": "pf_still_10",
+      "title": "Studio Study — Frame 10",
+      "slug": "studio-study-frame-10",
+      "clientApprovedToShow": false,
+      "category": "Product",
+      "serviceId": "srv_product_photo",
+      "mediaType": "photo",
+      "description": "Original landscape studio photograph from the AV Films archive.",
+      "contribution": "Photography & Lighting",
+      "coverImage": "/gallery/frame-10.webp",
+      "aspect": "landscape",
+      "year": "2026",
+      "featured": false,
+      "published": true,
+      "order": 29,
+      "tags": [
+        "stills",
+        "landscape",
+        "product"
+      ],
+      "createdAt": "2026-12-27T08:10:37.965Z",
+      "updatedAt": "2026-12-27T08:10:37.965Z"
+    },
+    {
+      "id": "pf_still_11",
+      "title": "Studio Study — Frame 11",
+      "slug": "studio-study-frame-11",
+      "clientApprovedToShow": false,
+      "category": "Product",
+      "serviceId": "srv_product_photo",
+      "mediaType": "photo",
+      "description": "Original portrait studio photograph from the AV Films archive.",
+      "contribution": "Photography & Lighting",
+      "coverImage": "/gallery/frame-11.webp",
+      "aspect": "portrait",
+      "year": "2026",
+      "featured": false,
+      "published": true,
+      "order": 30,
+      "tags": [
+        "stills",
+        "portrait",
+        "product"
+      ],
+      "createdAt": "2026-12-27T08:10:37.965Z",
+      "updatedAt": "2026-12-27T08:10:37.965Z"
+    },
+    {
+      "id": "pf_still_12",
+      "title": "Studio Study — Frame 12",
+      "slug": "studio-study-frame-12",
+      "clientApprovedToShow": false,
+      "category": "Product",
+      "serviceId": "srv_product_photo",
+      "mediaType": "photo",
+      "description": "Original portrait studio photograph from the AV Films archive.",
+      "contribution": "Photography & Lighting",
+      "coverImage": "/gallery/frame-12.webp",
+      "aspect": "portrait",
+      "year": "2026",
+      "featured": false,
+      "published": true,
+      "order": 31,
+      "tags": [
+        "stills",
+        "portrait",
+        "product"
+      ],
+      "createdAt": "2026-12-27T08:10:37.965Z",
+      "updatedAt": "2026-12-27T08:10:37.965Z"
+    },
+    {
+      "id": "pf_still_13",
+      "title": "Studio Study — Frame 13",
+      "slug": "studio-study-frame-13",
+      "clientApprovedToShow": false,
+      "category": "Product",
+      "serviceId": "srv_product_photo",
+      "mediaType": "photo",
+      "description": "Original portrait studio photograph from the AV Films archive.",
+      "contribution": "Photography & Lighting",
+      "coverImage": "/gallery/frame-13.webp",
+      "aspect": "portrait",
+      "year": "2026",
+      "featured": true,
+      "published": true,
+      "order": 32,
+      "tags": [
+        "stills",
+        "portrait",
+        "product"
+      ],
+      "createdAt": "2026-12-27T08:10:37.965Z",
+      "updatedAt": "2026-12-27T08:10:37.965Z"
+    },
+    {
+      "id": "pf_still_14",
+      "title": "Studio Study — Frame 14",
+      "slug": "studio-study-frame-14",
+      "clientApprovedToShow": false,
+      "category": "Product",
+      "serviceId": "srv_product_photo",
+      "mediaType": "photo",
+      "description": "Original portrait studio photograph from the AV Films archive.",
+      "contribution": "Photography & Lighting",
+      "coverImage": "/gallery/frame-14.webp",
+      "aspect": "portrait",
+      "year": "2026",
+      "featured": false,
+      "published": true,
+      "order": 33,
+      "tags": [
+        "stills",
+        "portrait",
+        "product"
+      ],
+      "createdAt": "2026-12-27T08:10:37.965Z",
+      "updatedAt": "2026-12-27T08:10:37.965Z"
+    },
+    {
+      "id": "pf_still_15",
+      "title": "Studio Study — Frame 15",
+      "slug": "studio-study-frame-15",
+      "clientApprovedToShow": false,
+      "category": "Product",
+      "serviceId": "srv_product_photo",
+      "mediaType": "photo",
+      "description": "Original landscape studio photograph from the AV Films archive.",
+      "contribution": "Photography & Lighting",
+      "coverImage": "/gallery/frame-15.webp",
+      "aspect": "landscape",
+      "year": "2026",
+      "featured": false,
+      "published": true,
+      "order": 34,
+      "tags": [
+        "stills",
+        "landscape",
+        "product"
+      ],
+      "createdAt": "2026-12-27T08:10:37.965Z",
+      "updatedAt": "2026-12-27T08:10:37.965Z"
+    },
+    {
+      "id": "pf_still_16",
+      "title": "Studio Study — Frame 16",
+      "slug": "studio-study-frame-16",
+      "clientApprovedToShow": false,
+      "category": "Product",
+      "serviceId": "srv_product_photo",
+      "mediaType": "photo",
+      "description": "Original landscape studio photograph from the AV Films archive.",
+      "contribution": "Photography & Lighting",
+      "coverImage": "/gallery/frame-16.webp",
+      "aspect": "landscape",
+      "year": "2026",
+      "featured": false,
+      "published": true,
+      "order": 35,
+      "tags": [
+        "stills",
+        "landscape",
+        "product"
+      ],
+      "createdAt": "2026-12-27T08:10:37.965Z",
+      "updatedAt": "2026-12-27T08:10:37.965Z"
+    },
+    {
+      "id": "pf_still_17",
+      "title": "Studio Study — Frame 17",
+      "slug": "studio-study-frame-17",
+      "clientApprovedToShow": false,
+      "category": "Product",
+      "serviceId": "srv_product_photo",
+      "mediaType": "photo",
+      "description": "Original landscape studio photograph from the AV Films archive.",
+      "contribution": "Photography & Lighting",
+      "coverImage": "/gallery/frame-17.webp",
+      "aspect": "landscape",
+      "year": "2026",
+      "featured": false,
+      "published": true,
+      "order": 36,
+      "tags": [
+        "stills",
+        "landscape",
+        "product"
+      ],
+      "createdAt": "2026-12-27T08:10:37.965Z",
+      "updatedAt": "2026-12-27T08:10:37.965Z"
+    },
+    {
+      "id": "pf_still_18",
+      "title": "Studio Study — Frame 18",
+      "slug": "studio-study-frame-18",
+      "clientApprovedToShow": false,
+      "category": "Product",
+      "serviceId": "srv_product_photo",
+      "mediaType": "photo",
+      "description": "Original landscape studio photograph from the AV Films archive.",
+      "contribution": "Photography & Lighting",
+      "coverImage": "/gallery/frame-18.webp",
+      "aspect": "landscape",
+      "year": "2026",
+      "featured": false,
+      "published": true,
+      "order": 37,
+      "tags": [
+        "stills",
+        "landscape",
+        "product"
+      ],
+      "createdAt": "2026-12-27T08:10:37.965Z",
+      "updatedAt": "2026-12-27T08:10:37.965Z"
+    },
+    {
+      "id": "pf_still_19",
+      "title": "Studio Study — Frame 19",
+      "slug": "studio-study-frame-19",
+      "clientApprovedToShow": false,
+      "category": "Product",
+      "serviceId": "srv_product_photo",
+      "mediaType": "photo",
+      "description": "Original landscape studio photograph from the AV Films archive.",
+      "contribution": "Photography & Lighting",
+      "coverImage": "/gallery/frame-19.webp",
+      "aspect": "landscape",
+      "year": "2026",
+      "featured": false,
+      "published": true,
+      "order": 38,
+      "tags": [
+        "stills",
+        "landscape",
+        "product"
+      ],
+      "createdAt": "2026-12-27T08:10:37.965Z",
+      "updatedAt": "2026-12-27T08:10:37.965Z"
+    },
+    {
+      "id": "pf_still_20",
+      "title": "Studio Study — Frame 20",
+      "slug": "studio-study-frame-20",
+      "clientApprovedToShow": false,
+      "category": "Product",
+      "serviceId": "srv_product_photo",
+      "mediaType": "photo",
+      "description": "Original landscape studio photograph from the AV Films archive.",
+      "contribution": "Photography & Lighting",
+      "coverImage": "/gallery/frame-20.webp",
+      "aspect": "landscape",
+      "year": "2026",
+      "featured": false,
+      "published": true,
+      "order": 39,
+      "tags": [
+        "stills",
+        "landscape",
+        "product"
+      ],
+      "createdAt": "2026-12-27T08:10:37.965Z",
+      "updatedAt": "2026-12-27T08:10:37.965Z"
+    },
+    {
+      "id": "pf_still_21",
+      "title": "Studio Study — Frame 21",
+      "slug": "studio-study-frame-21",
+      "clientApprovedToShow": false,
+      "category": "Product",
+      "serviceId": "srv_product_photo",
+      "mediaType": "photo",
+      "description": "Original portrait studio photograph from the AV Films archive.",
+      "contribution": "Photography & Lighting",
+      "coverImage": "/gallery/frame-21.webp",
+      "aspect": "portrait",
+      "year": "2026",
+      "featured": false,
+      "published": true,
+      "order": 40,
+      "tags": [
+        "stills",
+        "portrait",
+        "product"
+      ],
+      "createdAt": "2026-12-27T08:10:37.965Z",
+      "updatedAt": "2026-12-27T08:10:37.965Z"
+    },
+    {
+      "id": "pf_still_22",
+      "title": "Studio Study — Frame 22",
+      "slug": "studio-study-frame-22",
+      "clientApprovedToShow": false,
+      "category": "Product",
+      "serviceId": "srv_product_photo",
+      "mediaType": "photo",
+      "description": "Original portrait studio photograph from the AV Films archive.",
+      "contribution": "Photography & Lighting",
+      "coverImage": "/gallery/frame-22.webp",
+      "aspect": "portrait",
+      "year": "2026",
+      "featured": true,
+      "published": true,
+      "order": 41,
+      "tags": [
+        "stills",
+        "portrait",
+        "product"
+      ],
+      "createdAt": "2026-12-27T08:10:37.965Z",
+      "updatedAt": "2026-12-27T08:10:37.965Z"
+    },
+    {
+      "id": "pf_still_23",
+      "title": "Studio Study — Frame 23",
+      "slug": "studio-study-frame-23",
+      "clientApprovedToShow": false,
+      "category": "Product",
+      "serviceId": "srv_product_photo",
+      "mediaType": "photo",
+      "description": "Original portrait studio photograph from the AV Films archive.",
+      "contribution": "Photography & Lighting",
+      "coverImage": "/gallery/frame-23.webp",
+      "aspect": "portrait",
+      "year": "2026",
+      "featured": false,
+      "published": true,
+      "order": 42,
+      "tags": [
+        "stills",
+        "portrait",
+        "product"
+      ],
+      "createdAt": "2026-12-27T08:10:37.965Z",
+      "updatedAt": "2026-12-27T08:10:37.965Z"
+    },
+    {
+      "id": "pf_still_24",
+      "title": "Studio Study — Frame 24",
+      "slug": "studio-study-frame-24",
+      "clientApprovedToShow": false,
+      "category": "Product",
+      "serviceId": "srv_product_photo",
+      "mediaType": "photo",
+      "description": "Original portrait studio photograph from the AV Films archive.",
+      "contribution": "Photography & Lighting",
+      "coverImage": "/gallery/frame-24.webp",
+      "aspect": "portrait",
+      "year": "2026",
+      "featured": false,
+      "published": true,
+      "order": 43,
+      "tags": [
+        "stills",
+        "portrait",
+        "product"
+      ],
+      "createdAt": "2026-12-27T08:10:37.965Z",
+      "updatedAt": "2026-12-27T08:10:37.965Z"
+    },
+    {
+      "id": "pf_still_25",
+      "title": "Studio Study — Frame 25",
+      "slug": "studio-study-frame-25",
+      "clientApprovedToShow": false,
+      "category": "Product",
+      "serviceId": "srv_product_photo",
+      "mediaType": "photo",
+      "description": "Original portrait studio photograph from the AV Films archive.",
+      "contribution": "Photography & Lighting",
+      "coverImage": "/gallery/frame-25.webp",
+      "aspect": "portrait",
+      "year": "2026",
+      "featured": false,
+      "published": true,
+      "order": 44,
+      "tags": [
+        "stills",
+        "portrait",
+        "product"
+      ],
+      "createdAt": "2026-12-27T08:10:37.965Z",
+      "updatedAt": "2026-12-27T08:10:37.965Z"
+    },
+    {
+      "id": "pf_still_26",
+      "title": "Studio Study — Frame 26",
+      "slug": "studio-study-frame-26",
+      "clientApprovedToShow": false,
+      "category": "Product",
+      "serviceId": "srv_product_photo",
+      "mediaType": "photo",
+      "description": "Original portrait studio photograph from the AV Films archive.",
+      "contribution": "Photography & Lighting",
+      "coverImage": "/gallery/frame-26.webp",
+      "aspect": "portrait",
+      "year": "2026",
+      "featured": false,
+      "published": true,
+      "order": 45,
+      "tags": [
+        "stills",
+        "portrait",
+        "product"
+      ],
+      "createdAt": "2026-12-27T08:10:37.965Z",
+      "updatedAt": "2026-12-27T08:10:37.965Z"
+    },
+    {
+      "id": "pf_still_27",
+      "title": "Studio Study — Frame 27",
+      "slug": "studio-study-frame-27",
+      "clientApprovedToShow": false,
+      "category": "Product",
+      "serviceId": "srv_product_photo",
+      "mediaType": "photo",
+      "description": "Original portrait studio photograph from the AV Films archive.",
+      "contribution": "Photography & Lighting",
+      "coverImage": "/gallery/frame-27.webp",
+      "aspect": "portrait",
+      "year": "2026",
+      "featured": false,
+      "published": true,
+      "order": 46,
+      "tags": [
+        "stills",
+        "portrait",
+        "product"
+      ],
+      "createdAt": "2026-12-27T08:10:37.965Z",
+      "updatedAt": "2026-12-27T08:10:37.965Z"
+    },
+    {
+      "id": "pf_still_28",
+      "title": "Studio Study — Frame 28",
+      "slug": "studio-study-frame-28",
+      "clientApprovedToShow": false,
+      "category": "Product",
+      "serviceId": "srv_product_photo",
+      "mediaType": "photo",
+      "description": "Original portrait studio photograph from the AV Films archive.",
+      "contribution": "Photography & Lighting",
+      "coverImage": "/gallery/frame-28.webp",
+      "aspect": "portrait",
+      "year": "2026",
+      "featured": false,
+      "published": true,
+      "order": 47,
+      "tags": [
+        "stills",
+        "portrait",
+        "product"
+      ],
+      "createdAt": "2026-12-27T08:10:37.965Z",
+      "updatedAt": "2026-12-27T08:10:37.965Z"
+    },
+    {
+      "id": "pf_still_31",
+      "title": "Studio Study — Frame 31",
+      "slug": "studio-study-frame-31",
+      "clientApprovedToShow": false,
+      "category": "Product",
+      "serviceId": "srv_product_photo",
+      "mediaType": "photo",
+      "description": "Original landscape studio photograph from the AV Films archive.",
+      "contribution": "Photography & Lighting",
+      "coverImage": "/gallery/frame-31.webp",
+      "aspect": "landscape",
+      "year": "2026",
+      "featured": false,
+      "published": true,
+      "order": 48,
+      "tags": [
+        "stills",
+        "landscape",
+        "product"
+      ],
+      "createdAt": "2026-12-27T08:10:37.965Z",
+      "updatedAt": "2026-12-27T08:10:37.965Z"
+    },
+    {
+      "id": "pf_still_32",
+      "title": "Studio Study — Frame 32",
+      "slug": "studio-study-frame-32",
+      "clientApprovedToShow": false,
+      "category": "Product",
+      "serviceId": "srv_product_photo",
+      "mediaType": "photo",
+      "description": "Original landscape studio photograph from the AV Films archive.",
+      "contribution": "Photography & Lighting",
+      "coverImage": "/gallery/frame-32.webp",
+      "aspect": "landscape",
+      "year": "2026",
+      "featured": false,
+      "published": true,
+      "order": 49,
+      "tags": [
+        "stills",
+        "landscape",
+        "product"
+      ],
+      "createdAt": "2026-12-27T08:10:37.965Z",
+      "updatedAt": "2026-12-27T08:10:37.965Z"
+    },
+    {
+      "id": "pf_still_33",
+      "title": "Studio Study — Frame 33",
+      "slug": "studio-study-frame-33",
+      "clientApprovedToShow": false,
+      "category": "Product",
+      "serviceId": "srv_product_photo",
+      "mediaType": "photo",
+      "description": "Original landscape studio photograph from the AV Films archive.",
+      "contribution": "Photography & Lighting",
+      "coverImage": "/gallery/frame-33.webp",
+      "aspect": "landscape",
+      "year": "2026",
+      "featured": false,
+      "published": true,
+      "order": 50,
+      "tags": [
+        "stills",
+        "landscape",
+        "product"
+      ],
+      "createdAt": "2026-12-27T08:10:37.965Z",
+      "updatedAt": "2026-12-27T08:10:37.965Z"
+    },
+    {
+      "id": "pf_still_34",
+      "title": "Studio Study — Frame 34",
+      "slug": "studio-study-frame-34",
+      "clientApprovedToShow": false,
+      "category": "Product",
+      "serviceId": "srv_product_photo",
+      "mediaType": "photo",
+      "description": "Original landscape studio photograph from the AV Films archive.",
+      "contribution": "Photography & Lighting",
+      "coverImage": "/gallery/frame-34.webp",
+      "aspect": "landscape",
+      "year": "2026",
+      "featured": false,
+      "published": true,
+      "order": 51,
+      "tags": [
+        "stills",
+        "landscape",
+        "product"
+      ],
+      "createdAt": "2026-12-27T08:10:37.965Z",
+      "updatedAt": "2026-12-27T08:10:37.965Z"
+    }
+  ],
+  "clientSpotlights": [
+    {
+      "id": "cs_chitale",
+      "name": "Chitale",
+      "projectTitle": "Project details pending verification",
+      "contribution": "To be confirmed before publishing",
+      "note": "Draft held in Studio until exact AV Films contribution and client permission are verified.",
+      "permissionVerified": false,
+      "published": false,
+      "order": 1
+    },
+    {
+      "id": "cs_lakshmi",
+      "name": "Lakshmi Narayan Chivda",
+      "projectTitle": "Dynamic clip-based commercial reel",
+      "contribution": "Verify exact scope (full shoot vs editing/post-production)",
+      "note": "Draft held in Studio until exact contribution credit and brand logo permission are confirmed.",
+      "permissionVerified": false,
+      "published": false,
+      "order": 2
+    },
+    {
+      "id": "cs_delhi_sci",
+      "name": "Delhi Science Institution Project",
+      "projectTitle": "Institutional project documentation",
+      "contribution": "Verify exact scope before publishing",
+      "note": "Draft held in Studio until official project name, contribution details, and display approval are confirmed.",
+      "permissionVerified": false,
+      "published": false,
+      "order": 3
+    }
+  ],
+  "testimonials": [],
+  "deliverableTypes": [
+    {
+      "id": "dt_reel",
+      "name": "Instagram Reels",
+      "unitLabel": "reel",
+      "defaultRatePaise": 80000,
+      "active": true
+    },
+    {
+      "id": "dt_short",
+      "name": "YouTube Shorts",
+      "unitLabel": "short",
+      "defaultRatePaise": 70000,
+      "active": true
+    },
+    {
+      "id": "dt_long",
+      "name": "Long-Form Videos",
+      "unitLabel": "video",
+      "defaultRatePaise": 450000,
+      "active": true
+    },
+    {
+      "id": "dt_edited_clip",
+      "name": "Edited Video Clips",
+      "unitLabel": "clip",
+      "defaultRatePaise": 50000,
+      "active": true
+    },
+    {
+      "id": "dt_raw_clip",
+      "name": "Unedited / RAW Clips",
+      "unitLabel": "raw clip",
+      "defaultRatePaise": 0,
+      "active": true
+    },
+    {
+      "id": "dt_prod_video",
+      "name": "Product Videos",
+      "unitLabel": "video",
+      "defaultRatePaise": 150000,
+      "active": true
+    },
+    {
+      "id": "dt_photo",
+      "name": "Photographs",
+      "unitLabel": "photo",
+      "defaultRatePaise": 15000,
+      "active": true
+    },
+    {
+      "id": "dt_edited_photo",
+      "name": "Edited Photographs",
+      "unitLabel": "photo",
+      "defaultRatePaise": 25000,
+      "active": true
+    },
+    {
+      "id": "dt_wed_highlight",
+      "name": "Wedding Highlights",
+      "unitLabel": "film",
+      "defaultRatePaise": 1200000,
+      "active": true
+    },
+    {
+      "id": "dt_wed_full",
+      "name": "Full Wedding Films",
+      "unitLabel": "film",
+      "defaultRatePaise": 2500000,
+      "active": true
+    },
+    {
+      "id": "dt_ad",
+      "name": "Promotional Advertisements",
+      "unitLabel": "ad",
+      "defaultRatePaise": 600000,
+      "active": true
+    },
+    {
+      "id": "dt_post",
+      "name": "Social Media Posts",
+      "unitLabel": "post",
+      "defaultRatePaise": 40000,
+      "active": true
+    },
+    {
+      "id": "dt_graphic",
+      "name": "Graphic Designs",
+      "unitLabel": "design",
+      "defaultRatePaise": 35000,
+      "active": true
+    }
+  ],
+  "automationRules": [
+    {
+      "id": "auto_new_enquiry",
+      "name": "New website enquiry alert",
+      "plainDescription": "Notify me immediately whenever a customer submits the website enquiry form.",
+      "trigger": "new_enquiry",
+      "enabled": true,
+      "offsetMinutes": 0,
+      "recipient": "owner",
+      "channel": "in_app",
+      "templateLanguage": "en",
+      "messageTemplate": "New enquiry from {{clientName}} for {{serviceName}}.",
+      "sendWindowStart": "08:00",
+      "sendWindowEnd": "22:00"
+    },
+    {
+      "id": "auto_unanswered",
+      "name": "Follow up unanswered enquiries",
+      "plainDescription": "Remind me 1 day after an enquiry if it is still marked New.",
+      "trigger": "unanswered_enquiry",
+      "enabled": true,
+      "offsetMinutes": 1440,
+      "recipient": "owner",
+      "channel": "in_app",
+      "templateLanguage": "en",
+      "messageTemplate": "Hello {{clientName}}, thank you for contacting AV Films about {{serviceName}}. Would you like to discuss your requirements and dates? — AV Films, Pune",
+      "sendWindowStart": "09:30",
+      "sendWindowEnd": "20:30"
+    },
+    {
+      "id": "auto_shoot_1d",
+      "name": "Shoot reminder (1 day before)",
+      "plainDescription": "Remind me one day before every confirmed shoot.",
+      "trigger": "shoot_before_1d",
+      "enabled": true,
+      "offsetMinutes": -1440,
+      "recipient": "owner",
+      "channel": "in_app",
+      "templateLanguage": "en",
+      "messageTemplate": "Tomorrow: {{projectName}} at {{time}} ({{location}}). Charge batteries & pack lenses.",
+      "sendWindowStart": "08:00",
+      "sendWindowEnd": "21:00"
+    },
+    {
+      "id": "auto_shoot_2h",
+      "name": "Shoot reminder (2 hours before)",
+      "plainDescription": "Remind me two hours before every confirmed shoot so I leave on time.",
+      "trigger": "shoot_before_2h",
+      "enabled": true,
+      "offsetMinutes": -120,
+      "recipient": "owner",
+      "channel": "in_app",
+      "templateLanguage": "en",
+      "messageTemplate": "In 2 hours: {{projectName}} at {{location}}.",
+      "sendWindowStart": "06:00",
+      "sendWindowEnd": "22:00"
+    },
+    {
+      "id": "auto_editing",
+      "name": "Editing deadline reminder",
+      "plainDescription": "Remind me one day before a project editing deadline.",
+      "trigger": "editing_deadline",
+      "enabled": true,
+      "offsetMinutes": -1440,
+      "recipient": "owner",
+      "channel": "in_app",
+      "templateLanguage": "en",
+      "messageTemplate": "Editing due tomorrow for {{projectName}}.",
+      "sendWindowStart": "09:00",
+      "sendWindowEnd": "21:00"
+    },
+    {
+      "id": "auto_delivery",
+      "name": "Delivery deadline reminder",
+      "plainDescription": "Remind me one day before final files are promised to the client.",
+      "trigger": "delivery_deadline",
+      "enabled": true,
+      "offsetMinutes": -1440,
+      "recipient": "owner",
+      "channel": "in_app",
+      "templateLanguage": "en",
+      "messageTemplate": "Final delivery due tomorrow for {{projectName}}.",
+      "sendWindowStart": "09:00",
+      "sendWindowEnd": "21:00"
+    },
+    {
+      "id": "auto_payment_due",
+      "name": "Payment due reminder (owner)",
+      "plainDescription": "Remind me on the agreed milestone due date when a balance is pending.",
+      "trigger": "payment_due",
+      "enabled": true,
+      "offsetMinutes": 0,
+      "recipient": "owner",
+      "channel": "in_app",
+      "templateLanguage": "en",
+      "messageTemplate": "Payment due today for {{projectName}}: {{amount}}.",
+      "sendWindowStart": "09:30",
+      "sendWindowEnd": "20:00"
+    },
+    {
+      "id": "auto_payment_overdue",
+      "name": "Overdue payment follow-up",
+      "plainDescription": "Remind me 2 days after a payment milestone becomes overdue (stops automatically when paid).",
+      "trigger": "payment_overdue",
+      "enabled": true,
+      "offsetMinutes": 2880,
+      "recipient": "owner",
+      "channel": "in_app",
+      "repeatIntervalDays": 3,
+      "templateLanguage": "en",
+      "messageTemplate": "Hello {{clientName}}, friendly reminder regarding {{projectName}}. Remaining balance: {{amount}}. You can pay via UPI ({{upiId}}). Thank you! — AV Films",
+      "sendWindowStart": "10:00",
+      "sendWindowEnd": "20:00"
+    },
+    {
+      "id": "auto_renewal",
+      "name": "Monthly client renewal reminder",
+      "plainDescription": "Remind me 3 days before a monthly retainer client renews.",
+      "trigger": "monthly_renewal",
+      "enabled": true,
+      "offsetMinutes": -4320,
+      "recipient": "owner",
+      "channel": "in_app",
+      "templateLanguage": "en",
+      "messageTemplate": "Monthly package renewal approaching for {{clientName}} ({{projectName}}).",
+      "sendWindowStart": "09:00",
+      "sendWindowEnd": "20:00"
+    },
+    {
+      "id": "auto_cust_confirm",
+      "name": "Customer booking confirmation draft",
+      "plainDescription": "Prepare a WhatsApp confirmation message for me to review and send when a booking is confirmed.",
+      "trigger": "booking_confirmed_customer",
+      "enabled": false,
+      "offsetMinutes": 0,
+      "recipient": "customer",
+      "channel": "whatsapp_manual",
+      "templateLanguage": "en",
+      "messageTemplate": "Hello {{clientName}}, your shoot with AV Films for {{projectName}} is confirmed on {{date}} at {{time}} ({{location}}). Please reach out if anything changes. — AV Films, Pimpri, Pune",
+      "sendWindowStart": "09:00",
+      "sendWindowEnd": "20:00"
+    },
+    {
+      "id": "auto_cust_payment",
+      "name": "Customer payment due reminder draft",
+      "plainDescription": "Optionally prepare a polite WhatsApp payment reminder 2 days after due date (only after consent).",
+      "trigger": "payment_due_customer",
+      "enabled": false,
+      "offsetMinutes": 2880,
+      "recipient": "customer",
+      "channel": "whatsapp_manual",
+      "templateLanguage": "en",
+      "messageTemplate": "Hello {{clientName}}, friendly reminder regarding {{projectName}}. Remaining balance: {{amount}}. You can pay via UPI ({{upiId}}). Thank you! — AV Films",
+      "sendWindowStart": "10:00",
+      "sendWindowEnd": "19:30"
+    },
+    {
+      "id": "auto_feedback",
+      "name": "Request genuine feedback after delivery",
+      "plainDescription": "Remind me 2 days after delivery to politely request a genuine review.",
+      "trigger": "feedback_after_delivery",
+      "enabled": false,
+      "offsetMinutes": 2880,
+      "recipient": "customer",
+      "channel": "whatsapp_manual",
+      "templateLanguage": "en",
+      "messageTemplate": "Hello {{clientName}}, we hope you loved the final visuals for {{projectName}}! If you have a moment, we would truly appreciate a short genuine review of working with AV Films.",
+      "sendWindowStart": "10:00",
+      "sendWindowEnd": "20:00"
+    }
+  ],
+  "clients": [
+    {
+      "id": "cli_8e9da9adf230",
+      "name": "Trayesh Prakash Shukla",
+      "phone": "+919335876855",
+      "normalizedPhone": "919335876855",
+      "whatsapp": "919335876855",
+      "address": "pimpri",
+      "preferredContact": "whatsapp",
+      "createdAt": "2026-12-27T09:50:52.008Z",
+      "updatedAt": "2026-12-27T09:50:52.008Z"
+    },
+    {
+      "id": "demo_cli_1",
+      "name": "Rohan Deshmukh (Demo)",
+      "businessName": "Spice Courtyard Café",
+      "phone": "+91 98230 11223",
+      "normalizedPhone": "919823011223",
+      "whatsapp": "919823011223",
+      "email": "rohan.demo@example.com",
+      "address": "Wakad, Pimpri-Chinchwad, Pune",
+      "preferredContact": "whatsapp",
+      "specialRequirements": "Focus on signature cold brew and evening lighting.",
+      "privateNotes": "Demo sample record — prefers monthly batches of 10 reels.",
+      "isDemo": true,
+      "createdAt": "2026-12-27T08:10:37.888Z",
+      "updatedAt": "2026-12-27T08:10:37.888Z"
+    },
+    {
+      "id": "demo_cli_2",
+      "name": "Priya Kulkarni (Demo)",
+      "businessName": "Aarohi Ceramics",
+      "phone": "+91 97650 44556",
+      "normalizedPhone": "919765044556",
+      "whatsapp": "919765044556",
+      "address": "Pimpri Colony, Pune",
+      "preferredContact": "whatsapp",
+      "privateNotes": "Demo sample record — studio product stills & unboxing.",
+      "isDemo": true,
+      "createdAt": "2026-12-27T08:10:37.888Z",
+      "updatedAt": "2026-12-27T08:10:37.888Z"
+    },
+    {
+      "id": "demo_cli_3",
+      "name": "Sneha & Arjun Joshi (Demo)",
+      "phone": "+91 98901 77889",
+      "normalizedPhone": "919890177889",
+      "whatsapp": "919890177889",
+      "address": "Chinchwad, Pune",
+      "preferredContact": "phone",
+      "privateNotes": "Demo sample record — multi-day engagement + wedding inquiry.",
+      "isDemo": true,
+      "createdAt": "2026-12-27T08:10:37.888Z",
+      "updatedAt": "2026-12-27T08:10:37.888Z"
+    }
+  ],
+  "enquiries": [
+    {
+      "id": "enq_4b22e4f93b78",
+      "customerName": "Trayesh Prakash Shukla",
+      "phone": "+919335876855",
+      "normalizedPhone": "919335876855",
+      "source": "website",
+      "serviceId": "srv_commercial_ads",
+      "serviceName": "Commercial Advertisements",
+      "dateUndecided": true,
+      "location": "pimpri",
+      "requirements": "",
+      "preferredContact": "whatsapp",
+      "status": "converted",
+      "privacyConsent": true,
+      "createdAt": "2026-12-27T08:12:27.104Z",
+      "updatedAt": "2026-12-27T09:50:52.008Z",
+      "clientId": "cli_8e9da9adf230",
+      "convertedBookingId": "bk_7038caeeeb1c",
+      "convertedProjectId": "proj_3b4e87abe582"
+    },
+    {
+      "id": "demo_enq_1",
+      "customerName": "Vikram Patil (Demo)",
+      "businessName": "Patil Footwear Showroom",
+      "phone": "+91 90110 22334",
+      "normalizedPhone": "919011022334",
+      "source": "website",
+      "serviceId": "srv_shop_opening",
+      "serviceName": "Shop Opening & Inauguration Coverage",
+      "preferredDate": "2026-12-30",
+      "preferredTime": "10:00",
+      "dateUndecided": false,
+      "location": "Pimple Saudagar, Pune",
+      "approxBudget": "₹12,000 – ₹18,000",
+      "estimatedValuePaise": 1500000,
+      "requirements": "Grand opening coverage with ribbon cutting, guest photos, and 2 quick reels.",
+      "preferredContact": "whatsapp",
+      "followUpDate": "2026-12-27",
+      "status": "new",
+      "privacyConsent": true,
+      "isDemo": true,
+      "createdAt": "2026-12-27T08:10:37.888Z",
+      "updatedAt": "2026-12-27T08:10:37.888Z"
+    },
+    {
+      "id": "demo_enq_2",
+      "clientId": "demo_cli_2",
+      "customerName": "Priya Kulkarni (Demo)",
+      "businessName": "Aarohi Ceramics",
+      "phone": "+91 97650 44556",
+      "normalizedPhone": "919765044556",
+      "source": "whatsapp",
+      "serviceId": "srv_product_unboxing",
+      "serviceName": "Product Unboxing Videos",
+      "dateUndecided": true,
+      "location": "AV Films Studio, Pimpri",
+      "approxBudget": "Open to discussion",
+      "estimatedValuePaise": 600000,
+      "requirements": "3 new gift-box unboxing clips for Instagram and website launch.",
+      "preferredContact": "whatsapp",
+      "followUpDate": "2026-12-28",
+      "status": "discussing",
+      "privacyConsent": true,
+      "isDemo": true,
+      "createdAt": "2026-12-27T08:10:37.888Z",
+      "updatedAt": "2026-12-27T08:10:37.888Z"
+    }
+  ],
+  "bookings": [
+    {
+      "id": "bk_7038caeeeb1c",
+      "clientId": "cli_8e9da9adf230",
+      "projectId": "proj_3b4e87abe582",
+      "enquiryId": "enq_4b22e4f93b78",
+      "projectName": "Trayesh Prakash Shukla — Commercial Advertisements",
+      "serviceName": "Commercial Advertisements",
+      "bookingType": "half_day",
+      "status": "confirmed",
+      "sessions": [],
+      "agreedAmountPaise": 0,
+      "conflictOverridden": false,
+      "notes": "",
+      "createdAt": "2026-12-27T09:50:52.008Z",
+      "updatedAt": "2026-12-27T09:51:20.382Z"
+    },
+    {
+      "id": "demo_bk_1",
+      "clientId": "demo_cli_1",
+      "projectId": "demo_proj_1",
+      "projectName": "Spice Courtyard — Dec Reels Batch",
+      "serviceName": "Instagram Reels",
+      "bookingType": "half_day",
+      "status": "confirmed",
+      "sessions": [
+        {
+          "id": "demo_sess_1",
+          "date": "2026-12-27",
+          "startTime": "16:30",
+          "endTime": "20:00",
+          "prepMinutes": 30,
+          "travelMinutes": 30,
+          "location": "Spice Courtyard Café, Wakad",
+          "mapsUrl": "https://maps.google.com/?q=Wakad,Pune",
+          "label": "Evening ambience & food reels"
+        }
+      ],
+      "agreedAmountPaise": 800000,
+      "advanceExpectedPaise": 300000,
+      "notes": "Bring gimbal, 35mm lens, and portable warm tube light.",
+      "isDemo": true,
+      "createdAt": "2026-12-27T08:10:37.888Z",
+      "updatedAt": "2026-12-27T08:10:37.888Z"
+    },
+    {
+      "id": "demo_bk_2",
+      "clientId": "demo_cli_3",
+      "projectId": "demo_proj_3",
+      "projectName": "Joshi Engagement Highlight",
+      "serviceName": "Event Photography & Videography",
+      "bookingType": "full_day",
+      "status": "awaiting_advance",
+      "sessions": [
+        {
+          "id": "demo_sess_2",
+          "date": "2026-12-30",
+          "startTime": "09:30",
+          "endTime": "17:30",
+          "prepMinutes": 45,
+          "travelMinutes": 30,
+          "location": "Chinchwad Banquet Hall, Pune",
+          "mapsUrl": "https://maps.google.com/?q=Chinchwad,Pune",
+          "label": "Main ceremony"
+        }
+      ],
+      "agreedAmountPaise": 2200000,
+      "advanceExpectedPaise": 700000,
+      "isDemo": true,
+      "createdAt": "2026-12-27T08:10:37.888Z",
+      "updatedAt": "2026-12-27T08:10:37.888Z"
+    }
+  ],
+  "projects": [
+    {
+      "id": "proj_3b4e87abe582",
+      "clientId": "cli_8e9da9adf230",
+      "bookingId": "bk_7038caeeeb1c",
+      "enquiryId": "enq_4b22e4f93b78",
+      "name": "Trayesh Prakash Shukla — Commercial Advertisements",
+      "serviceId": "srv_commercial_ads",
+      "serviceName": "Commercial Advertisements",
+      "status": "planning",
+      "pricingModel": "fixed",
+      "baseAgreedAmountPaise": 0,
+      "discountPaise": 0,
+      "paymentMilestones": [],
+      "requirements": "",
+      "deliveryLinks": [],
+      "createdAt": "2026-12-27T09:50:52.008Z",
+      "updatedAt": "2026-12-27T09:50:52.008Z"
+    },
+    {
+      "id": "demo_proj_1",
+      "clientId": "demo_cli_1",
+      "bookingId": "demo_bk_1",
+      "recurringPackageId": "demo_ret_1",
+      "billingPeriodLabel": "Dec 2026",
+      "name": "Spice Courtyard — Dec Reels Batch",
+      "serviceId": "srv_instagram_reels",
+      "serviceName": "Instagram Reels",
+      "status": "editing",
+      "pricingModel": "per_reel",
+      "baseAgreedAmountPaise": 800000,
+      "discountPaise": 0,
+      "paymentMilestones": [
+        {
+          "id": "demo_ms_1a",
+          "label": "Advance",
+          "amountPaise": 300000,
+          "dueDate": "2026-12-22"
+        },
+        {
+          "id": "demo_ms_1b",
+          "label": "Final delivery",
+          "amountPaise": 660000,
+          "dueDate": "2026-12-30"
+        }
+      ],
+      "editingDeadline": "2026-12-28",
+      "deliveryDeadline": "2026-12-30",
+      "requirements": "10 Instagram reels (₹800/reel) + 2 extra requested festive reels approved as chargeable.",
+      "deliveryLinks": [],
+      "notes": "Matches pricing example: 10 reels @ ₹800 + 2 paid extras = ₹9,600; ₹3,000 paid -> ₹6,600 due.",
+      "isDemo": true,
+      "createdAt": "2026-12-27T08:10:37.888Z",
+      "updatedAt": "2026-12-27T08:10:37.888Z"
+    },
+    {
+      "id": "demo_proj_2",
+      "clientId": "demo_cli_2",
+      "name": "Aarohi Ceramics — Festive Stills",
+      "serviceId": "srv_product_photo",
+      "serviceName": "Product Photography",
+      "status": "delivered",
+      "pricingModel": "fixed",
+      "baseAgreedAmountPaise": 650000,
+      "discountPaise": 0,
+      "paymentMilestones": [
+        {
+          "id": "demo_ms_2a",
+          "label": "Advance",
+          "amountPaise": 250000,
+          "dueDate": "2026-12-22"
+        },
+        {
+          "id": "demo_ms_2b",
+          "label": "Balance on delivery",
+          "amountPaise": 400000,
+          "dueDate": "2026-12-25"
+        }
+      ],
+      "deliveryDeadline": "2026-12-25",
+      "requirements": "20 edited studio stills on warm neutral and mint backdrops.",
+      "deliveryLinks": [
+        {
+          "label": "Google Drive Final Gallery",
+          "url": "https://drive.google.com"
+        }
+      ],
+      "notes": "Balance overdue since 2 days ago (demo reminder example).",
+      "isDemo": true,
+      "createdAt": "2026-12-27T08:10:37.888Z",
+      "updatedAt": "2026-12-27T08:10:37.888Z"
+    },
+    {
+      "id": "demo_proj_3",
+      "clientId": "demo_cli_3",
+      "bookingId": "demo_bk_2",
+      "name": "Joshi Engagement Highlight",
+      "serviceId": "srv_event_coverage",
+      "serviceName": "Event Photography & Videography",
+      "status": "scheduled",
+      "pricingModel": "fixed",
+      "baseAgreedAmountPaise": 2200000,
+      "discountPaise": 0,
+      "paymentMilestones": [
+        {
+          "id": "demo_ms_3a",
+          "label": "Booking advance",
+          "amountPaise": 700000,
+          "dueDate": "2026-12-28"
+        },
+        {
+          "id": "demo_ms_3b",
+          "label": "Event day balance",
+          "amountPaise": 1500000,
+          "dueDate": "2026-12-30"
+        }
+      ],
+      "requirements": "Full-day photo + highlight film + 1 vertical teaser reel.",
+      "deliveryLinks": [],
+      "isDemo": true,
+      "createdAt": "2026-12-27T08:10:37.888Z",
+      "updatedAt": "2026-12-27T08:10:37.888Z"
+    }
+  ],
+  "deliverableLines": [
+    {
+      "id": "demo_dl_1",
+      "projectId": "demo_proj_1",
+      "deliverableTypeId": "dt_reel",
+      "name": "Instagram Reels",
+      "unitLabel": "reel",
+      "pricingModel": "per_reel",
+      "includedQuantity": 10,
+      "ratePerUnitPaise": 80000,
+      "capturedQuantity": 24,
+      "editingCompletedQuantity": 9,
+      "approvedQuantity": 8,
+      "deliveredQuantity": 7,
+      "additionalRequestedQuantity": 2,
+      "approvedChargeableExtraQuantity": 2,
+      "notes": "2 additional reels approved on WhatsApp by Rohan.",
+      "updatedAt": "2026-12-27T08:10:37.888Z"
+    },
+    {
+      "id": "demo_dl_2",
+      "projectId": "demo_proj_2",
+      "deliverableTypeId": "dt_edited_photo",
+      "name": "Edited Photographs",
+      "unitLabel": "photo",
+      "pricingModel": "fixed",
+      "includedQuantity": 20,
+      "ratePerUnitPaise": 32500,
+      "capturedQuantity": 68,
+      "editingCompletedQuantity": 20,
+      "approvedQuantity": 20,
+      "deliveredQuantity": 20,
+      "additionalRequestedQuantity": 0,
+      "approvedChargeableExtraQuantity": 0,
+      "updatedAt": "2026-12-27T08:10:37.888Z"
+    }
+  ],
+  "deliverableItems": [
+    {
+      "id": "demo_di_1",
+      "projectId": "demo_proj_1",
+      "lineId": "demo_dl_1",
+      "code": "Reel 01",
+      "title": "Café introduction",
+      "status": "delivered",
+      "isExtra": false,
+      "chargeable": true,
+      "updatedAt": "2026-12-27T08:10:37.888Z"
+    },
+    {
+      "id": "demo_di_2",
+      "projectId": "demo_proj_1",
+      "lineId": "demo_dl_1",
+      "code": "Reel 02",
+      "title": "Cold brew pour slow-mo",
+      "status": "delivered",
+      "isExtra": false,
+      "chargeable": true,
+      "updatedAt": "2026-12-27T08:10:37.888Z"
+    },
+    {
+      "id": "demo_di_3",
+      "projectId": "demo_proj_1",
+      "lineId": "demo_dl_1",
+      "code": "Reel 03",
+      "title": "Kitchen preparation",
+      "status": "delivered",
+      "isExtra": false,
+      "chargeable": true,
+      "updatedAt": "2026-12-27T08:10:37.888Z"
+    },
+    {
+      "id": "demo_di_4",
+      "projectId": "demo_proj_1",
+      "lineId": "demo_dl_1",
+      "code": "Reel 04",
+      "title": "Weekend crowd ambience",
+      "status": "delivered",
+      "isExtra": false,
+      "chargeable": true,
+      "updatedAt": "2026-12-27T08:10:37.888Z"
+    },
+    {
+      "id": "demo_di_5",
+      "projectId": "demo_proj_1",
+      "lineId": "demo_dl_1",
+      "code": "Reel 05",
+      "title": "Pastry showcase",
+      "status": "delivered",
+      "isExtra": false,
+      "chargeable": true,
+      "updatedAt": "2026-12-27T08:10:37.888Z"
+    },
+    {
+      "id": "demo_di_6",
+      "projectId": "demo_proj_1",
+      "lineId": "demo_dl_1",
+      "code": "Reel 06",
+      "title": "Barista latte art",
+      "status": "delivered",
+      "isExtra": false,
+      "chargeable": true,
+      "updatedAt": "2026-12-27T08:10:37.888Z"
+    },
+    {
+      "id": "demo_di_7",
+      "projectId": "demo_proj_1",
+      "lineId": "demo_dl_1",
+      "code": "Reel 07",
+      "title": "Outdoor seating dusk",
+      "status": "delivered",
+      "isExtra": false,
+      "chargeable": true,
+      "updatedAt": "2026-12-27T08:10:37.888Z"
+    },
+    {
+      "id": "demo_di_8",
+      "projectId": "demo_proj_1",
+      "lineId": "demo_dl_1",
+      "code": "Reel 08",
+      "title": "Customer experience",
+      "status": "approved",
+      "isExtra": false,
+      "chargeable": true,
+      "updatedAt": "2026-12-27T08:10:37.888Z"
+    },
+    {
+      "id": "demo_di_9",
+      "projectId": "demo_proj_1",
+      "lineId": "demo_dl_1",
+      "code": "Reel 09",
+      "title": "Combo menu promo",
+      "status": "editing",
+      "isExtra": false,
+      "chargeable": true,
+      "updatedAt": "2026-12-27T08:10:37.888Z"
+    },
+    {
+      "id": "demo_di_10",
+      "projectId": "demo_proj_1",
+      "lineId": "demo_dl_1",
+      "code": "Reel 10",
+      "title": "Evening lighting hook",
+      "status": "shot",
+      "isExtra": false,
+      "chargeable": true,
+      "updatedAt": "2026-12-27T08:10:37.888Z"
+    },
+    {
+      "id": "demo_di_11",
+      "projectId": "demo_proj_1",
+      "lineId": "demo_dl_1",
+      "code": "Extra 01",
+      "title": "New Year special offer",
+      "status": "sent_for_review",
+      "isExtra": true,
+      "chargeable": true,
+      "updatedAt": "2026-12-27T08:10:37.888Z"
+    },
+    {
+      "id": "demo_di_12",
+      "projectId": "demo_proj_1",
+      "lineId": "demo_dl_1",
+      "code": "Extra 02",
+      "title": "Live music night teaser",
+      "status": "planned",
+      "isExtra": true,
+      "chargeable": true,
+      "updatedAt": "2026-12-27T08:10:37.888Z"
+    }
+  ],
+  "deliverableAdjustments": [],
+  "tasks": [
+    {
+      "id": "demo_t_1",
+      "projectId": "demo_proj_1",
+      "title": "Charge camera & gimbal batteries",
+      "dueDate": "2026-12-27",
+      "completed": false
+    },
+    {
+      "id": "demo_t_2",
+      "projectId": "demo_proj_1",
+      "title": "Export Reel 09 final cut for review",
+      "dueDate": "2026-12-28",
+      "completed": false
+    },
+    {
+      "id": "demo_t_3",
+      "projectId": "demo_proj_2",
+      "title": "Follow up on ₹4,000 balance payment",
+      "dueDate": "2026-12-27",
+      "completed": false
+    }
+  ],
+  "recurringPackages": [
+    {
+      "id": "demo_ret_1",
+      "clientId": "demo_cli_1",
+      "title": "Spice Courtyard Monthly Reels",
+      "serviceName": "Social Media Content Creation",
+      "monthlyAmountPaise": 800000,
+      "billingDay": 1,
+      "startDate": "2026-12-01",
+      "nextRenewalDate": "2027-01-10",
+      "carryForwardAgreed": false,
+      "promisedSummary": "10 Instagram reels + 2 shooting sessions per month",
+      "defaultDeliverables": [
+        {
+          "name": "Instagram Reels",
+          "unitLabel": "reel",
+          "quantity": 10,
+          "ratePerUnitPaise": 80000
+        }
+      ],
+      "active": true,
+      "lastGeneratedPeriod": "2026-12",
+      "isDemo": true,
+      "createdAt": "2026-12-27T08:10:37.888Z",
+      "updatedAt": "2026-12-27T08:10:37.888Z"
+    }
+  ],
+  "scheduleEvents": [
+    {
+      "id": "demo_ev_1",
+      "title": "Spice Courtyard — Evening Shoot",
+      "type": "shoot",
+      "date": "2026-12-27",
+      "startTime": "16:30",
+      "endTime": "20:00",
+      "allDay": false,
+      "prepMinutes": 30,
+      "travelMinutes": 30,
+      "location": "Spice Courtyard Café, Wakad",
+      "mapsUrl": "https://maps.google.com/?q=Wakad,Pune",
+      "clientId": "demo_cli_1",
+      "projectId": "demo_proj_1",
+      "bookingId": "demo_bk_1",
+      "sessionId": "demo_sess_1",
+      "status": "scheduled",
+      "isDemo": true,
+      "createdAt": "2026-12-27T08:10:37.888Z",
+      "updatedAt": "2026-12-27T08:10:37.888Z"
+    },
+    {
+      "id": "demo_ev_2",
+      "title": "Editing deadline — Spice Courtyard Reels",
+      "type": "editing",
+      "date": "2026-12-28",
+      "allDay": true,
+      "clientId": "demo_cli_1",
+      "projectId": "demo_proj_1",
+      "status": "scheduled",
+      "isDemo": true,
+      "createdAt": "2026-12-27T08:10:37.888Z",
+      "updatedAt": "2026-12-27T08:10:37.888Z"
+    },
+    {
+      "id": "demo_ev_3",
+      "title": "Joshi Engagement Ceremony",
+      "type": "wedding",
+      "date": "2026-12-30",
+      "startTime": "09:30",
+      "endTime": "17:30",
+      "allDay": false,
+      "prepMinutes": 45,
+      "travelMinutes": 30,
+      "location": "Chinchwad Banquet Hall, Pune",
+      "mapsUrl": "https://maps.google.com/?q=Chinchwad,Pune",
+      "clientId": "demo_cli_3",
+      "projectId": "demo_proj_3",
+      "bookingId": "demo_bk_2",
+      "sessionId": "demo_sess_2",
+      "status": "scheduled",
+      "isDemo": true,
+      "createdAt": "2026-12-27T08:10:37.888Z",
+      "updatedAt": "2026-12-27T08:10:37.888Z"
+    },
+    {
+      "id": "demo_ev_4",
+      "title": "Balance due — Aarohi Ceramics",
+      "type": "payment_due",
+      "date": "2026-12-25",
+      "allDay": true,
+      "clientId": "demo_cli_2",
+      "projectId": "demo_proj_2",
+      "status": "overdue",
+      "isDemo": true,
+      "createdAt": "2026-12-27T08:10:37.888Z",
+      "updatedAt": "2026-12-27T08:10:37.888Z"
+    }
+  ],
+  "payments": [
+    {
+      "id": "demo_pay_1",
+      "clientId": "demo_cli_1",
+      "projectId": "demo_proj_1",
+      "amountPaise": 300000,
+      "kind": "advance",
+      "method": "upi",
+      "date": "2026-12-22",
+      "reference": "UPI-DEMO-44102",
+      "verificationStatus": "verified",
+      "receiptNumber": "AVF-REC-2026-001",
+      "privateNote": "Advance received via GPay.",
+      "isDemo": true,
+      "createdAt": "2026-12-27T08:10:37.888Z"
+    },
+    {
+      "id": "demo_pay_2",
+      "clientId": "demo_cli_2",
+      "projectId": "demo_proj_2",
+      "amountPaise": 250000,
+      "kind": "advance",
+      "method": "upi",
+      "date": "2026-12-22",
+      "reference": "UPI-DEMO-44098",
+      "verificationStatus": "verified",
+      "receiptNumber": "AVF-REC-2026-002",
+      "isDemo": true,
+      "createdAt": "2026-12-27T08:10:37.888Z"
+    }
+  ],
+  "expenses": [
+    {
+      "id": "demo_exp_1",
+      "projectId": "demo_proj_1",
+      "category": "fuel",
+      "title": "Pimpri to Wakad shoot travel",
+      "amountPaise": 35000,
+      "date": "2026-12-26",
+      "isDemo": true,
+      "createdAt": "2026-12-27T08:10:37.888Z"
+    },
+    {
+      "id": "demo_exp_2",
+      "projectId": "demo_proj_2",
+      "category": "props",
+      "title": "Seamless paper backdrop & floral prop",
+      "amountPaise": 90000,
+      "date": "2026-12-22",
+      "isDemo": true,
+      "createdAt": "2026-12-27T08:10:37.888Z"
+    },
+    {
+      "id": "demo_exp_3",
+      "category": "software_subscriptions",
+      "title": "Editing & cloud storage monthly plan",
+      "amountPaise": 140000,
+      "date": "2026-12-22",
+      "isDemo": true,
+      "createdAt": "2026-12-27T08:10:37.888Z"
+    }
+  ],
+  "documents": [
+    {
+      "id": "demo_doc_1",
+      "kind": "invoice",
+      "number": "AVF-INV-2026-001",
+      "version": 1,
+      "clientId": "demo_cli_2",
+      "projectId": "demo_proj_2",
+      "issueDate": "2026-12-25",
+      "dueDate": "2026-12-25",
+      "items": [
+        {
+          "label": "Product Photography — 20 edited studio stills",
+          "quantity": 1,
+          "unitLabel": "package",
+          "ratePaise": 650000,
+          "amountPaise": 650000
+        }
+      ],
+      "subtotalPaise": 650000,
+      "discountPaise": 0,
+      "taxEnabled": false,
+      "taxAmountPaise": 0,
+      "totalPaise": 650000,
+      "amountPaidPaise": 250000,
+      "balanceDuePaise": 400000,
+      "paymentTerms": "Balance payable via UPI or cash.",
+      "status": "sent",
+      "isDemo": true,
+      "createdAt": "2026-12-27T08:10:37.888Z"
+    }
+  ],
+  "reminders": [
+    {
+      "id": "demo_rem_1",
+      "title": "Leave for Spice Courtyard shoot (Wakad)",
+      "type": "leave_for_venue",
+      "clientId": "demo_cli_1",
+      "projectId": "demo_proj_1",
+      "bookingId": "demo_bk_1",
+      "eventId": "demo_ev_1",
+      "dueAt": "2026-12-27T10:00:00.000Z",
+      "offsetLabel": "1 hour before",
+      "recipient": "owner",
+      "channels": [
+        "in_app"
+      ],
+      "repeat": "none",
+      "status": "scheduled",
+      "dedupeKey": "booking:demo_bk_1:2h",
+      "isDemo": true,
+      "createdAt": "2026-12-27T08:10:37.888Z",
+      "updatedAt": "2026-12-27T08:10:37.888Z"
+    },
+    {
+      "id": "demo_rem_2",
+      "title": "Collect ₹4,000 overdue balance from Aarohi Ceramics",
+      "type": "collect_remaining_payment",
+      "clientId": "demo_cli_2",
+      "projectId": "demo_proj_2",
+      "dueAt": "2026-12-25T05:30:00.000Z",
+      "recipient": "owner",
+      "channels": [
+        "in_app",
+        "whatsapp_manual"
+      ],
+      "repeat": "every_few_days",
+      "repeatIntervalDays": 3,
+      "maxRepeats": 5,
+      "status": "due",
+      "templateLanguage": "en",
+      "dedupeKey": "payment:demo_proj_2:overdue",
+      "isDemo": true,
+      "createdAt": "2026-12-27T08:10:37.888Z",
+      "updatedAt": "2026-12-27T08:10:37.888Z"
+    },
+    {
+      "id": "demo_rem_3",
+      "title": "Follow up new enquiry — Patil Footwear Showroom",
+      "type": "follow_up_customer",
+      "enquiryId": "demo_enq_1",
+      "dueAt": "2026-12-27T06:30:00.000Z",
+      "recipient": "owner",
+      "channels": [
+        "in_app"
+      ],
+      "repeat": "none",
+      "status": "due",
+      "isDemo": true,
+      "createdAt": "2026-12-27T08:10:37.888Z",
+      "updatedAt": "2026-12-27T08:10:37.888Z"
+    }
+  ],
+  "notifications": [
+    {
+      "id": "not_dd383d81e7af",
+      "title": "New website enquiry — Trayesh Prakash Shukla",
+      "body": "Commercial Advertisements · pimpri · Date undecided",
+      "channel": "in_app",
+      "status": "unread",
+      "deliveryVerified": true,
+      "actionUrl": "/studio/work?tab=enquiries",
+      "whatsappPhone": "919335876855",
+      "whatsappMessage": "Hello Trayesh Prakash Shukla, thank you for contacting AV Films about Commercial Advertisements. Let's discuss your requirements!",
+      "createdAt": "2026-12-27T08:12:27.104Z"
+    },
+    {
+      "id": "demo_not_1",
+      "reminderId": "demo_rem_3",
+      "title": "New website enquiry (Demo)",
+      "body": "Vikram Patil enquired about Shop Opening & Inauguration Coverage in Pimple Saudagar.",
+      "channel": "in_app",
+      "status": "unread",
+      "deliveryVerified": true,
+      "actionUrl": "/studio/work?tab=enquiries",
+      "whatsappPhone": "919011022334",
+      "whatsappMessage": "Hello Vikram Patil, thank you for contacting AV Films about Shop Opening & Inauguration Coverage.",
+      "createdAt": "2026-12-27T08:10:37.888Z"
+    },
+    {
+      "id": "demo_not_2",
+      "reminderId": "demo_rem_2",
+      "title": "Payment overdue (Demo)",
+      "body": "Aarohi Ceramics — ₹4,000 remaining balance passed due date.",
+      "channel": "in_app",
+      "status": "unread",
+      "deliveryVerified": true,
+      "actionUrl": "/studio/work/demo_proj_2",
+      "whatsappPhone": "919765044556",
+      "whatsappMessage": "Hello Priya Kulkarni, friendly reminder regarding Aarohi Ceramics — Festive Stills. Remaining balance: ₹4,000.",
+      "createdAt": "2026-12-27T08:10:37.888Z"
+    }
+  ],
+  "activityLog": [
+    {
+      "entityType": "website",
+      "entityId": "pf_reel_voiceover",
+      "action": "portfolio_updated",
+      "summary": "Updated portfolio item \"Narrated Commercial Spot\" (published)",
+      "id": "act_58c1455733b0",
+      "createdAt": "2026-12-27T09:52:43.646Z"
+    },
+    {
+      "entityType": "website",
+      "entityId": "pf_reel_voiceover",
+      "action": "portfolio_updated",
+      "summary": "Updated portfolio item \"Narrated Commercial Spot\" (draft)",
+      "id": "act_dd1c8b9c28e8",
+      "createdAt": "2026-12-27T09:52:42.269Z"
+    },
+    {
+      "entityType": "website",
+      "entityId": "pf_reel_voiceover",
+      "action": "portfolio_updated",
+      "summary": "Updated portfolio item \"Narrated Commercial Spot\" (draft)",
+      "id": "act_2c19d5757450",
+      "createdAt": "2026-12-27T09:52:40.962Z"
+    },
+    {
+      "entityType": "booking",
+      "entityId": "bk_7038caeeeb1c",
+      "action": "updated",
+      "summary": "Booking status updated to confirmed for Trayesh Prakash Shukla — Commercial Advertisements",
+      "id": "act_462af3f3ef00",
+      "createdAt": "2026-12-27T09:51:20.382Z"
+    },
+    {
+      "entityType": "booking",
+      "entityId": "bk_7038caeeeb1c",
+      "action": "converted_from_enquiry",
+      "summary": "Converted enquiry from Trayesh Prakash Shukla into tentative booking \"Trayesh Prakash Shukla — Commercial Advertisements\"",
+      "id": "act_6bad59b39524",
+      "createdAt": "2026-12-27T09:50:52.009Z"
+    },
+    {
+      "entityType": "enquiry",
+      "entityId": "enq_4b22e4f93b78",
+      "action": "created",
+      "summary": "Website enquiry received from Trayesh Prakash Shukla for Commercial Advertisements",
+      "id": "act_9eac178b6f5b",
+      "createdAt": "2026-12-27T08:12:27.108Z"
+    },
+    {
+      "id": "demo_act_1",
+      "entityType": "enquiry",
+      "entityId": "demo_enq_1",
+      "action": "created",
+      "summary": "Demo website enquiry submitted by Vikram Patil (Patil Footwear Showroom)",
+      "createdAt": "2026-12-27T08:10:37.888Z"
+    },
+    {
+      "id": "demo_act_2",
+      "entityType": "payment",
+      "entityId": "demo_pay_1",
+      "action": "recorded",
+      "summary": "₹3,000 advance recorded for Spice Courtyard — Dec Reels Batch (UPI)",
+      "createdAt": "2026-12-27T08:10:37.888Z"
+    }
+  ]
+}

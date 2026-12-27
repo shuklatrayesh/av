@@ -1,0 +1,21 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    function isOwner() {
+      return request.auth != null
+        && firestore.exists(/databases/(default)/documents/adminUsers/$(request.auth.uid))
+        && firestore.get(/databases/(default)/documents/adminUsers/$(request.auth.uid)).data.active == true;
+    }
+
+    // Explicitly published portfolio assets
+    match /public/{allPaths=**} {
+      allow read: if true;
+      allow write: if isOwner() && request.resource.size < 25 * 1024 * 1024;
+    }
+
+    // Private payment screenshots, expense receipts, client files
+    match /private/{allPaths=**} {
+      allow read, write: if isOwner() && request.resource.size < 15 * 1024 * 1024;
+    }
+  }
+}
