@@ -28,10 +28,10 @@
   --dur-instant: 90ms;
   --dur-fast: 150ms;
   --dur-std: 220ms;
-  --dur-modal: 280ms;
-  --ease-ui: cubic-bezier(0.2, 0, 0, 1);
-  --ease-entrance: cubic-bezier(0.16, 1, 0.3, 1);
-  --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+  --dur-modal: 240ms;
+  --ease-ui: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-entrance: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-exit: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-out-quart: cubic-bezier(0.22, 1, 0.36, 1);
   color-scheme: light;
 }
@@ -151,14 +151,18 @@ button:active:not(:disabled) {
     animation: smoothPanelIn 220ms var(--ease-entrance) both;
   }
   .viewer-enter {
-    animation: viewerEnter 260ms var(--ease-entrance) both;
+    animation: viewerEnter 220ms var(--ease-out-quart) both;
   }
   .viewer-controls {
-    transition: opacity 160ms var(--ease-ui), background-color 160ms var(--ease-ui);
+    transition: opacity 180ms var(--ease-out-quart), background-color 180ms var(--ease-out-quart);
   }
   @keyframes viewerEnter {
     from { opacity: 0; transform: scale(0.985); }
     to { opacity: 1; transform: scale(1); }
+  }
+
+  html.viewer-open header {
+    visibility: hidden;
   }
 
   @keyframes fadeUp {

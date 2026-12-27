@@ -64,7 +64,7 @@ export default function EnquirePage() {
         </Reveal>
 
         <Reveal delayMs={60} className="lg:col-span-7">
-          <Suspense fallback={null}>
+          <Suspense fallback={<div className="mount-card rounded-2xl p-8 text-sm text-muted">Loading enquiry form...</div>}>
             <EnquiryForm
               services={services}
               portfolioOptions={portfolio.map((p) => ({
@@ -72,6 +72,7 @@ export default function EnquirePage() {
                 title: p.title,
                 category: p.category,
                 coverImage: p.coverImage,
+                mediaType: p.mediaType,
               }))}
               bookedDates={site.bookedDates}
               showAvailability={site.showAvailabilityPublicly}
