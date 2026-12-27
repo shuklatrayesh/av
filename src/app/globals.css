@@ -153,12 +153,20 @@ button:active:not(:disabled) {
   .viewer-enter {
     animation: viewerEnter 220ms var(--ease-out-quart) both;
   }
+  .viewer-exit {
+    animation: viewerExit 190ms var(--ease-out-quart) both;
+    pointer-events: none;
+  }
   .viewer-controls {
     transition: opacity 180ms var(--ease-out-quart), background-color 180ms var(--ease-out-quart);
   }
   @keyframes viewerEnter {
-    from { opacity: 0; transform: scale(0.985); }
-    to { opacity: 1; transform: scale(1); }
+    from { opacity: 0; transform: scale(0.985) translateY(6px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+  }
+  @keyframes viewerExit {
+    from { opacity: 1; transform: scale(1) translateY(0); }
+    to { opacity: 0; transform: scale(0.985) translateY(6px); }
   }
 
   html.viewer-open header {

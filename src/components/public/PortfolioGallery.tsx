@@ -147,8 +147,12 @@ export function PortfolioGallery({
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [streamFallback, setStreamFallback] = useState(false);
 
+  const [detectedOrientation, setDetectedOrientation] = useState<"portrait" | "landscape" | "square" | null>(null);
+  const [closingItem, setClosingItem] = useState<PublicPortfolioItem | null>(null);
+
   const touchStartX = useRef<number | null>(null);
   const pushedHistoryRef = useRef(false);
+  const closeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const categoryFiltered = useMemo(
     () => items.filter((item) => matchesCustomerCategory(item, category)),
@@ -181,14 +185,17 @@ export function PortfolioGallery({
 
   const activeIndex = activeId ? navigationList.findIndex((x) => x.id === activeId) : -1;
   const activeItem = activeIndex >= 0 ? navigationList[activeIndex] : items.find((x) => x.id === activeId) || null;
+  const displayItem = activeItem || closingItem;
+  const isClosing = !activeItem && Boolean(closingItem);
+  const displayIndex = displayItem ? navigationList.findIndex((x) => x.id === displayItem.id) : -1;
 
   const relatedVideos = useMemo(() => {
-    if (!activeItem || !activeItem.mediaType.startsWith("video")) return [];
+    if (!displayItem || !displayItem.mediaType.startsWith("video")) return [];
     return items
-      .filter((i) => i.id !== activeItem.id && i.mediaType.startsWith("video"))
-      .sort((a, b) => (a.category === activeItem.category ? -1 : b.category === activeItem.category ? 1 : 0))
+      .filter((i) => i.id !== displayItem.id && i.mediaType.startsWith("video"))
+      .sort((a, b) => (a.category === displayItem.category ? -1 : b.category === displayItem.category ? 1 : 0))
       .slice(0, 3);
-  }, [activeItem, items]);
+  }, [displayItem, items]);
 
   function buildEnquireHref(item: PublicPortfolioItem) {
     const isVid = item.mediaType.startsWith("video");
@@ -203,20 +210,35 @@ export function PortfolioGallery({
     return `/enquire?${params.toString()}`;
   }
 
+  const startClosingAnimation = useCallback((itemToClose: PublicPortfolioItem | null) => {
+    if (!itemToClose) return;
+    if (closeTimerRef.current) clearTimeout(closeTimerRef.current);
+    setClosingItem(itemToClose);
+    closeTimerRef.current = setTimeout(() => {
+      setClosingItem(null);
+      closeTimerRef.current = null;
+    }, 190);
+  }, []);
+
   const closeViewer = useCallback(() => {
     if (videoRef.current) videoRef.current.pause();
     if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
     document.body.style.overflow = "";
     document.documentElement.classList.remove("viewer-open");
+    startClosingAnimation(activeItem);
     setActiveId(null);
     if (pushedHistoryRef.current) {
       pushedHistoryRef.current = false;
       window.history.back();
     }
-  }, []);
+  }, [activeItem, startClosingAnimation]);
 
   const navigateToEnquire = useCallback(
     (item: PublicPortfolioItem) => {
+      if (closeTimerRef.current) {
+        clearTimeout(closeTimerRef.current);
+        closeTimerRef.current = null;
+      }
       if (videoRef.current) videoRef.current.pause();
       if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
       document.body.style.overflow = "";
@@ -242,6 +264,7 @@ export function PortfolioGallery({
       } catch {
         // ignore storage errors
       }
+      setClosingItem(null);
       setActiveId(null);
       router.push(href);
     },
@@ -251,6 +274,12 @@ export function PortfolioGallery({
   // Body scroll lock, hide site header/banners, and handle browser Back button while viewer is open
   useEffect(() => {
     if (!activeItem) return;
+    if (closeTimerRef.current) {
+      clearTimeout(closeTimerRef.current);
+      closeTimerRef.current = null;
+    }
+    setClosingItem(null);
+
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     document.documentElement.classList.add("viewer-open");
@@ -265,6 +294,7 @@ export function PortfolioGallery({
       if (videoRef.current) videoRef.current.pause();
       document.body.style.overflow = prevOverflow;
       document.documentElement.classList.remove("viewer-open");
+      startClosingAnimation(activeItem);
       setActiveId(null);
     };
     window.addEventListener("popstate", onPopState);
@@ -274,10 +304,17 @@ export function PortfolioGallery({
       document.documentElement.classList.remove("viewer-open");
       window.removeEventListener("popstate", onPopState);
     };
-  }, [Boolean(activeItem)]);
+  }, [activeItem, startClosingAnimation]);
+
+  useEffect(() => {
+    return () => {
+      if (closeTimerRef.current) clearTimeout(closeTimerRef.current);
+    };
+  }, []);
 
   // Reset player state cleanly whenever active item changes or closes
   useEffect(() => {
+    setDetectedOrientation(null);
     setVideoEnded(false);
     setProgress(0);
     setDuration(0);
@@ -361,29 +398,39 @@ export function PortfolioGallery({
     }
   }
 
-  const isActiveVideo = Boolean(activeItem?.mediaType.startsWith("video"));
+  const isDisplayVideo = Boolean(displayItem?.mediaType.startsWith("video"));
   const isDirectMp4 = Boolean(
-    activeItem?.mediaUrl && /\.(mp4|webm|mov)(\?|$)/i.test(activeItem.mediaUrl)
+    displayItem?.mediaUrl && /\.(mp4|webm|mov)(\?|$)/i.test(displayItem.mediaUrl)
   );
   const isYouTube = Boolean(
-    activeItem &&
-      isActiveVideo &&
-      ((activeItem.mediaUrl && /youtu\.be|youtube\.com/i.test(activeItem.mediaUrl)) ||
-        (activeItem.embedUrl && /youtube\.com/i.test(activeItem.embedUrl)))
+    displayItem &&
+      isDisplayVideo &&
+      ((displayItem.mediaUrl && /youtu\.be|youtube\.com/i.test(displayItem.mediaUrl)) ||
+        (displayItem.embedUrl && /youtube\.com/i.test(displayItem.embedUrl)))
   );
   const isDriveVideo = Boolean(
-    activeItem &&
-      isActiveVideo &&
+    displayItem &&
+      isDisplayVideo &&
       !isDirectMp4 &&
       !isYouTube &&
-      ((activeItem.mediaUrl && activeItem.mediaUrl.includes("drive.google.com")) ||
-        (activeItem.embedUrl && activeItem.embedUrl.includes("drive.google.com")))
+      ((displayItem.mediaUrl && displayItem.mediaUrl.includes("drive.google.com")) ||
+        (displayItem.embedUrl && displayItem.embedUrl.includes("drive.google.com")))
   );
   const streamSrc = isDirectMp4
-    ? activeItem?.mediaUrl
-    : isDriveVideo && activeItem
-    ? `/api/public/video/${activeItem.id}${retrySeed > 0 ? `?r=${retrySeed}` : ""}`
+    ? displayItem?.mediaUrl
+    : isDriveVideo && displayItem
+    ? `/api/public/video/${displayItem.id}${retrySeed > 0 ? `?r=${retrySeed}` : ""}`
     : undefined;
+
+  const storedPortrait = Boolean(
+    displayItem &&
+      (displayItem.aspect === "9:16" ||
+        displayItem.aspect === "portrait" ||
+        displayItem.mediaType === "video_vertical")
+  );
+  const effectiveOrientation: "portrait" | "landscape" | "square" =
+    detectedOrientation || (storedPortrait ? "portrait" : "landscape");
+  const isPortraitVideo = isDisplayVideo && effectiveOrientation === "portrait";
 
   function renderVideoCard(item: PublicPortfolioItem, forceLandscape = false) {
     return (
@@ -619,99 +666,84 @@ export function PortfolioGallery({
         </div>
       )}
 
-      {/* Edge-to-Edge Immersive Fullscreen Viewer mounted directly on document.body */}
+      {/* Cinematic Adaptive Fullscreen Viewer mounted directly on document.body */}
       {mounted &&
-        activeItem &&
+        displayItem &&
         createPortal(
           <div
             ref={viewerScrollRef}
             role="dialog"
             aria-modal="true"
-            aria-label={activeItem.title}
-            className="viewer-enter fixed inset-0 z-[200] w-screen h-[100dvh] overflow-y-auto overflow-x-hidden bg-[#0D0D0D] text-[#F5F5F5]"
+            aria-label={displayItem.title}
+            className={`${
+              isClosing ? "viewer-exit" : "viewer-enter"
+            } fixed inset-0 z-[200] w-screen h-[100dvh] overflow-y-auto overflow-x-hidden bg-[#0D0D0D] bg-[radial-gradient(ellipse_at_top,rgba(184,74,39,0.09),transparent_55%),radial-gradient(ellipse_at_bottom_right,rgba(247,244,238,0.04),transparent_55%)] text-[#F5F5F5] flex flex-col`}
           >
-            {/* Primary 100dvh Viewport: Header + Media + Controls + Enquiry Button all fit WITHOUT scrolling */}
-            <div className="h-[100dvh] w-full flex flex-col justify-between">
-              {/* Minimal Dark Header */}
-              <header
-                className={`shrink-0 flex items-center justify-between gap-2 px-3 sm:px-6 h-13 bg-[#0D0D0D]/90 border-b border-white/[0.08] transition-opacity duration-200 ${
-                  isPlaying && isActiveVideo ? "opacity-75 hover:opacity-100" : "opacity-100"
-                }`}
-              >
-                <div className="flex items-center gap-2.5 min-w-0">
-                  <button
-                    type="button"
-                    onClick={closeViewer}
-                    aria-label="Back to gallery"
-                    className="inline-flex h-9 items-center gap-1.5 rounded-lg px-2.5 text-xs font-medium text-[#F5F5F5] bg-[#1A1A1A] hover:bg-white/15 border border-white/10 shrink-0"
-                  >
-                    <ArrowLeft className="h-4 w-4" />
-                    <span className="hidden sm:inline">Back</span>
-                  </button>
-                  <div className="min-w-0">
-                    <h3 className="text-sm font-medium text-[#F5F5F5] truncate">
-                      {activeItem.title}
-                    </h3>
-                    <p className="text-[11px] text-[#A3A3A3] truncate">{activeItem.category}</p>
-                  </div>
+            {/* Minimal Dark Header */}
+            <header
+              className={`sticky top-0 z-20 shrink-0 flex items-center justify-between gap-2 px-3 sm:px-6 lg:px-8 h-13 bg-[#0D0D0D]/88 backdrop-blur-md border-b border-white/[0.08] transition-opacity duration-200 ${
+                isPlaying && isDisplayVideo ? "opacity-80 hover:opacity-100" : "opacity-100"
+              }`}
+            >
+              <div className="flex items-center gap-2.5 min-w-0">
+                <button
+                  type="button"
+                  onClick={closeViewer}
+                  aria-label="Back to gallery"
+                  className="inline-flex h-9 items-center gap-1.5 rounded-lg px-2.5 text-xs font-medium text-[#F5F5F5] bg-[#1A1A1A] hover:bg-white/15 border border-white/10 shrink-0"
+                >
+                  <ArrowLeft className="h-4 w-4" />
+                  <span className="hidden sm:inline">Back</span>
+                </button>
+                <div className="min-w-0">
+                  <p className="text-sm font-medium text-[#F5F5F5] truncate">
+                    {displayItem.title}
+                  </p>
+                  <p className="text-[11px] text-[#A3A3A3] truncate">{displayItem.category}</p>
                 </div>
+              </div>
 
-                <div className="flex items-center gap-1.5 shrink-0">
-                  {activeIndex > 0 && (
-                    <button
-                      type="button"
-                      onClick={() => setActiveId(navigationList[activeIndex - 1].id)}
-                      aria-label="Previous"
-                      className="h-9 w-9 rounded-lg bg-[#1A1A1A] hover:bg-white/15 border border-white/10 inline-flex items-center justify-center text-[#F5F5F5]"
-                    >
-                      <ChevronLeft className="h-4 w-4" />
-                    </button>
-                  )}
-                  {activeIndex >= 0 && activeIndex < navigationList.length - 1 && (
-                    <button
-                      type="button"
-                      onClick={() => setActiveId(navigationList[activeIndex + 1].id)}
-                      aria-label="Next"
-                      className="h-9 w-9 rounded-lg bg-[#1A1A1A] hover:bg-white/15 border border-white/10 inline-flex items-center justify-center text-[#F5F5F5]"
-                    >
-                      <ChevronRight className="h-4 w-4" />
-                    </button>
-                  )}
+              <div className="flex items-center gap-1.5 shrink-0">
+                {displayIndex > 0 && (
                   <button
                     type="button"
-                    onClick={closeViewer}
-                    aria-label="Close"
+                    onClick={() => setActiveId(navigationList[displayIndex - 1].id)}
+                    aria-label="Previous"
                     className="h-9 w-9 rounded-lg bg-[#1A1A1A] hover:bg-white/15 border border-white/10 inline-flex items-center justify-center text-[#F5F5F5]"
                   >
-                    <X className="h-4 w-4" />
+                    <ChevronLeft className="h-4 w-4" />
                   </button>
-                </div>
-              </header>
+                )}
+                {displayIndex >= 0 && displayIndex < navigationList.length - 1 && (
+                  <button
+                    type="button"
+                    onClick={() => setActiveId(navigationList[displayIndex + 1].id)}
+                    aria-label="Next"
+                    className="h-9 w-9 rounded-lg bg-[#1A1A1A] hover:bg-white/15 border border-white/10 inline-flex items-center justify-center text-[#F5F5F5]"
+                  >
+                    <ChevronRight className="h-4 w-4" />
+                  </button>
+                )}
+                <button
+                  type="button"
+                  onClick={closeViewer}
+                  aria-label="Close"
+                  className="h-9 w-9 rounded-lg bg-[#1A1A1A] hover:bg-white/15 border border-white/10 inline-flex items-center justify-center text-[#F5F5F5]"
+                >
+                  <X className="h-4 w-4" />
+                </button>
+              </div>
+            </header>
 
-              {/* Flexible Aspect-Preserving Media Stage (auto-sizes portrait, landscape, square without cropping or stretching) */}
-              <div
-                ref={playerStageRef}
-                onTouchStart={(e) => {
-                  touchStartX.current = e.touches[0]?.clientX ?? null;
-                }}
-                onTouchEnd={(e) => {
-                  if (touchStartX.current === null) return;
-                  const delta = (e.changedTouches[0]?.clientX ?? 0) - touchStartX.current;
-                  if (delta > 65 && activeIndex > 0) setActiveId(navigationList[activeIndex - 1].id);
-                  if (delta < -65 && activeIndex >= 0 && activeIndex < navigationList.length - 1) {
-                    setActiveId(navigationList[activeIndex + 1].id);
-                  }
-                  touchStartX.current = null;
-                }}
-                className="relative flex-1 min-h-0 w-full flex items-center justify-center px-2 sm:px-6 py-2 bg-[#0D0D0D] overflow-hidden"
-              >
-                {isActiveVideo && streamSrc && !streamFallback ? (
+            {(() => {
+              const mediaElementNode =
+                isDisplayVideo && streamSrc && !streamFallback ? (
                   <div className="relative h-full w-full flex items-center justify-center">
                     <video
                       ref={videoRef}
-                      key={`${activeItem.id}-${retrySeed}`}
+                      key={`${displayItem.id}-${retrySeed}`}
                       src={streamSrc}
-                      poster={activeItem.coverImage}
+                      poster={displayItem.coverImage}
                       autoPlay
                       playsInline
                       preload="metadata"
@@ -730,8 +762,14 @@ export function PortfolioGallery({
                       }}
                       onPause={() => setIsPlaying(false)}
                       onLoadedMetadata={(e) => {
-                        const d = e.currentTarget.duration;
-                        if (Number.isFinite(d) && d > 0) setDuration(d);
+                        const v = e.currentTarget;
+                        if (Number.isFinite(v.duration) && v.duration > 0) setDuration(v.duration);
+                        if (v.videoWidth > 0 && v.videoHeight > 0) {
+                          const ratio = v.videoWidth / v.videoHeight;
+                          if (ratio < 0.88) setDetectedOrientation("portrait");
+                          else if (ratio <= 1.15) setDetectedOrientation("square");
+                          else setDetectedOrientation("landscape");
+                        }
                       }}
                       onTimeUpdate={(e) => {
                         const v = e.currentTarget;
@@ -747,7 +785,7 @@ export function PortfolioGallery({
                         setStreamFallback(true);
                       }}
                       onClick={togglePlayPause}
-                      className="max-h-full max-w-full w-auto h-auto object-contain rounded-lg bg-black cursor-pointer"
+                      className="max-h-full max-w-full w-auto h-auto object-contain bg-black cursor-pointer"
                     />
 
                     {/* Buffering indicator */}
@@ -775,9 +813,9 @@ export function PortfolioGallery({
                           >
                             Retry
                           </button>
-                          {activeItem.mediaUrl && (
+                          {displayItem.mediaUrl && (
                             <a
-                              href={activeItem.mediaUrl}
+                              href={displayItem.mediaUrl}
                               target="_blank"
                               rel="noopener noreferrer"
                               className="inline-flex items-center gap-1.5 rounded-lg bg-[#1A1A1A] border border-white/15 px-4 py-2 text-xs font-medium text-[#F5F5F5]"
@@ -806,14 +844,14 @@ export function PortfolioGallery({
                     {/* Clean End-of-Video State */}
                     {videoEnded && (
                       <div className="animate-backdrop absolute inset-0 bg-[#0D0D0D]/90 flex flex-col items-center justify-center p-5 text-center space-y-4">
-                        <p className="font-display text-2xl sm:text-3xl font-medium text-[#F5F5F5]">
+                        <p className="font-display text-xl sm:text-2xl font-medium text-[#F5F5F5]">
                           Want a Video Like This?
                         </p>
                         <div className="flex flex-wrap items-center justify-center gap-2.5">
                           <button
                             type="button"
-                            onClick={() => navigateToEnquire(activeItem)}
-                            className="inline-flex items-center gap-2 rounded-lg bg-accent px-5 py-2.5 text-xs sm:text-sm font-medium text-white hover:bg-accent-hover transition-colors"
+                            onClick={() => navigateToEnquire(displayItem)}
+                            className="inline-flex items-center gap-2 rounded-lg bg-accent px-4 py-2.5 text-xs sm:text-sm font-medium text-white hover:bg-accent-hover transition-colors"
                           >
                             Enquire About This Video
                             <ArrowRight className="h-4 w-4" />
@@ -836,190 +874,317 @@ export function PortfolioGallery({
                       </div>
                     )}
                   </div>
-                ) : activeItem.embedUrl ? (
+                ) : displayItem.embedUrl ? (
                   <iframe
-                    key={activeItem.id}
-                    src={activeItem.embedUrl}
-                    title={activeItem.title}
+                    key={displayItem.id}
+                    src={displayItem.embedUrl}
+                    title={displayItem.title}
                     allow="autoplay; fullscreen"
-                    className={`rounded-lg border border-white/10 bg-black ${
-                      activeItem.aspect === "16:9"
-                        ? "w-full max-w-5xl aspect-video max-h-full"
-                        : "h-full max-h-full aspect-[9/16] max-w-full"
+                    className={`bg-black border-0 ${
+                      isPortraitVideo
+                        ? "h-full max-w-full aspect-[9/16]"
+                        : "w-full h-full"
                     }`}
                   />
                 ) : (
                   <img
-                    src={activeItem.coverImage}
-                    alt={activeItem.title}
-                    className="max-h-full max-w-full w-auto h-auto rounded-lg object-contain select-none"
+                    src={displayItem.coverImage}
+                    alt={displayItem.title}
+                    className="max-h-full max-w-full w-auto h-auto object-contain select-none"
                   />
-                )}
-              </div>
+                );
 
-              {/* Always-Visible Bottom Bar: Controls + Enquiry CTA (fits inside 100dvh without scrolling!) */}
-              <div className="shrink-0 bg-[#0D0D0D] border-t border-white/[0.08] px-3 sm:px-6 py-2.5 pb-[max(0.625rem,env(safe-area-inset-bottom))]">
-                <div className="mx-auto max-w-5xl flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
-                  {isActiveVideo && streamSrc && !streamFallback ? (
-                    <div className="viewer-controls flex-1 rounded-xl bg-[#1A1A1A] border border-white/[0.08] px-3 py-1.5 flex items-center gap-2 select-none">
-                      <button
-                        type="button"
-                        onClick={togglePlayPause}
-                        aria-label={isPlaying ? "Pause" : "Play"}
-                        className="h-9 w-9 rounded-lg hover:bg-white/10 inline-flex items-center justify-center text-[#F5F5F5] shrink-0"
-                      >
-                        {isPlaying ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4 fill-current" />}
-                      </button>
+              const playbackControlsNode =
+                isDisplayVideo && streamSrc && !streamFallback ? (
+                  <div className="viewer-controls w-full rounded-xl bg-[#1A1A1A]/95 border border-white/[0.08] px-2.5 sm:px-3 py-1.5 flex items-center gap-1.5 sm:gap-2 select-none">
+                    <button
+                      type="button"
+                      onClick={togglePlayPause}
+                      aria-label={isPlaying ? "Pause" : "Play"}
+                      className="h-9 w-9 rounded-lg hover:bg-white/10 inline-flex items-center justify-center text-[#F5F5F5] shrink-0"
+                    >
+                      {isPlaying ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4 fill-current" />}
+                    </button>
 
-                      {hasValidDuration && (
-                        <span className="font-mono-tabular text-[11px] text-[#A3A3A3] shrink-0">
-                          {formatSeconds(progress)}
-                        </span>
-                      )}
+                    {hasValidDuration && (
+                      <span className="font-mono-tabular text-[11px] text-[#A3A3A3] shrink-0">
+                        {formatSeconds(progress)}
+                      </span>
+                    )}
 
-                      <div className="relative flex-1 flex items-center h-6">
-                        <div className="w-full h-1.5 rounded-full bg-white/20 overflow-hidden">
-                          <div
-                            className="h-full bg-accent transition-[width] duration-75"
-                            style={{ width: `${progressPct}%` }}
-                          />
-                        </div>
-                        <input
-                          type="range"
-                          aria-label="Seek video"
-                          min={0}
-                          max={hasValidDuration ? duration : 1}
-                          step={0.1}
-                          disabled={!hasValidDuration}
-                          value={hasValidDuration ? progress : 0}
-                          onChange={(e) => {
-                            const t = Number(e.target.value);
-                            setProgress(t);
-                            if (videoRef.current) videoRef.current.currentTime = t;
-                          }}
-                          className="absolute inset-0 w-full opacity-0 cursor-pointer disabled:cursor-default"
+                    <div className="relative flex-1 min-w-[60px] flex items-center h-6">
+                      <div className="w-full h-1.5 rounded-full bg-white/20 overflow-hidden">
+                        <div
+                          className="h-full bg-accent transition-[width] duration-75"
+                          style={{ width: `${progressPct}%` }}
                         />
                       </div>
-
-                      {hasValidDuration && (
-                        <span className="font-mono-tabular text-[11px] text-[#A3A3A3] shrink-0">
-                          {formatSeconds(duration)}
-                        </span>
-                      )}
-
-                      <button
-                        type="button"
-                        onClick={() => {
-                          const next = !isMuted;
-                          setIsMuted(next);
-                          if (videoRef.current) videoRef.current.muted = next;
-                        }}
-                        aria-label={isMuted ? "Unmute" : "Mute"}
-                        className="h-9 w-9 rounded-lg hover:bg-white/10 inline-flex items-center justify-center text-[#F5F5F5] shrink-0"
-                      >
-                        {isMuted || volume === 0 ? (
-                          <VolumeX className="h-4 w-4 text-[#A3A3A3]" />
-                        ) : (
-                          <Volume2 className="h-4 w-4" />
-                        )}
-                      </button>
-
                       <input
                         type="range"
-                        aria-label="Volume"
+                        aria-label="Seek video"
                         min={0}
-                        max={1}
-                        step={0.05}
-                        value={isMuted ? 0 : volume}
+                        max={hasValidDuration ? duration : 1}
+                        step={0.1}
+                        disabled={!hasValidDuration}
+                        value={hasValidDuration ? progress : 0}
                         onChange={(e) => {
-                          const val = Number(e.target.value);
-                          setVolume(val);
-                          setIsMuted(val === 0);
-                          if (videoRef.current) {
-                            videoRef.current.volume = val;
-                            videoRef.current.muted = val === 0;
-                          }
+                          const t = Number(e.target.value);
+                          setProgress(t);
+                          if (videoRef.current) videoRef.current.currentTime = t;
                         }}
-                        className="hidden md:block w-14 accent-accent cursor-pointer h-1"
+                        className="absolute inset-0 w-full opacity-0 cursor-pointer disabled:cursor-default"
                       />
-
-                      <button
-                        type="button"
-                        onClick={replayVideo}
-                        aria-label="Replay"
-                        className="h-9 w-9 rounded-lg hover:bg-white/10 inline-flex items-center justify-center text-[#F5F5F5] shrink-0"
-                      >
-                        <RotateCcw className="h-3.5 w-3.5" />
-                      </button>
-
-                      <button
-                        type="button"
-                        onClick={toggleFullscreen}
-                        aria-label={isFullscreen ? "Exit fullscreen" : "Fullscreen"}
-                        className="h-9 w-9 rounded-lg hover:bg-white/10 inline-flex items-center justify-center text-[#F5F5F5] shrink-0"
-                      >
-                        {isFullscreen ? <Minimize2 className="h-4 w-4" /> : <Maximize2 className="h-4 w-4" />}
-                      </button>
                     </div>
-                  ) : (
-                    <div className="flex items-center gap-3 text-xs text-[#A3A3A3]">
-                      {activeItem.mediaUrl && (
-                        <a
-                          href={activeItem.mediaUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 hover:text-[#F5F5F5]"
-                        >
-                          Open Original Video <ExternalLink className="h-3.5 w-3.5" />
-                        </a>
-                      )}
-                    </div>
-                  )}
 
-                  <button
-                    type="button"
-                    onClick={() => navigateToEnquire(activeItem)}
-                    className="min-h-[42px] px-5 rounded-lg bg-[#F5F5F5] text-[#0D0D0D] hover:bg-accent hover:text-white text-xs sm:text-sm font-medium inline-flex items-center justify-center gap-2 transition-colors duration-150 shrink-0"
-                  >
-                    <span>
-                      {isActiveVideo ? "Enquire About This Video" : "Enquire About a Similar Shoot"}
-                    </span>
-                    <ArrowRight className="h-4 w-4" />
-                  </button>
-                </div>
-              </div>
-            </div>
+                    {hasValidDuration && (
+                      <span className="font-mono-tabular text-[11px] text-[#A3A3A3] shrink-0">
+                        {formatSeconds(duration)}
+                      </span>
+                    )}
 
-            {/* Optional Scrollable Related Videos below primary fullscreen stage */}
-            {relatedVideos.length > 0 && (
-              <div className="mx-auto max-w-5xl px-4 sm:px-6 py-8 pb-14 border-t border-white/[0.08] space-y-3">
-                <p className="text-xs font-medium text-[#A3A3A3]">Related Videos</p>
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                  {relatedVideos.map((rel) => (
                     <button
-                      key={rel.id}
                       type="button"
-                      onClick={() => setActiveId(rel.id)}
-                      className="group flex items-center gap-3 rounded-lg border border-white/[0.08] bg-[#1A1A1A] p-2 text-left hover:border-accent/60 transition-colors"
+                      onClick={() => {
+                        const next = !isMuted;
+                        setIsMuted(next);
+                        if (videoRef.current) videoRef.current.muted = next;
+                      }}
+                      aria-label={isMuted ? "Unmute" : "Mute"}
+                      className="h-9 w-9 rounded-lg hover:bg-white/10 inline-flex items-center justify-center text-[#F5F5F5] shrink-0"
                     >
-                      <div className="h-12 w-12 rounded overflow-hidden shrink-0 bg-black">
-                        <img
-                          src={rel.coverImage}
-                          alt={rel.title}
-                          className="h-full w-full object-cover transition-transform duration-200 group-hover:scale-105"
-                        />
-                      </div>
-                      <div className="min-w-0">
-                        <p className="text-xs font-medium text-[#F5F5F5] truncate group-hover:text-accent">
-                          {rel.title}
-                        </p>
-                        <p className="text-[11px] text-[#A3A3A3] truncate">{rel.category}</p>
-                      </div>
+                      {isMuted || volume === 0 ? (
+                        <VolumeX className="h-4 w-4 text-[#A3A3A3]" />
+                      ) : (
+                        <Volume2 className="h-4 w-4" />
+                      )}
                     </button>
-                  ))}
+
+                    <input
+                      type="range"
+                      aria-label="Volume"
+                      min={0}
+                      max={1}
+                      step={0.05}
+                      value={isMuted ? 0 : volume}
+                      onChange={(e) => {
+                        const val = Number(e.target.value);
+                        setVolume(val);
+                        setIsMuted(val === 0);
+                        if (videoRef.current) {
+                          videoRef.current.volume = val;
+                          videoRef.current.muted = val === 0;
+                        }
+                      }}
+                      className="hidden md:block w-14 accent-accent cursor-pointer h-1"
+                    />
+
+                    <button
+                      type="button"
+                      onClick={replayVideo}
+                      aria-label="Replay"
+                      className="h-9 w-9 rounded-lg hover:bg-white/10 inline-flex items-center justify-center text-[#F5F5F5] shrink-0"
+                    >
+                      <RotateCcw className="h-3.5 w-3.5" />
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={toggleFullscreen}
+                      aria-label={isFullscreen ? "Exit fullscreen" : "Fullscreen"}
+                      className="h-9 w-9 rounded-lg hover:bg-white/10 inline-flex items-center justify-center text-[#F5F5F5] shrink-0"
+                    >
+                      {isFullscreen ? <Minimize2 className="h-4 w-4" /> : <Maximize2 className="h-4 w-4" />}
+                    </button>
+                  </div>
+                ) : displayItem.mediaUrl ? (
+                  <div className="flex items-center gap-3 text-xs text-[#A3A3A3]">
+                    <a
+                      href={displayItem.mediaUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 hover:text-[#F5F5F5]"
+                    >
+                      Open Original Video <ExternalLink className="h-3.5 w-3.5" />
+                    </a>
+                  </div>
+                ) : null;
+
+              const cleanClient =
+                displayItem.clientName && !displayItem.clientName.toLowerCase().includes("verify")
+                  ? displayItem.clientName
+                  : null;
+
+              const projectInfoNode = (
+                <div className="space-y-2">
+                  <div className="flex flex-wrap items-center gap-2 text-[11px] uppercase tracking-[0.14em] text-[#A3A3A3]">
+                    <span>{displayItem.category}</span>
+                    {cleanClient && (
+                      <>
+                        <span className="text-white/25">•</span>
+                        <span className="text-[#D4CEC3]">{cleanClient}</span>
+                      </>
+                    )}
+                  </div>
+                  <h2 className="font-display text-2xl sm:text-3xl lg:text-[2rem] leading-[1.12] font-medium text-[#F5F5F5]">
+                    {displayItem.title}
+                  </h2>
+                  {displayItem.description && (
+                    <p className="text-sm text-[#B8B3AA] leading-relaxed">
+                      {displayItem.description}
+                    </p>
+                  )}
+                  {displayItem.contribution && displayItem.contribution !== displayItem.description && (
+                    <p className="text-xs text-[#8E8980]">
+                      Scope: {displayItem.contribution}
+                    </p>
+                  )}
                 </div>
-              </div>
-            )}
+              );
+
+              const enquireButtonNode = (
+                <button
+                  type="button"
+                  onClick={() => navigateToEnquire(displayItem)}
+                  className="w-full sm:w-auto min-h-[44px] px-5 rounded-lg bg-[#F7F4EE] text-[#161513] hover:bg-accent hover:text-white text-sm font-medium inline-flex items-center justify-center gap-2 transition-colors duration-150"
+                >
+                  <span>
+                    {isDisplayVideo ? "Enquire About This Video" : "Enquire About a Similar Shoot"}
+                  </span>
+                  <ArrowRight className="h-4 w-4" />
+                </button>
+              );
+
+              const relatedVideosNode =
+                relatedVideos.length > 0 ? (
+                  <div className="space-y-2.5">
+                    <p className="text-[11px] uppercase tracking-[0.14em] text-[#A3A3A3]">
+                      Related Videos
+                    </p>
+                    <div
+                      className={`grid gap-2.5 ${
+                        isPortraitVideo ? "grid-cols-1 sm:grid-cols-3 lg:grid-cols-1" : "grid-cols-1 sm:grid-cols-3"
+                      }`}
+                    >
+                      {relatedVideos.map((rel) => (
+                        <button
+                          key={rel.id}
+                          type="button"
+                          onClick={() => setActiveId(rel.id)}
+                          className="group flex items-center gap-3 rounded-lg border border-white/[0.08] bg-[#161616] p-2 text-left hover:border-accent/60 hover:bg-[#1C1B1A] transition-colors"
+                        >
+                          <div className="h-12 w-16 rounded-md overflow-hidden shrink-0 bg-black relative">
+                            <img
+                              src={rel.coverImage}
+                              alt={rel.title}
+                              className="h-full w-full object-cover transition-transform duration-200 group-hover:scale-105"
+                            />
+                            <span className="absolute inset-0 flex items-center justify-center bg-black/25">
+                              <Play className="h-3.5 w-3.5 fill-current text-white" />
+                            </span>
+                          </div>
+                          <div className="min-w-0 flex-1">
+                            <p className="text-xs font-medium text-[#F5F5F5] truncate group-hover:text-accent transition-colors">
+                              {rel.title}
+                            </p>
+                            <p className="text-[11px] text-[#A3A3A3] truncate">{rel.category}</p>
+                          </div>
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                ) : null;
+
+              const onStageTouchStart = (e: React.TouchEvent<HTMLDivElement>) => {
+                touchStartX.current = e.touches[0]?.clientX ?? null;
+              };
+              const onStageTouchEnd = (e: React.TouchEvent<HTMLDivElement>) => {
+                if (touchStartX.current === null) return;
+                const delta = (e.changedTouches[0]?.clientX ?? 0) - touchStartX.current;
+                if (delta > 65 && displayIndex > 0) setActiveId(navigationList[displayIndex - 1].id);
+                if (delta < -65 && displayIndex >= 0 && displayIndex < navigationList.length - 1) {
+                  setActiveId(navigationList[displayIndex + 1].id);
+                }
+                touchStartX.current = null;
+              };
+
+              if (isPortraitVideo) {
+                return (
+                  <main className="flex-1 w-full mx-auto max-w-[1040px] lg:px-8 xl:px-10 lg:py-6 flex flex-col lg:justify-center pb-[max(2.5rem,env(safe-area-inset-bottom))]">
+                    <div className="w-full grid grid-cols-1 lg:grid-cols-[minmax(330px,388px)_minmax(0,1fr)] gap-0 lg:gap-10 items-start lg:items-center">
+                      {/* Left Column (Desktop) / First Edge-to-Edge Block (Mobile): Portrait Video + Playback Controls */}
+                      <div className="flex flex-col items-center w-full">
+                        <div
+                          ref={playerStageRef}
+                          onTouchStart={onStageTouchStart}
+                          onTouchEnd={onStageTouchEnd}
+                          className="relative w-full h-[64dvh] sm:h-[68dvh] lg:h-[min(74dvh,680px)] lg:w-auto lg:aspect-[9/16] max-w-full flex items-center justify-center bg-black lg:rounded-xl overflow-hidden lg:border lg:border-white/[0.09] lg:shadow-[0_24px_60px_rgba(0,0,0,0.65)]"
+                        >
+                          {mediaElementNode}
+                        </div>
+                        <div className="w-full px-3 pt-2.5 lg:px-0 lg:pt-3 max-w-[460px] lg:max-w-[388px]">
+                          {playbackControlsNode}
+                        </div>
+                      </div>
+
+                      {/* Right Column (Desktop) / Stacked Content (Mobile): Project Info, Enquiry CTA & Related Videos */}
+                      <div className="px-4 sm:px-6 lg:px-0 pt-5 lg:pt-0 space-y-5 lg:space-y-6">
+                        {projectInfoNode}
+                        <div>{enquireButtonNode}</div>
+                        {relatedVideosNode && (
+                          <div className="pt-4 border-t border-white/[0.08]">{relatedVideosNode}</div>
+                        )}
+                      </div>
+                    </div>
+                  </main>
+                );
+              }
+
+              // Landscape / Square Video Theatre Layout OR Photography Lightbox
+              return (
+                <main className="flex-1 w-full mx-auto max-w-[1120px] lg:px-10 lg:py-6 pb-[max(2.5rem,env(safe-area-inset-bottom))]">
+                  <div
+                    className={`mx-auto w-full ${
+                      !isDisplayVideo
+                        ? "lg:max-w-[920px]"
+                        : effectiveOrientation === "square"
+                        ? "lg:max-w-[min(660px,calc(100dvh-230px))]"
+                        : "lg:max-w-[min(1020px,calc((100dvh-240px)*16/9))]"
+                    }`}
+                  >
+                    <div
+                      ref={playerStageRef}
+                      onTouchStart={onStageTouchStart}
+                      onTouchEnd={onStageTouchEnd}
+                      className={`relative w-full flex items-center justify-center bg-black lg:rounded-xl overflow-hidden lg:border lg:border-white/[0.09] lg:shadow-[0_24px_60px_rgba(0,0,0,0.65)] ${
+                        !isDisplayVideo
+                          ? "h-[64dvh] sm:h-[70dvh] lg:h-[min(72dvh,680px)] bg-[#0A0A0A]"
+                          : effectiveOrientation === "square"
+                          ? "aspect-square max-h-[68dvh] lg:max-h-[min(68dvh,640px)]"
+                          : "aspect-video max-h-[54dvh] lg:max-h-[min(68dvh,610px)]"
+                      }`}
+                    >
+                      {mediaElementNode}
+                    </div>
+
+                    {isDisplayVideo && (
+                      <div className="w-full px-3 pt-2.5 lg:px-0 lg:pt-3">{playbackControlsNode}</div>
+                    )}
+
+                    {/* Theatre Details + Enquiry CTA directly underneath */}
+                    <div className="px-4 sm:px-6 lg:px-0 pt-5 mt-4 border-t border-white/[0.08] flex flex-col lg:flex-row lg:items-start lg:justify-between gap-4 lg:gap-8">
+                      <div className="max-w-2xl min-w-0">{projectInfoNode}</div>
+                      <div className="shrink-0">{enquireButtonNode}</div>
+                    </div>
+
+                    {relatedVideosNode && (
+                      <div className="px-4 sm:px-6 lg:px-0 pt-5 mt-5 border-t border-white/[0.08]">
+                        {relatedVideosNode}
+                      </div>
+                    )}
+                  </div>
+                </main>
+              );
+            })()}
           </div>,
           document.body
         )}
