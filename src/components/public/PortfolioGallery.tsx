@@ -1,8 +1,8 @@
 "use client";
 
-import Link from "next/link";
-import { useSearchParams } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import {
   ArrowLeft,
   ArrowRight,
@@ -99,7 +99,12 @@ export function PortfolioGallery({
   initialItemId,
   compact = false,
 }: Props) {
+  const router = useRouter();
   const searchParams = useSearchParams();
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => {
+    setMounted(true);
+  }, []);
   const urlTab = !compact ? searchParams.get("tab") : null;
   const urlCat = !compact ? searchParams.get("cat") : null;
   const urlItem = !compact ? searchParams.get("item") : null;
@@ -201,12 +206,29 @@ export function PortfolioGallery({
     if (document.fullscreenElement) {
       document.exitFullscreen().catch(() => {});
     }
+    document.body.style.overflow = "";
     setActiveId(null);
     if (pushedHistoryRef.current) {
       pushedHistoryRef.current = false;
       window.history.back();
     }
   }, []);
+
+  const navigateToEnquire = useCallback(
+    (item: PublicPortfolioItem) => {
+      if (videoRef.current) {
+        videoRef.current.pause();
+      }
+      if (document.fullscreenElement) {
+        document.exitFullscreen().catch(() => {});
+      }
+      document.body.style.overflow = "";
+      pushedHistoryRef.current = false;
+      setActiveId(null);
+      router.push(buildEnquireHref(item));
+    },
+    [router]
+  );
 
   // Body scroll lock + browser back button support while fullscreen viewer is open
   useEffect(() => {
@@ -650,15 +672,17 @@ export function PortfolioGallery({
         </div>
       )}
 
-      {/* Edge-to-Edge Cinematic Fullscreen Viewer (#0D0D0D) */}
-      {activeItem && (
-        <div
-          ref={viewerScrollRef}
-          role="dialog"
-          aria-modal="true"
-          aria-label={activeItem.title}
-          className="viewer-enter fixed inset-0 z-50 overflow-y-auto overflow-x-hidden bg-[#0D0D0D] text-[#F5F5F5]"
-        >
+      {/* Edge-to-Edge Cinematic Fullscreen Viewer (#0D0D0D) mounted directly on document.body via Portal */}
+      {mounted &&
+        activeItem &&
+        createPortal(
+          <div
+            ref={viewerScrollRef}
+            role="dialog"
+            aria-modal="true"
+            aria-label={activeItem.title}
+            className="viewer-enter fixed inset-0 z-[100] w-screen h-[100dvh] overflow-y-auto overflow-x-hidden bg-[#0D0D0D] text-[#F5F5F5]"
+          >
           {/* Minimal Compact Dark Header (subtle during active playback) */}
           <header
             className={`sticky top-0 z-30 flex items-center justify-between gap-3 px-3 sm:px-6 h-14 bg-[#0D0D0D]/88 backdrop-blur-md border-b border-white/[0.07] transition-opacity duration-200 ${
@@ -847,14 +871,14 @@ export function PortfolioGallery({
                         Want a Video Like This?
                       </p>
                       <div className="flex flex-wrap items-center justify-center gap-2.5">
-                        <Link
-                          href={buildEnquireHref(activeItem)}
-                          onClick={closeViewer}
+                        <button
+                          type="button"
+                          onClick={() => navigateToEnquire(activeItem)}
                           className="inline-flex items-center gap-2 rounded-lg bg-accent px-5 py-2.5 text-xs sm:text-sm font-medium text-white hover:bg-accent-hover transition-colors"
                         >
                           Enquire About This Video
                           <ArrowRight className="h-4 w-4" />
-                        </Link>
+                        </button>
                         <button
                           type="button"
                           onClick={replayVideo}
@@ -1025,14 +1049,14 @@ export function PortfolioGallery({
                 )}
               </div>
 
-              <Link
-                href={buildEnquireHref(activeItem)}
-                onClick={closeViewer}
+              <button
+                type="button"
+                onClick={() => navigateToEnquire(activeItem)}
                 className="inline-flex items-center justify-center gap-2 rounded-lg bg-accent px-5 py-3 text-sm font-medium text-white hover:bg-accent-hover transition-colors shrink-0"
               >
                 {isActiveVideo ? "Want a Video Like This?" : "Enquire About a Similar Shoot"}
                 <ArrowRight className="h-4 w-4" />
-              </Link>
+              </button>
             </div>
 
             {relatedVideos.length > 0 && (
@@ -1065,7 +1089,8 @@ export function PortfolioGallery({
               </div>
             )}
           </div>
-        </div>
+        </div>,
+        document.body
       )}
     </div>
   );
